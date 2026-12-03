@@ -39,7 +39,7 @@ export function makeParticles(b, share = 1) {
   const { paper, inks } = person.palette;
   const soft = (hex, t) => mixRgb(rgb(hex), rgb(paper), t);
   const own = type === 'sparkles' ? inks.slice(1) : [paper, ...inks.slice(1)];
-  const colour = () => {
+  const color = () => {
     const r = random();
     if (r < 0.12) return soft(person.accent[0], 0.25);
     if (r < 0.2) return soft(person.accent[1], 0.25);
@@ -48,18 +48,18 @@ export function makeParticles(b, share = 1) {
 
   if (type === 'clusters') {
     // Sociable: linked rings in 7 groups
-    return Array.from({ length: 7 }, () => spot()).flatMap((centre) =>
+    return Array.from({ length: 7 }, () => spot()).flatMap((center) =>
       Array.from({ length: Math.floor(count / 7) }, () => {
-        const c = colour();
-        const x = centre.x + random.gaussian() * 40;
-        const y = centre.y + random.gaussian() * 40;
-        return { type, person, x, y, cx: centre.x, cy: centre.y, colour: c, alpha: 210, size: mixedSize(random, 2.5, 11) * 1.2, angle: random(TAU) };
+        const c = color();
+        const x = center.x + random.gaussian() * 40;
+        const y = center.y + random.gaussian() * 40;
+        return { type, person, x, y, cx: center.x, cy: center.y, color: c, alpha: 210, size: mixedSize(random, 2.5, 11) * 1.2, angle: random(TAU) };
       }));
   }
 
   return Array.from({ length: count }, () => {
     const { x, y } = spot();
-    const q = { type, person, x, y, colour: colour() };
+    const q = { type, person, x, y, color: color() };
     if (type === 'specks') {
       // Creative: paint flakes
       q.alpha = random(150, 230);
@@ -93,12 +93,12 @@ export function makeParticles(b, share = 1) {
 
 // draws one particle
 export function drawParticle(g, q) {
-  const { type, x, y, colour, alpha } = q;
+  const { type, x, y, color, alpha } = q;
   if (type === 'clusters') {
     const dx = Math.cos(q.angle) * q.size * 0.28;
     const dy = Math.sin(q.angle) * q.size * 0.28;
     g.noFill();
-    g.stroke(...colour, alpha);
+    g.stroke(...color, alpha);
     g.strokeWeight(Math.max(1, q.size * 0.18));
     g.circle(x - dx, y - dy, q.size);
     g.circle(x + dx, y + dy, q.size);
@@ -106,7 +106,7 @@ export function drawParticle(g, q) {
   }
   if (type === 'pollen') {
     g.noFill();
-    g.stroke(...colour, alpha);
+    g.stroke(...color, alpha);
     g.strokeWeight(q.weight);
     g.beginShape();
     for (const pt of q.points) g.vertex(pt.x, pt.y);
@@ -114,7 +114,7 @@ export function drawParticle(g, q) {
     return;
   }
   g.noStroke();
-  g.fill(...colour, alpha);
+  g.fill(...color, alpha);
   if (type === 'specks') {
     g.beginShape();
     for (const pt of q.points) g.vertex(pt.x, pt.y);

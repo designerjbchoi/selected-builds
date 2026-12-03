@@ -82,7 +82,7 @@ function moveWash(scene, phi) {
     const amp = M.layerAmp;
     if (field.ringed) {
       // rings get a bit bigger and smaller
-      const c = field.centre;
+      const c = field.center;
       w.push();
       w.translate(c.x, c.y);
       w.scale(1.03 + 0.004 * amp * (off + grow));

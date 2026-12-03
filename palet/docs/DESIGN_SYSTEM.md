@@ -4,19 +4,22 @@ Palet has one dark theme. The artworks are pastel, and on a warm near-black back
 
 I designed the system in Figma first: information architecture, then grayscale wireframes, then type and layout, then color. The final values live in code.
 
-## tokens.css is the single source
-
-Every color, size, space and radius is a CSS variable in [`tokens.css`](../tokens.css). Its first rule reads: "Do not type values directly. Only use the variables in this file." The file also records the contrast ratio next to each color, so a reviewer can check a pair without a tool.
-
-`styles.css` uses these variables in 256 places. Some raw values remain. Most are see-through versions of colors (rgb with alpha) for overlays and button backgrounds. The others are the sand color around the phone frame on a laptop and the light end screen.
-
 ## Brand principles
 
-- Words before faces
-- One person at a time
-- Dark text on color
-- Calm, not addictive
-- Accessible by default
+Five principles guided every screen. Each one shows up as a concrete rule:
+
+- **Words before faces:** photos and the full profile open only after both people pick each other.
+- **One person at a time:** Today's Palet shows one person per screen, up to six a day.
+- **Dark text on color:** text on any color fill is dark, never cream.
+- **Calm, not addictive:** six people a day gives the day an end. Motion is short, and anything that loops can be paused.
+- **Accessible by default:** WCAG 2.2 AA is the minimum, not a final check.
+
+## tokens.css
+
+Every brand color, font, size, space and radius is defined as a CSS variable in [`tokens.css`](../tokens.css). Its first rule reads: "Do not type values directly. Only use the variables in this file." Each color comes with its measured contrast ratios, so a reviewer can check a pair without a tool.
+
+- **Colors, fonts and weights:** `styles.css` takes them from the variables. Raw color values remain mostly for see-through overlays (rgb with alpha), the laptop phone frame and the light end screen.
+- **Sizes and spacing:** these are still typed in px in `styles.css`, so the type and layout values below are the ones the screens use. Moving them onto the token scale is the next cleanup.
 
 ## Colors
 
@@ -41,59 +44,67 @@ The chat sits on the merged artwork under a 70 percent white veil, so it uses it
 | Top bar | `#fdccab` | Name on it 12.94:1 |
 | Palet's messages | `rgb(254 228 215 / 0.95)` with text `#2e2c27`, in a serif font | 11.48:1 |
 | The other person's messages | `#c7e9f1` with Deep Brown text | 14.7:1 |
-| The user's messages | Soft Blue with black text | About 14.5:1 |
-| Text on the veiled art | Deep Brown | 8.8:1 in the worst case |
+| The user's messages | Soft Blue with black text | 14.8:1 |
+| Text on the veiled art | Deep Brown | 8.8:1 or more, even over the darkest art |
 
-Color rules from `tokens.css`:
+Color rules:
 
-- Text on a color fill is always dark. Cream on Soft Blue would fail.
-- Primary, secondary and accent are never placed on top of each other. Their contrast with each other is only 1.07 to 1.19.
-- Color is never the only signal. A picked chip changes from a dark fill to a light fill, a brightness difference of 10.60:1 or more. An error always has an icon and a sentence.
-- Links are always underlined.
-- Where three marks sit side by side, such as the start steps or waiting dots, they go coral, aqua, blue in that order.
+- **Dark text on fills:** text on a color fill is always dark, usually Deep Brown. Cream on the Soft Blue (lavender) button would drop to 1.34:1.
+- **No stacking:** primary, secondary and accent are never placed on each other. Their contrast with each other is only 1.07 to 1.19.
+- **Never color alone:** a picked chip changes from a dark fill to a light fill, a brightness difference of 10.60:1, and screen readers hear it as pressed. An error always has an icon and a sentence.
+- **Links:** always underlined.
+- **Three marks in a row:** where three marks sit side by side, such as the start steps or waiting dots, they go coral, aqua, blue in that order, so no screen leans on cream alone.
 
 ## Type
 
-| Token | Size / line height | Font | Use |
-| :--- | :--- | :--- | :--- |
-| `--text-logo` | 48 / 52 | DM Serif Display Italic, -0.025em | The "Palet" logo |
-| `--text-large-title` | 34 / 41 | DM Serif Display | Screen titles |
-| `--text-title-2` | 22 / 28 | DM Serif Display | The journal question, reveal text. The display font is never used below 22 px |
-| `--text-headline` | 17 / 22 | System UI font (SF Pro on Apple devices) | Buttons, strong text |
-| `--text-body` | 17 / 24 | System UI font | Journal text and inputs. At 16 px or more, iOS does not zoom while typing |
-| `--text-subhead` | 15 / 20 | System UI font | Follow-up questions, hints |
-| `--text-footnote` | 13 / 18 | System UI font | Captions. Nothing is smaller than this |
+Three fonts, three voices:
 
-Weights are 400, 600 and 700. Palet's own chat messages use the phone's serif (New York on iPhone). This gives the app's voice a different look from any person's message.
+- **DM Serif Display** for the logo and titles. It gives titles the feel of notebook headings, and it is never used below 22 px.
+- **The phone's system font** (SF Pro on Apple devices) for everything people read and tap. It is not loaded as a web font.
+- **The phone's serif** (New York on iPhone) only for Palet's own chat messages, so the app's voice never looks like a person's message.
 
-## Spacing, shape and layout
+| Role | Size / line height (px) | Font |
+| :--- | :--- | :--- |
+| Logo "Palet" | 104 on the splash, 64 on the welcome screen | DM Serif Display Italic, -0.025em |
+| Wait-screen titles | 24 to 30 | DM Serif Display |
+| Screen titles | 28 / 34 | DM Serif Display, +0.01em |
+| Sheet titles | 24 / 30 | DM Serif Display |
+| Journal question | 22 / 29 | DM Serif Display, +0.02em for easier reading |
+| Journal answer | 17 / 26 | System font |
+| Buttons, inputs, chat messages | 16 | System font, buttons in semibold |
+| Secondary text, chips | 15 | System font |
+| Hints, captions, field errors | 13 / 18 | System font |
 
-- **Spacing:** `--space-4`, `8`, `12`, `16`, `24`, `32`. The name is the pixel value.
-- **Gutter** 16 px, **grid gap** 12 px.
-- **Radius:** 16 px for cards, 999 px for pills.
-- **Width:** designed at 390 px, supported up to 430 px. On a laptop the app sits inside a 390 x 844 phone frame.
-- **Art aspect:** 4:5.
-- **Layout:** one column. The main button sits at the bottom in the thumb zone, with the secondary button above it. The back button is always top left, and the user's own photo is always top right.
+Text fields are 16 px or larger, because iOS zooms into any input below 16 px.
+
+## Layout and shape
+
+- **Width:** designed at 390 px, supported up to 430 px. On a laptop the app sits inside a 390 px wide phone frame.
+- **Side margin:** 20 px on every screen.
+- **Radius:** 999 px pills for buttons and chips. Cards and art use 16 to 20 px corners, and bottom sheets 22 px.
+- **Art:** 4:5 on cards and profiles.
+- **One column:** the main button sits at the bottom in the thumb zone, with the secondary button above it. The back button is always top left. On the main screens, the user's own photo sits top right and opens Me.
 
 ## Accessibility: WCAG 2.2 AA as the minimum
 
-- **Contrast.** Text needs 4.5:1, and large text and UI parts need 3:1. All brand text pairs are between 11.18:1 and 17.78:1.
-- **Touch targets: 44 px.** Main buttons are 50 px tall. Every round icon button has a 44 px hit area, even where the visible circle is smaller, such as the 28 px photo remove button. WCAG 2.2 AA asks for 24 px, and 44 px is the AAA level.
-- **Focus.** A visible 2 px cream ring (`:focus-visible`), 17.78:1 on the background.
-- **Picked art.** After user testing, a picked artwork gets a double edge: 1.5 px Deep Brown inside and 3 px Soft Aqua outside. The dark line shows on light art and the light line shows on dark art, so the edge meets the 3:1 rule for UI parts (SC 1.4.11). The single light line it replaced almost vanished on pale blue and green art.
-- **Errors.** Short-answer warnings state the number of words needed, such as "Please write at least 20 words." (SC 3.3.3).
-- **Forms.** Every input is linked to its label and error. Leaving unsaved edits asks "Save your changes?" with saving as the main button (SC 3.3.4).
+- **Contrast:** text needs 4.5:1, and large text and UI parts need 3:1. All brand text pairs are between 11.18:1 and 17.78:1.
+- **Touch targets:** main buttons are 50 px tall. Chips, checkboxes and every round icon button have a 44 px hit area, even where the visible circle is smaller, such as the 28 px photo remove button. WCAG 2.2 AA asks for 24 px, and 44 px is the AAA level.
+- **Focus:** a visible 2 px cream ring (`:focus-visible`), 17.78:1 on the background.
+- **Picked art:** after user testing, a picked artwork gets a double edge: 1.5 px Deep Brown inside and 3 px Soft Aqua outside. The dark line shows on light art and the light line shows on dark art, so the edge meets the 3:1 rule for UI parts (SC 1.4.11). The single light line it replaced almost vanished on pale blue and green art.
+- **Errors:** short-answer warnings state the number of words needed, such as "Please write at least 20 words." (SC 3.3.3).
+- **Forms:** every input is linked to its label and error. Leaving unsaved edits asks "Save your changes?" with saving as the main button (SC 3.3.4).
+- **Privacy:** other people's profiles and journals cannot be selected or copied, their photos cannot be saved with a long press, and they are hidden when printed. When the app goes to the background, they blur, so the app switcher picture never shows them.
 
 ## Motion and pause rules
 
-- **One-shot motion stays under 5 seconds.** The splash runs 4.1 seconds and can be skipped with a tap. The mutual-match wait screen runs 3.4 seconds.
-- **Anything that loops gets a pause button.** The art on Today's Palet loops, so it has one. Pausing one artwork pauses all of them.
-- **Reduced motion is respected.** With the phone's reduce-motion setting on, art starts paused and wait screens are simplified. The request-sent bird becomes plain text, and the match celebration is skipped. Chat text appears at once instead of typing out.
-- **Only transform and opacity are animated** in the interface, which keeps motion smooth on a phone.
-- **No flashing.** Texture effects fade instead of flicker (SC 2.3.1).
+- **One-shot motion stays under 5 seconds.** The splash runs 4.1 seconds and can be skipped with a tap. The wait screen before "The feeling is mutual" runs 3.4 seconds.
+- **Anything that loops gets a pause button.** One tap pauses every moving artwork on the screen.
+- **Reduced motion is respected.** With the phone's reduce-motion setting on, art starts paused and wait screens show their final state. The request-sent bird is removed, leaving plain text, and the match celebration effects are skipped. Chat text appears at once instead of typing out.
+- **Light on the phone:** interface animations mostly use transform and opacity, which a phone can run smoothly.
+- **No flashing:** texture effects fade or shimmer gently, never flash (SC 2.3.1).
 
 ## The one declared exception
 
 The chat background is the merged artwork. Each time the chat opens, it moves for 10 seconds (two 5-second loops) and then stops on the still image. It has no pause button.
 
-This does not meet SC 2.2.2, which asks for a pause control on motion longer than 5 seconds. I accepted it on purpose. The motion stops by itself after 10 seconds, and it sits under a 70 percent white veil, behind the messages. An 8-second version would have stopped in the middle of a loop, so I used two full loops. I list it here so the exception is easy to find.
+This does not meet SC 2.2.2, which asks for a pause control on motion longer than 5 seconds. I accepted it on purpose. The motion stops by itself, and it sits under a 70 percent white veil, behind the messages. A shorter run would have stopped in the middle of a loop, so I used two full loops. I list it here so the exception is easy to find.

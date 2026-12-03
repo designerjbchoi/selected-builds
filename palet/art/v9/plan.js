@@ -1,6 +1,6 @@
 // Turns one person's keywords into a plan for their picture.
-import { deriveArt } from '../derive.js';
-import { hashString, lerp, clamp } from './shared.js';
+import { deriveArt, strongestFirst } from '../derive.js';
+import { lerp, clamp } from './shared.js';
 import * as R from './rules.js';
 
 // remove unknown keywords and keep scores between 1 and 3
@@ -12,12 +12,6 @@ function cleanCategories(categories = {}) {
       .map((row) => ({ ...row, score: clamp(Math.round(Number(row.score) || 1), 1, 3) }));
   }
   return clean;
-}
-
-// strongest keyword first (same order as derive.js)
-function strongestFirst(rows) {
-  const tieBreak = (row) => hashString(`${row.keyword}${row.words ?? ''}`);
-  return [...rows].sort((a, b) => b.score - a.score || tieBreak(a) - tieBreak(b));
 }
 
 // score 1, 2, 3 becomes 0, 0.5, 1
@@ -43,7 +37,7 @@ export function makePlan(input) {
   const brushes = [{ brush: lead, strength: 1, level: level('coreValues') }];
   if (second) brushes.push({ brush: second, strength: R.SECOND_STRENGTH, level: 0.5 });
   // everyone gets watercolor layers, so future plans always show
-  if (!brushes.some((b) => b.brush === 'watercolour')) brushes.push({ brush: 'watercolour', strength: R.BASE_STRENGTH, level: 0.5, base: true });
+  if (!brushes.some((b) => b.brush === 'watercolor')) brushes.push({ brush: 'watercolor', strength: R.BASE_STRENGTH, level: 0.5, base: true });
 
   const tempo = 0.45 * tempoOf(categories.personality, R.TEMPO.personality) + 0.55 * tempoOf(categories.lifestyle, R.TEMPO.lifestyle);
   const roam = clamp(0.5 + (R.ROAM[art.layout] - 0.5) * (0.7 + 0.5 * level('lifestyle')), 0, 1);

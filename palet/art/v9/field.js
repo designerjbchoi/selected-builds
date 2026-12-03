@@ -5,7 +5,7 @@ import { TAU, lerp, clamp } from './shared.js';
 // lifestyle picks the direction, personality makes it rough or smooth
 export function makeField(person, random, noise) {
   const { art, flow, life } = person;
-  const centre = { x: A / 2 + random(-80, 80), y: A / 2 + random(-80, 80) };
+  const center = { x: A / 2 + random(-80, 80), y: A / 2 + random(-80, 80) };
   const turbulence = 1 - art.smoothness;
   const hasSwirl = person.brushes.some((b) => b.brush === 'swirl');
   const vortices = [];
@@ -31,7 +31,7 @@ export function makeField(person, random, noise) {
   const at = (x, y) => {
     let a = base;
     if (ringed) {
-      a = Math.atan2(y - centre.y, x - centre.x) + TAU / 4 + (flow === 'inward' ? tilt : -tilt);
+      a = Math.atan2(y - center.y, x - center.x) + TAU / 4 + (flow === 'inward' ? tilt : -tilt);
     } else {
       const phase = (x * Math.cos(base) + y * Math.sin(base)) * wave.freq;
       a += wave.amp * (wave.zigzag ? (Math.sin(phase) + 0.18 * Math.sin(3 * phase)) / 1.18 : Math.sin(phase));
@@ -50,7 +50,7 @@ export function makeField(person, random, noise) {
     const m = Math.hypot(vx, vy) + 1e-6;
     return [vx / m, vy / m];
   };
-  return { at, centre, base, ringed };
+  return { at, center, base, ringed };
 }
 
 // for two people: add the two directions together

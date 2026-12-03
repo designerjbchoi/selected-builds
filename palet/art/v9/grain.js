@@ -44,21 +44,21 @@ export function paintGrain(g, grain, random, noise) {
       const i = 4 * (y * A + x);
       const [r, gr, b, edge] = grainAt(type, amount, x, y, random, noise);
       const mean = (r + gr + b) / 3;
-      let colour;
+      let color;
       let alpha;
       if (type === 'chromatic') {
-        colour = [r > 0 ? 255 : 0, gr > 0 ? 255 : 0, b > 0 ? 255 : 0];
+        color = [r > 0 ? 255 : 0, gr > 0 ? 255 : 0, b > 0 ? 255 : 0];
         alpha = ((Math.abs(r) + Math.abs(gr) + Math.abs(b)) / 3) * 2.2;
       } else if (mean < 0 || edge > 0) {
-        colour = type === 'film' ? [40, 25, 10] : [0, 0, 0];
+        color = type === 'film' ? [40, 25, 10] : [0, 0, 0];
         alpha = Math.min(255, Math.max(0, -mean) * 2.2 + edge * 255);
       } else {
-        colour = warm ? [255, 246, 232] : [255, 252, 250];
+        color = warm ? [255, 246, 232] : [255, 252, 250];
         alpha = mean * 2.2;
       }
-      px[i] = colour[0];
-      px[i + 1] = colour[1];
-      px[i + 2] = colour[2];
+      px[i] = color[0];
+      px[i + 1] = color[1];
+      px[i + 2] = color[2];
       px[i + 3] = alpha;
     }
   }

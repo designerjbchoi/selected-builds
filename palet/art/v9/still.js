@@ -6,7 +6,7 @@ import { paintGrain } from './grain.js';
 
 // I can draw only some parts (I use this for the guide pictures)
 export const PARTS = ['wash', 'cloud', 'ribbons', 'swirl', 'particles', 'accent', 'grain'];
-const PART_OF_BRUSH = { watercolour: 'wash', cloud: 'cloud', ribbons: 'ribbons', braid: 'ribbons', swirl: 'swirl' };
+const PART_OF_BRUSH = { watercolor: 'wash', cloud: 'cloud', ribbons: 'ribbons', braid: 'ribbons', swirl: 'swirl' };
 
 // hidden 600 x 600 layers. I reuse them because removing them breaks p5 1.11
 const LAYERS = new WeakMap();
@@ -33,7 +33,7 @@ export function paintBrushes(pic, washLayer, g, parts = PARTS) {
       const use = person.brushes.find((b) => b.brush === brush);
       if (!use) continue;
       const b = pic.brushContext(person, brush);
-      if (brush === 'watercolour') washBrush((k) => washLayer(person, k), b, use.strength, use.level);
+      if (brush === 'watercolor') washBrush((k) => washLayer(person, k), b, use.strength, use.level);
       else if (brush === 'cloud') cloudBrush(g, b, use.strength, use.level);
       else if (brush === 'swirl') swirlBrush(g, b, use.strength);
       else ribbonBrush(g, b, use.strength, brush === 'braid');

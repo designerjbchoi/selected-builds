@@ -1,45 +1,42 @@
 # User testing
 
-I tested the working prototype with five people to learn how it feels to meet someone through words and art before seeing a photo. This was a small qualitative study, not an experiment. Its job was to find what worked, what confused people and what to change.
+On 19 November 2026, I tested the working prototype with five people. This was a small qualitative study, not an experiment. Its job was to find what worked, what confused people and what to change.
 
 ## Method
 
-**Participants.** Five testers, aged 20 to 26, recruited in person in a campus cafeteria. Each had used, or might use, dating apps. They are called P1 to P5 here.
+- **Participants:** five people aged 20 to 26 who use, have used or might use dating apps. I recruited them in the cafeteria of the UAL Peckham campus. I aimed for six with a gender balance, but most men I asked declined. In the app, four chose Woman and one chose Man.
+- **Setting:** one session each, in a quiet, empty room on the same campus. Each tester used Palet on my iPhone, opened from its home screen icon so it felt like a real app. Testers knew that the 50 people in the app are fictional.
+- **Pilot:** the first session was planned as a pilot. Nothing needed to change, so it counts like the others.
+- **Instruction:** I did not read out tasks, so I could see whether people found their own way. They got one instruction, spoken and printed: "Use this app like your own dating app. Keep going until you send a message to someone you matched with. Pick as many people as you like. If you get stuck, try first, then ask me."
+- **Tasks:** for my notes, I tracked five tasks in the order of a real first day. I scored each one as done alone, done after a hint or not done. A session counted as finished when the chat opened.
+- **Interview:** five ratings from 1 to 5, then five open questions: words before photos, what helped people decide, AI reading their writing, the AI opener, and anything confusing or slow.
 
-**Sessions.** One session per person, all on the same day, in a quiet, empty room nearby on the same campus. Each tester used the prototype on my iPhone, opened from the home-screen icon. The 50 people in the app are fictional personas with AI-generated photos, and testers were told this before they started. Sessions lasted about 5 to 13 minutes.
+### Evidence and analysis
 
-**Tasks.** I did not read the tasks aloud. Testers got one short written instruction: use the app like your own dating app, and if you get stuck, try first, then ask me. I observed five tasks and scored each one as done alone, done after a hint, or not done.
+I combined several sources, so I could check what people said against what they did:
 
-1. Set up a profile and filters.
-2. Write the journal and two follow-up answers.
-3. Choose people on Today's Palet.
-4. Open the profile of someone who chose them back, and ask to chat.
-5. Open the chat.
+- **Notes:** where people stopped, went back or smiled.
+- **Screen recording:** I timed each part of the session from it.
+- **App records:** each tester's journal, keywords, choices and chat.
+- **Ratings and interview:** a printed rating sheet and a recorded interview.
 
-**Evidence.**
+I analyzed the interviews with six-phase reflexive thematic analysis (Braun and Clarke, 2021) and checked every theme against the recordings and app records. With five people, ratings are not statistics, so I read them next to what each person said. I rated each usability problem as high if it stopped someone, medium if it slowed them down and low if it was minor.
 
-- Observation notes on where people stopped, went back or smiled.
-- A screen recording of the phone.
-- The app's own records: profile without photos, journal, keywords and picks.
-- A short interview with a printed rating sheet (five statements, 1 to 5) and five open questions.
-
-I timed each part from the screen recording. Interviews were transcribed offline and analyzed with reflexive thematic analysis (Braun and Clarke). I rated each usability problem by severity: high if it stopped someone, medium if it slowed them down, low if it was minor.
-
-**Consent and data.** Each tester signed a consent form with a separate checkbox for each kind of recording. Only journal text went to the AI, with Groq's Zero Data Retention setting on. Recordings were used only for my own analysis and are never published. Only anonymized results are shared, so this document uses no names, and quotes are anonymous.
+**Privacy.** Testers used a nickname, and photos never left my phone. Only journal text and keywords went to the AI, with Groq's Zero Data Retention setting on. All recordings were deleted within three days, and only the anonymized analysis was kept.
 
 ## Results
 
-All 5 testers reached the chat screen.
+All five testers reached the chat.
 
-| Task | Done alone | Done after a hint |
-| :--- | :---: | :---: |
-| 1. Profile and filters | 5 | 0 |
-| 2. Journal and two follow-ups | 5 | 0 |
-| 3. Choose people on Today's Palet | 2 | 3 |
-| 4. Open a mutual profile and ask to chat | 5 | 0 |
-| 5. Open the chat | 5 | 0 |
+| Task | Done alone | Done after a hint | Time it took |
+| :--- | :---: | :---: | :--- |
+| 1. Set up a profile and filters | 5 | 0 | 34 s to 3 min 1 s |
+| 2. Write the journal and two follow-up answers | 5 | 0 | 2 min 44 s to 6 min 5 s |
+| 3. Choose people on Today's Palet | 2 | 3 | 59 s to 1 min 33 s |
+| 4. Open someone who chose them too, and ask to chat | 5 | 0 | 5 s to 57 s |
+| 5. Open the chat | 5 | 0 | 16 s to 29 s |
 
-Writing the journal took 2:44 to 6:05, which was 41 to 57 percent of each session. That was expected. Slowing down is the point of the design, and nobody gave up on the writing.
+Writing took 41% to 57% of sessions that lasted 5 min 26 s to 12 min 38 s. Palet asks people to slow down here. They did, and nobody gave up on the writing.
 
 | Statement (1 = strongly disagree, 5 = strongly agree) | Mean |
 | :--- | :---: |
@@ -49,65 +46,65 @@ Writing the journal took 2:44 to 6:05, which was 41 to 57 percent of each sessio
 | The first chat felt easy to start. | 4.2 |
 | I liked getting to know people through their words and art before their photos. | 4.0 |
 
-No rating was below 3. Two scores did not match what the tester said. One tester rated the art 3 but said it "really helped me decide". Another rated words-first 3 but spoke warmly about it in the interview.
+No rating was below 3. Two scores did not match what the tester said. One tester gave the art a 3 but said it "really helped me decide", so it may have helped more with choosing than with fun. Another gave words before photos a 3 but spoke about it warmly, so that 3 may mean "not sure yet".
 
-What people did and said:
+### Six themes
 
-- **Words first felt calmer.** Four of five said it felt different in a good way. P1 said "you can just focus on what that person has to say." Photos still mattered once they appeared. Putting words first changed when looks came in. Looks still counted.
-- **Art and hashtags decided.** Every tester who explained a choice mentioned the art or the hashtags. Nobody mentioned the similarity percentage.
-- **The AI opener helped but felt less genuine.** All five talked about it. Some liked help with the awkward first line. Others noticed it was written by AI.
-- **AI reading private writing caused unease.** Three of the four who answered this question felt some unease. All of them still wrote the full journal.
+- **Less pressure when words come first (4 of 5):** one tester said, "You feel like less pressure because you can just focus on what that person has to say." Photos still mattered once they appeared. Putting words first changed when looks came in. It did not remove them.
+- **Art and hashtags decide (5 of 5):** everyone who explained a choice mentioned the art or the hashtags. Nobody mentioned the similarity percentage. The app records agree. Two testers chose the highest percentage, and one chose one of two people tied at the top. The other two chose people below the top, one of them the lowest.
+- **A familiar gesture with a new meaning (3 of 5):** see the next section.
+- **The AI opener helps, but feels less genuine (5 of 5):** it removes the hard first line. Some found it less natural than a person's message, and one tester said it read as AI-written.
+- **Unease about AI reading private words (3 of the 4 who answered):** three of the four felt some unease, but nobody held back from writing. Everyone wrote the journal and both follow-ups.
+- **It suits creative people (2 of 5):** a strength at an art school, and also a sign of who the test reached.
 
 ## The failure: a familiar gesture with a new meaning
 
-The one task that needed help was choosing people on Today's Palet. It was also the most important problem I found.
+Choosing people on Today's Palet was the only task where anyone needed help. It was also the most important problem I found.
 
-**The test-day design.** Each person appeared on their own screen with a large artwork and a heart. Swiping up, or tapping the heart, played a short "first look" that painted the user's palette over the other person's art. Then a card appeared with the person's name, hashtags and two buttons: Not Now and Ask to Match. The swipe and the heart decided nothing. They were only a preview.
+**The test-day design.** Each person appeared on their own screen with a large artwork and a heart. Swiping up, or tapping the heart, played a short "first look" that painted the two artworks together. Then a card showed the person's name and hashtags, with Not Now and Ask to Match. The swipe and the heart chose no one. They were only a preview.
 
 **What happened.**
 
-- 3 of 5 testers stopped at the first artwork and asked me what to do.
-- 2 of 5 tapped Not Now on all six people, then made their real choices on the final picks screen.
-- People glanced at the mix and moved on. It gave little joy.
+- Three of five testers stopped at the first artwork and asked me what to do.
+- Two of five tapped Not Now for all six people, then made their real choices on the final picks screen.
+- People glanced at the mix and moved on.
 - The mix gave away part of the merged-art surprise that comes later, at the match.
-- Six swipes in a row felt slow.
 
-The cause was clear from the sessions. People who use dating apps every day read a swipe or a heart as "choose this person". P1 described it well: "So it's a different meaning in this app."
+**Why.** On other apps, a swipe means choosing someone. One tester put it this way: "Maybe because we already know that the code of swipe right and left. So it's a different meaning in this app."
 
-**The redesign.** I rebuilt Today's Palet as one calm screen per person:
+**What I chose.** I considered keeping the gesture and adding a hint. I removed it instead, because the mix added little and spent part of the surprise. Today's Palet is now one calm screen per person:
 
 - The artwork comes first, full width in a 4:5 card. It keeps moving, with a pause button, and opens full screen on tap.
 - Below it are the name, hashtags and similarity percentage.
-- A new box, "Found in your journal and {name}'s", shows up to two shared keywords.
+- A new box, "Found in your journal and {name}'s", shows up to two keywords the two people share.
 - Not Now and Ask to Match sit at the bottom, in the same place as on profiles.
-- There is no heart, no swipe and no mix. The two artworks never meet before the match, so the surprise stays intact.
+- There is no heart, swipe or mix. The two artworks never meet before the match.
 
-The lesson I took from this: test what a gesture means to people, as well as whether they can perform it.
+The swipe looked harmless in my designs, but for people who swipe every day it meant "choose". Now I check what a gesture means to people, not only whether they can use it.
 
-## Other fixes
+## Smaller fixes
 
-| What testers showed | Change |
-| :--- | :--- |
-| One tester wanted to know why their art looked the way it did before choosing anyone | A "What shapes my art?" link and sheet that explain each part of the art, plus a full-screen view |
-| The picked edge almost disappeared on pale blue and green art | A double edge: a thin dark line inside a light aqua line (see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)) |
-| "Please write a little more" made two testers pause | The warning now states the number: "Please write at least 20 words." (10 for follow-ups) |
-| Unease about the AI reading the journal | One line under the journal: "Palet's AI reads it for your art and doesn't keep it." |
-| A long press on a button opened the copy menu | Buttons and chips can no longer be text-selected |
+| What I saw | People | Level | Change |
+| :--- | :---: | :---: | :--- |
+| One tester wanted to know why their art looked that way before choosing | 1 of 5 | Medium | A "What shapes my art?" link and sheet explain each part, with a full-screen view of the art |
+| A light blue border nearly vanished on light blue and green art | 1 of 5 | Medium | A double border, one dark line and one light line (see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)) |
+| "Please write a little more" and "Please choose one" appeared for two testers, who fixed their answers alone | 2 of 5 | Low | The warning gives the number: "Please write at least 20 words." (10 for follow-ups) |
+| A long press on a button opened the phone's copy menu | 1 of 5 | Low | Buttons and chips no longer allow text selection |
 
-I also made two fixes I found myself during the review. Leaving unsaved edits now offers "Save your changes?" as the main button. Profiles now use "Not Now", the same label as Today's Palet.
+The unease about AI reading private words led to one more line, under the journal question: "Palet's AI reads it for your art and doesn't keep it." It names the AI, not Palet, on purpose. Palet itself does keep the journal, on the phone, and shows it to mutual matches.
 
-**Kept on purpose:**
+## Kept on purpose
 
-- **The AI opener.** It stays visibly Palet's own message. Research suggests the harm comes when AI text passes as a person's.
-- **The similarity number.** People already treated it as a hint, which is its intended role.
-- **The writing time.** Slowing down is the point of Palet.
-- **Instant replies.** Testers noticed personas replied at once, but that comes from the test setup.
+- **The AI opener:** it stays clearly labeled as Palet's own message. The harm comes when AI text passes as a person's.
+- **The similarity number:** people already used it as a hint, which is its job.
+- **The writing time:** slowing down is the point of Palet.
+- **Instant replies:** one tester noticed that personas replied at once. That came from the test setup, not the design.
 
 ## Limits
 
-- **Five people, one session each.** Interview studies usually need more people before new themes stop appearing. These are likely the strongest themes, not all of them.
-- **A narrow group.** Testers were young, mostly women and mostly art and design students, who may care more about art than most people.
-- **No rejection or waiting.** Personas always said yes and replied at once, so the study did not test how rejection or slow replies feel.
-- **The session ended at the chat.** The test build ended each session shortly after the persona's first message, so the study covers reaching the chat, not a conversation.
-- **Response bias.** Testers knew I made the app, and they used my phone instead of their own.
-- **Not retested.** The changes above came directly from the sessions, but I have not tested them with new users.
+- **Five people, one session each:** interview studies usually need 9 to 17 people before new themes stop appearing (Hennink and Kaiser, 2022). These are likely the strongest themes, not all of them.
+- **A narrow group:** four of the five chose Woman, while 65% of adult visitors to UK dating services are men (Ofcom, 2024). All five were young art and design students, who likely care about art more than most people.
+- **No rejection or waiting:** personas always said yes and replied at once. Choices without consequences may also get less care.
+- **Kind answers:** testers knew I made the app, which tends to make people kinder about a design.
+- **Leading follow-ups:** some of my follow-up questions in the interviews hinted at an answer, so I read those answers with care.
+- **Not retested:** every change above came from the sessions, but none has been tested with new users yet.

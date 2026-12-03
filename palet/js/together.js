@@ -17,15 +17,15 @@ import { mergeSeed } from './util.js';
 import { drawMergedLoop, motionToggle, removeSketch, releaseArt } from './art.js';
 import { el, button, wait, phone } from './ui.js';
 import { keepArtButton, saveLabel } from './keepArt.js';
-import { NATURE_WORDS, DAYS_WORDS, VALUE_WORDS, BRUSH_WORDS, HOBBY_WORDS, PARTICLE_WORDS, TASTE_WORDS, capital, mainKeyword } from './artWords.js';
+import { NATURE_WORDS, DAYS_WORDS, VALUE_WORDS, BRUSH_WORDS, HOBBY_WORDS, PARTICLE_WORDS, TASTE_WORDS, GRAIN_WORDS, capital, mainKeyword } from './artWords.js';
 
 // Short, friendly words for each keyword and what it paints (artWords.js). Each caption is a few words, so it can be
 // read in the 2 seconds it shows: a short title and an even shorter line under it.
-const GRAIN_WORDS = { mottled: 'a soft, mottled texture', chromatic: 'a colorful texture', film: 'an old-film texture', sand: 'a sandy texture', halftone: 'a dotted texture' };
+
+// the key that holds a value, such as the keyword behind a brush
 const keyOf = (table, value) => Object.keys(table).find((key) => table[key] === value);
-// the line under each caption starts with a capital letter, like every other line in the app (capital, artWords.js).
-// The word lists stay in small letters, so they can still be joined into lines like "Even more specks!"
-// "Warm meets calm", or "Calm, times two" when both are the same
+// "Warm meets calm", or "Calm, times two" when both are the same. The first word already has its capital
+// (capital, artWords.js), so only the second one is made small
 const meets = (a, b) => (a === b ? `${a}, times two` : `${a} meets ${b.toLowerCase()}`);
 
 // The steps, one part at a time, taking turns between you and the other person
@@ -299,7 +299,7 @@ export async function playTogether({ myAnalysis, mySeed, theirAnalysis, theirSee
     current = step;
     sketch.redraw();
     title.textContent = step.title;
-    sub.textContent = capital(step.sub);
+    sub.textContent = capital(step.sub); // the word lists stay in small letters, so they also work inside a line
     show(caption);
     const spots = step === steps[0] ? spotsOnScreen : null;
     if (step.last && !calm) {

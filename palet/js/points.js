@@ -11,7 +11,7 @@ const waiting = new Map(); // person id -> the points that are still being made
 const plain = (word) => plainWords(word.replace('#', ''));
 
 // simple points made without the AI, from the keywords both journals already have
-export function simplePoints(persona) {
+function simplePoints(persona) {
   const name = persona.name;
   const shared = state.analysis ? sharedKeywords(state.analysis, persona, 1) : [];
   const mineLife = state.analysis?.categories.lifestyle?.[0]?.keyword;

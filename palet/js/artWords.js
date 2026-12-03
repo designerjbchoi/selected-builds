@@ -6,9 +6,10 @@
 export const NATURE_WORDS = { Warm: 'warm', Playful: 'playful', Calm: 'calm', Expressive: 'expressive', Reserved: 'quiet' };
 export const DAYS_WORDS = { SlowPaced: 'slow', Spontaneous: 'spontaneous', Planned: 'planned', Homebody: 'homebody', Outgoing: 'outgoing' };
 export const VALUE_WORDS = { Caring: 'caring heart', Stability: 'steady side', Honest: 'honesty', Teamwork: 'team spirit', Growth: 'drive to grow' };
-export const BRUSH_WORDS = { watercolour: 'soft watercolor', cloud: 'fluffy clouds', ribbons: 'long ribbons', braid: 'braided strokes', swirl: 'swirly strokes' };
+export const BRUSH_WORDS = { watercolor: 'soft watercolor', cloud: 'fluffy clouds', ribbons: 'long ribbons', braid: 'braided strokes', swirl: 'swirly strokes' };
 export const HOBBY_WORDS = { Creative: 'creative side', Curious: 'curious mind', Active: 'active side', Outdoorsy: 'outdoorsy side', Sociable: 'social side' };
 export const PARTICLE_WORDS = { specks: 'tiny specks', sparkles: 'little sparkles', splatter: 'happy splashes', pollen: 'floating pollen', clusters: 'little clusters' };
+export const GRAIN_WORDS = { mottled: 'a soft, mottled texture', chromatic: 'a colorful texture', film: 'an old-film texture', sand: 'a sandy texture', halftone: 'a dotted texture' };
 export const TASTE_WORDS = { Cozy: 'cozy', Vibrant: 'bright', Nostalgic: 'nostalgic', Earthy: 'earthy', Urban: 'city' };
 
 // the first letter made big: "warm" -> "Warm"

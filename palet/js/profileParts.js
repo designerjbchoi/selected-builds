@@ -8,7 +8,7 @@ import { takeSelfie } from './camera.js';
 import { GENDERS, GOALS, YES_NO_UNSURE, YES_NO, SMOKING, SHOW_ME, FILTERS, QUESTION } from './content.js';
 
 // the words the user sees for a saved value, for example 'unsure' -> 'Not sure'
-export const nameOf = (list, value) => (list.find(([v]) => v === value) ?? [value, value])[1];
+const nameOf = (list, value) => (list.find(([v]) => v === value) ?? [value, value])[1];
 
 // ---------- parts of a profile ----------
 
@@ -103,7 +103,7 @@ export function journalFold(answers, id, closedLabel, openLabel) {
 
 // ---------- the four photo boxes ("Add your photos", and Edit in Me) ----------
 
-export const MAX_PHOTOS = 4;
+const MAX_PHOTOS = 4;
 
 // the photo boxes. getPhotos() gives the photos now, setPhotos(list) keeps a new list.
 // Every empty box opens the camera, so all four boxes show at once. ✕ removes a photo.
@@ -136,7 +136,7 @@ export function photoGrid(getPhotos, setPhotos, { retake = false } = {}) {
 // ---------- boxes for "About you" and "Who you want to meet" ----------
 
 // "Location  London only for now"
-export const locationNote = () => el('p', { class: 'small muted' }, el('b', { style: 'color:var(--color-label)' }, 'Location  '), 'London only for now');
+const locationNote = () => el('p', { class: 'small muted' }, el('b', { style: 'color:var(--color-label)' }, 'Location  '), 'London only for now');
 
 // keeps only numbers in a box, at most 2 of them (the boxes for ages)
 const twoDigits = (input) => { input.value = input.value.replace(/\D/g, '').slice(0, 2); return input.value; };

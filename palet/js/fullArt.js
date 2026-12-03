@@ -5,7 +5,7 @@ import { el, phone, button, svgIcon, afterPaint } from './ui.js';
 import { drawArt, removeSketch, showStill, motionToggle } from './art.js';
 
 // the magnifier: a round light button with a magnifying glass, left of the stop button on the art
-export const zoomIcon = () => svgIcon('<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#13110b" stroke-width="2.4"/><path d="M15 15l5 5" stroke="#13110b" stroke-width="2.6" stroke-linecap="round"/>');
+const zoomIcon = () => svgIcon('<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#13110b" stroke-width="2.4"/><path d="M15 15l5 5" stroke="#13110b" stroke-width="2.6" stroke-linecap="round"/>');
 const crossIcon = () => svgIcon('<path d="M6 6l12 12M18 6L6 18" stroke="#13110b" stroke-width="2.6" stroke-linecap="round"/>');
 
 export function zoomButton(label, analysis, seed) {

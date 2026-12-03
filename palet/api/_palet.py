@@ -3,10 +3,10 @@
 The AI key comes from GROQ_API_KEY (the Vercel project settings, or a .env file on your computer) and never goes to the phone.
 If there is no key, the app uses its pretend AI instead. Vercel does not turn files that start with an underscore into addresses.
 """
+import hmac
 import json
 import os
 import re
-import sys
 import threading
 import time
 import urllib.error
@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL = "openai/gpt-oss-120b"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MAX_CALLS_PER_HOUR = 120  # a limit, so a shared link cannot create a big bill
+MAX_CODE_TRIES_PER_HOUR = 60  # so nobody can find the access code by trying thousands of guesses
 
 KEYWORDS = {
     "personality": ["Warm", "Playful", "Calm", "Expressive", "Reserved"],
@@ -106,8 +107,9 @@ def read_env():
 ENV = {**read_env(), **os.environ}
 API_KEY = ENV.get("GROQ_API_KEY", "")
 ACCESS_CODE = ENV.get("PALET_ACCESS_CODE", "")
-calls = []  # times of recent AI calls
-calls_lock = threading.Lock()
+ai_calls = []  # times of recent AI calls
+code_tries = []  # times of recent access code checks
+limit_lock = threading.Lock()
 
 
 def prompt(name):
@@ -124,35 +126,42 @@ def meanings():
     return found
 
 
-def count_call():
-    """Every AI call counts toward the hourly limit."""
-    with calls_lock:
+def count(times, limit):
+    """Counts one more call toward an hourly limit. Code guesses have their own count, so they never use up the AI calls."""
+    with limit_lock:
         now = time.time()
-        calls[:] = [t for t in calls if now - t < 3600]
-        if len(calls) >= MAX_CALLS_PER_HOUR:
+        times[:] = [t for t in times if now - t < 3600]
+        if len(times) >= limit:
             raise RuntimeError("limit")
-        calls.append(now)
+        times.append(now)
+
+
+def code_matches(code):
+    # compare_digest takes the same time for any guess, so the time of the answer gives no hint about the code
+    return hmac.compare_digest(str(code).strip().encode(), ACCESS_CODE.encode())
 
 
 def ask_ai(system, user, temperature, seed=None):
-    count_call()
+    count(ai_calls, MAX_CALLS_PER_HOUR)
     body = {"model": MODEL, "temperature": temperature, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if seed is not None:
         body["seed"] = seed
     request = urllib.request.Request(GROQ_URL, data=json.dumps(body).encode(), headers={
         "Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json", "User-Agent": "palet-app/1.0"})
-    for attempt in range(3):
+    attempts = 3
+    for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 return json.loads(json.load(response)["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as error:
-            if error.code == 429 or error.code >= 500:
-                time.sleep(2 * (attempt + 1))
-                continue
-            raise
+            if error.code != 429 and error.code < 500:
+                raise
+            wait = 2 * (attempt + 1)  # busy or down: wait a little longer each time
         except (json.JSONDecodeError, KeyError):
-            time.sleep(1)
+            wait = 1
+        if attempt < attempts - 1:
+            time.sleep(wait)
     raise RuntimeError("the AI did not answer")
 
 
@@ -238,13 +247,23 @@ def points_ok(points, journals):
     return True
 
 
+# The prompt asks the ask point to start with a small word like these. Only these lose their capital
+# after "Ask {name} about", so a name such as "London" or "I" keeps it
+SMALL_STARTS = {"a", "an", "the", "her", "his", "their", "them", "how", "what", "why", "when", "where", "who",
+                "that", "this", "these", "those", "one", "some", "any", "all"}
+
+
 def tidy_point(point):
     """The ask point comes after "Ask {name} about", so it starts small and ends with a period."""
     text = no_dashes(point["text"].strip())
-    if point["kind"] == "ask":
-        text = re.sub(r"^(ask|chat)( \w+)? about\s+", "", text, flags=re.IGNORECASE).rstrip(".!")
-        return text[0].lower() + text[1:] + "." if text[:2] != "I " else text + "."
-    return text
+    if point["kind"] != "ask":
+        return text
+    text = re.sub(r"^(ask|chat)( \w+)? about\s+", "", text, flags=re.IGNORECASE).rstrip(".!")
+    if not text:
+        return text
+    if text.split()[0].lower() in SMALL_STARTS:
+        text = text[0].lower() + text[1:]
+    return text + "."
 
 
 def points(data):
@@ -274,10 +293,17 @@ def answer(name, method, headers, read_body):
     if method != "POST":
         return 405, {"error": "use POST"}
     if name == "check-code":
-        return 200, {"ok": not ACCESS_CODE or read_body().get("code", "").strip() == ACCESS_CODE}
+        if not ACCESS_CODE:
+            return 200, {"ok": True}
+        try:
+            count(code_tries, MAX_CODE_TRIES_PER_HOUR)
+        except RuntimeError:
+            return 429, {"error": "limit"}
+        body = read_body()
+        return 200, {"ok": code_matches(body.get("code", "") if isinstance(body, dict) else "")}
     if name not in TASKS:
         return 404, {"error": "unknown"}
-    if ACCESS_CODE and headers.get("X-Palet-Code", "") != ACCESS_CODE:
+    if ACCESS_CODE and not code_matches(headers.get("X-Palet-Code", "")):
         return 403, {"error": "code"}
     if not API_KEY:
         return 503, {"error": "no-ai"}

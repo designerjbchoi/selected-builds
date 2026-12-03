@@ -8,7 +8,7 @@ import { makeParticles } from './particles.js';
 // two people: only the main brush, a bit weaker, and the light watercolor if the main brush is not the watercolor
 function mergedBrushes(person) {
   const lead = { ...person.brushes[0], strength: MERGE.strength };
-  return lead.brush === 'watercolour' ? [lead] : [lead, { brush: 'watercolour', strength: BASE_STRENGTH, level: 0.5, base: true }];
+  return lead.brush === 'watercolor' ? [lead] : [lead, { brush: 'watercolor', strength: BASE_STRENGTH, level: 0.5, base: true }];
 }
 
 // analyses: one person [a] or two people [a, b]

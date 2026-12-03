@@ -726,7 +726,6 @@ p { margin: 0; }
 .toast.away { opacity: 0; }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-
 /* ---------- your picks (after Today's Palet) ----------
    Two artworks in a row. A picked card gets a soft aqua edge and a check mark. Tap again to unpick */
 .pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; }
@@ -858,7 +857,6 @@ button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 .final-end .btn { animation-delay: .6s; }
 @media (prefers-reduced-motion: reduce) { .final-logo, .final-body, .final-end .btn { animation: none; } }
 
-
 /* ================= selection and picked-art edge ================= */
 /* a long press on a button or chip never selects its words or opens the phone's Copy menu */
 .btn, .chip, button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -866,7 +864,6 @@ button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 /* a picked art: a thin brand-brown line (1.5px) at the art's edge, then the soft aqua line (3px) outside it,
    so the pick shows even on light blue and green art */
 .pick-card.on .pick-frame { box-shadow: 0 0 0 1.5px var(--brand-background), 0 0 0 4.5px var(--brand-secondary); }
-
 
 /* what shapes your art */
 .btn.text.art-meaning-link { align-self: flex-start; margin-top: 4px; padding: 0; min-height: 36px; } /* no side padding, so it starts at the same line as the words above */

@@ -57,16 +57,17 @@ function saveArtButton() {
   return keepArtButton(saveLabel('Download My Art'), () => myArtFiles(state.analysis, state.seed));
 }
 
-function problem(root, go, error) {
+// shown when a step fails. Try Again repeats only the step that failed
+function problem(root, go, error, title, retry) {
   root.replaceChildren(page({
     body: [el('div', { class: 'center' },
-      el('h1', { class: 'display' }, 'We couldn’t read your journal just now'),
+      el('h1', { class: 'display' }, title),
       el('p', { class: 'sub' }, error.limit
         ? 'We’ve reached today’s limit. Your writing is safe. Please try again in a few minutes.'
         : 'Your writing is safe on this phone. Nothing was lost.'))],
     actions: [
       button('Back to My Journal', () => go('journal'), 'secondary'),
-      button('Try Again', () => go('making')),
+      button('Try Again', retry),
     ],
   }));
 }
@@ -94,7 +95,7 @@ export async function render(root, { go, isCurrent }) {
         preloadStills([{ analysis: state.analysis, seed: state.seed }]).then(() => { if (isCurrent()) prepareArtScreen(); })]);
       save({ showMaking: false });
     } catch (error) {
-      if (isCurrent()) problem(root, go, error);
+      if (isCurrent()) problem(root, go, error, 'We couldn’t read your journal just now', () => go('making'));
       return;
     }
     if (!isCurrent()) return;
@@ -166,7 +167,7 @@ export async function render(root, { go, isCurrent }) {
         preloadStills(people.slice(0, 3)).then(() => { if (isCurrent()) prepareFirstCard(matches[0]); })]);
       if (isCurrent()) go('firstMatch');
     } catch (error) {
-      if (isCurrent()) problem(root, go, error);
+      if (isCurrent()) problem(root, go, error, 'We couldn’t find people just now', findPeople);
     }
   }
 }

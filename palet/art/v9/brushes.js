@@ -6,7 +6,7 @@ import { trace, traceBoth, smooth } from './field.js';
 
 // ----- watercolor (Caring) -----
 // Moves the middle of every edge a little. Doing this many times makes a wobbly edge.
-export function deform(random, points, depth, spread) {
+function deform(random, points, depth, spread) {
   let pts = points;
   for (let d = 0; d < depth; d++) {
     pts = pts.flatMap((a, i) => {
@@ -46,7 +46,7 @@ function layerShape(b, k, t) {
     return Array.from({ length: verts }, (_, i) => {
       const a = (i / verts) * TAU;
       const rr = r * (1 - lobeAmp / 2 + noise(i * lobeFreq, k) * lobeAmp);
-      return { x: field.centre.x + Math.cos(a) * rr, y: field.centre.y + Math.sin(a) * rr };
+      return { x: field.center.x + Math.cos(a) * rr, y: field.center.y + Math.sin(a) * rr };
     });
   }
   const D = A * 0.8;

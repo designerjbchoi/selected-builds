@@ -71,7 +71,7 @@ export function startOver() {
 }
 
 // removes everything this app saved on the phone
-export function clearSaved() {
+function clearSaved() {
   Object.keys(localStorage)
     .filter((key) => key.startsWith('palet.'))
     .forEach((key) => localStorage.removeItem(key));

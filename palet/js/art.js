@@ -63,13 +63,13 @@ function track(sketch) {
 }
 
 // an art made ahead for the next screen: it is set aside, so the screen change does not remove it (clearArt)
-export function setAside(sketch) {
+function setAside(sketch) {
   live = live.filter((s) => s !== sketch);
   return sketch;
 }
 
 // the next screen takes the art made ahead: from now on it belongs to this screen and goes when the screen goes
-export function bringBack(sketch) {
+function bringBack(sketch) {
   if (!live.includes(sketch)) live.push(sketch);
   return sketch;
 }
@@ -318,20 +318,20 @@ function mergedInBox(box, analysisA, seedA, analysisB, seedB, options) {
     { width: Math.round(width), height: Math.round(height), ...options }));
 }
 
-// makes a still picture of one person's art as a JPEG file (1080 x 1350 in shape, a phone photo shape,
-// drawn at double sharpness), so the user can keep it. The art is drawn in a hidden box, then the box is removed.
 // a name made safe for a file name: letters, numbers and dashes only (spaces become dashes)
 const fileWord = (text) => String(text).trim().replace(/\s+/g, '-').replace(/[^\p{L}\p{N}-]/gu, '') || 'Them';
 
-// the download names: Palet_My-Art_2026-11-17.jpg, Palet_My-Art_Video_2026-11-17.mp4,
+// makes a still picture of one person's art as a JPEG file (1080 x 1350 in shape, a phone photo shape,
+// drawn at double sharpness), so the user can keep it. The art is drawn in a hidden box, then the box is removed.
+// The download names: Palet_My-Art_2026-11-17.jpg, Palet_My-Art_Video_2026-11-17.mp4,
 // Palet_Art-with-Zoe_2026-11-17.jpg, Palet_Art-with-Zoe_Video_2026-11-17.mp4
-export function artImageFile(analysis, seed, { width = 1080, height = 1350 } = {}) {
+function artImageFile(analysis, seed, { width = 1080, height = 1350 } = {}) {
   return pictureFile((box) => createArtwork(box, analysis, seed, { width, height, animate: false }), 'Palet_My-Art', width, height);
 }
 
 // the same, for the merged art of two people (the one in the chat room, without the paper veil)
 // partner: the other person's name, so the file says who the art is with (Palet_Art-with-Zoe_2026-11-17.jpg)
-export function mergedImageFile(analysisA, seedA, analysisB, seedB, { width = 1080, height = 1350, partner = 'Them' } = {}) {
+function mergedImageFile(analysisA, seedA, analysisB, seedB, { width = 1080, height = 1350, partner = 'Them' } = {}) {
   return pictureFile((box) => createMergedArtwork(box, analysisA, analysisB, mergeSeed(seedA, seedB), { width, height, animate: false }),
     `Palet_Art-with-${fileWord(partner)}`, width, height);
 }
@@ -388,19 +388,18 @@ export function ourArtFiles(analysisA, seedA, analysisB, seedB, partner) {
   ]));
 }
 
-
 // the moving art as a video file. It is the 5-second loop played VIDEO_LOOPS times (10 seconds), starting and
 // ending on the same picture, so it also loops smoothly when a phone plays it again and again.
 const VIDEO_LOOPS = 2;
 
 // one person's moving art as a video, the same size as the still picture
-export function artVideoFile(analysis, seed, { width = 1080, height = 1350 } = {}) {
+function artVideoFile(analysis, seed, { width = 1080, height = 1350 } = {}) {
   return videoFile((box, onFrame, timeline) => createArtwork(box, analysis, seed,
     { width, height, animate: true, paused: true, density: 1, onFrame, timeline }), 'Palet_My-Art_Video');
 }
 
 // the same, for the merged art of two people (without the paper veil)
-export function mergedVideoFile(analysisA, seedA, analysisB, seedB, { width = 1080, height = 1350, partner = 'Them' } = {}) {
+function mergedVideoFile(analysisA, seedA, analysisB, seedB, { width = 1080, height = 1350, partner = 'Them' } = {}) {
   return videoFile((box, onFrame, timeline) => createMergedArtwork(box, analysisA, analysisB, mergeSeed(seedA, seedB),
     { width, height, animate: true, paused: true, density: 1, onFrame, timeline }), `Palet_Art-with-${fileWord(partner)}_Video`);
 }
@@ -425,10 +424,10 @@ function videoFile(makeSketch, name) {
     const day = new Date().toISOString().slice(0, 10);
     const chunks = [];
     const lastFrame = LOOP * VIDEO_LOOPS;
-    let frame = 0, track = null;
+    let frame = 0, videoTrack = null;
     const done = () => { sketch.remove(); box.remove(); };
     // the art is drawn only when we ask (it starts paused), always the picture for "frame"
-    const sketch = makeSketch(box, () => track?.requestFrame?.(), () => frame);
+    const sketch = makeSketch(box, () => videoTrack?.requestFrame?.(), () => frame);
     const start = (tries) => {
       const canvas = box.querySelector('canvas');
       if (!canvas) {
@@ -437,8 +436,8 @@ function videoFile(makeSketch, name) {
         return;
       }
       let stream = canvas.captureStream(0);
-      track = stream.getVideoTracks()[0];
-      if (!track.requestFrame) { stream = canvas.captureStream(FPS); track = stream.getVideoTracks()[0]; }
+      videoTrack = stream.getVideoTracks()[0];
+      if (!videoTrack.requestFrame) { stream = canvas.captureStream(FPS); videoTrack = stream.getVideoTracks()[0]; }
       const recorder = new MediaRecorder(stream, { mimeType: kind, videoBitsPerSecond: VIDEO_BITS_PER_SECOND });
       recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
       recorder.onerror = () => { done(); reject(new Error('video failed')); };
@@ -449,7 +448,7 @@ function videoFile(makeSketch, name) {
         resolve(new File(chunks, `${name}_${day}.${type === 'video/mp4' ? 'mp4' : 'webm'}`, { type }));
       };
       recorder.start();
-      track.requestFrame?.(); // the first picture is already drawn
+      videoTrack.requestFrame?.(); // the first picture is already drawn
       const began = performance.now();
       const tick = () => {
         const now = Math.floor(((performance.now() - began) * FPS) / 1000);

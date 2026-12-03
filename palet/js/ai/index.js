@@ -21,6 +21,8 @@ export async function getConfig() {
 
 export async function checkCode(code) {
   const response = await fetch('api/check-code', { method: 'POST', body: JSON.stringify({ code }) });
+  // too many tries in an hour also lands here, so it reads as "try again" and not as a wrong code
+  if (!response.ok) throw new Error('Code check failed');
   return (await response.json()).ok;
 }
 

@@ -14,8 +14,8 @@ export const PALETTES = {
   Reserved: { paper: '#fbf8f1', inks: ['#e8f2e4', '#c8e6cf', '#a2d3b4', '#78bc9a'] },
 };
 // core values: which brush paints
-export const BRUSH_BY_VALUE = { Caring: 'watercolour', Stability: 'cloud', Honest: 'ribbons', Teamwork: 'braid', Growth: 'swirl' };
-export const BRUSH_ORDER = ['watercolour', 'cloud', 'ribbons', 'braid', 'swirl']; // the order they are painted
+export const BRUSH_BY_VALUE = { Caring: 'watercolor', Stability: 'cloud', Honest: 'ribbons', Teamwork: 'braid', Growth: 'swirl' };
+export const BRUSH_ORDER = ['watercolor', 'cloud', 'ribbons', 'braid', 'swirl']; // the order they are painted
 export const SECOND_STRENGTH = 0.6;
 // a light watercolor under everyone whose values do not paint one, so future plans always show
 export const BASE_STRENGTH = 0.3;

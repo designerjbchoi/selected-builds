@@ -30,8 +30,7 @@ function valueOf(persona, key) {
   return persona[key];
 }
 
-// Show Me must work both ways: I want to see them, and they want to see me.
-// both people must want to see each other's gender. An empty Show me means "everyone".
+// Show Me must work both ways: I want to see them, and they want to see me. An empty Show Me means "everyone".
 function showMeBothWays(profile, filters, persona) {
   const iWantThem = !filters.interestedIn.length || filters.interestedIn.includes(persona.gender);
   return iWantThem && persona.interestedIn.includes(profile.gender);

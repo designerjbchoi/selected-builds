@@ -13,10 +13,11 @@ import { drawMerged, personaSeed, ourArtFiles } from '../art.js';
 import { playTogether } from '../together.js';
 import { saveArtSheet } from '../keepArt.js';
 import { finishPrototype } from '../finalScreen.js';
+import { FIXED_OPENING } from '../content.js';
 
 // the prototype ends 20 seconds after the other person's first message shows: until then the user can send
 // as many messages as they like. Then the last screen comes, with Reset (finalScreen.js)
-const TIME_UP_MS = 20000; // 20 seconds after the other person's message shows, the last screen comes, however many messages were sent
+const TIME_UP_MS = 20000;
 // after the user unmatches the last person there is no chat left, so the last screen comes this long after
 const ALL_UNMATCHED_END_MS = 3000;
 
@@ -175,10 +176,8 @@ export async function render(root, { go, isCurrent }) {
     const typing = (who, kind) => el('div', { class: `typing ${kind}`, role: 'status' },
       el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, `${who} is typing…`));
     // writes the text into the bubble one letter at a time, from left to right. Every letter is in its own
-    // little box from the start, hidden until it is "typed", so no letter ever moves. The line breaks, the
-    // spacing and the centering are the same from the first letter to the last. (Showing the text as two
-    // pieces, written and not yet written, made the letters shake a little, because the spacing between
-    // two letters changed where the pieces met.) The bubble grows one line at a time as the letters come.
+    // little box from the start, hidden until it is "typed", so the line breaks and spacing never change and
+    // no letter moves. The bubble grows one line at a time as the letters come.
     // Screen readers get the whole message at once
     async function typeInto(node, text) {
       const letters = [...text].map((letter) => el('span', { class: 'letter' }, letter));
@@ -197,7 +196,7 @@ export async function render(root, { go, isCurrent }) {
         lastTop = top;
         lines.style.height = `${lineCount * lineHeight}px`;
         if (i % 6 === 0) toEnd(false);
-        await wait(11); // fast typing, twice the old speed, still easy to read as it comes
+        await wait(11); // fast, but still easy to read as it comes
         if (!isCurrent()) return;
       }
       lines.style.height = '';
@@ -219,7 +218,7 @@ export async function render(root, { go, isCurrent }) {
       try {
         opening = topic.shared ? await createOpeningLine(topic.keyword, topic.category) : NO_SHARED_LINE;
       } catch {
-        opening = topic.shared ? 'You both have something in common here.' : NO_SHARED_LINE;
+        opening = topic.shared ? FIXED_OPENING : NO_SHARED_LINE;
       }
       dots.remove();
       keep({ opening, question, category });
@@ -286,7 +285,6 @@ export async function render(root, { go, isCurrent }) {
 
     // the user's messages so far (when they come back to the room), all of them, in order
     if (!fresh) sentBefore.forEach((text) => add(bubble(null, text, 'me')));
-
   }
 }
 

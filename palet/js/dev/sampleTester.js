@@ -4,7 +4,6 @@
 import { freshState } from '../state.js';
 
 // the sample user's profile, preferences and photos, in the same shape as the app saves them
-// (also used by the edit link, editStart.js)
 export function testerFrom(p) {
   return {
     profile: {

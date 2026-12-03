@@ -7,7 +7,7 @@
 import { el, button, toast, sheet, wait } from './ui.js';
 
 // true on a phone or tablet (a finger, not a mouse)
-export const onPhone = () => window.matchMedia('(pointer: coarse)').matches;
+const onPhone = () => window.matchMedia('(pointer: coarse)').matches;
 
 // the words on a save button: "Save to Photos" on a phone, and the laptop words (for example "Download My Art") otherwise
 export const saveLabel = (laptopLabel) => (onPhone() ? 'Save to Photos' : laptopLabel);
@@ -86,7 +86,7 @@ export function keepArtButton(label, files, kind = 'secondary', { onDone = null 
 }
 
 // starts the download of one file. keepMs: how long the file stays available after the tap
-export function downloadFile(file, keepMs) {
+function downloadFile(file, keepMs) {
   const url = URL.createObjectURL(file);
   const link = el('a', { href: url, download: file.name });
   document.body.append(link);

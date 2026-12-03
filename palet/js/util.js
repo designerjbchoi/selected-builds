@@ -21,9 +21,8 @@ export function seededRandom(seed) {
   };
 }
 
-// Makes the user's seed from their journal. The same words make the same artwork.
-// the seed for a user's art comes only from the questions and answers,
-// so keeping questions to the side (after going back) never changes the art
+// Makes the user's seed from their journal, so the same words make the same artwork. It comes only from the
+// questions and answers, so keeping questions to the side (after going back) never changes the art
 export function journalSeed(journal) {
   return hashString(JSON.stringify([journal.main, ...journal.followUps.map((f) => [f.question, f.answer])]));
 }

@@ -48,7 +48,7 @@ function mix(rows, valueOf) {
 }
 
 // If two keywords have the same score, their words decide. Alphabetical order would always pick the same early keywords.
-function strongestFirst(rows) {
+export function strongestFirst(rows) {
   const tieBreak = (row) => hashString(`${row.keyword}${row.words ?? ''}`);
   return [...rows].sort((a, b) => b.score - a.score || tieBreak(a) - tieBreak(b));
 }

@@ -30,8 +30,8 @@ export const ICONS = {
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
-// the arrow inside every back button. It is drawn as one line with round ends and a round corner,
-// and it sits in the exact middle of the circle (a text "‹" sat a little off the middle)
+// the arrow inside every back button: one line with round ends and a round corner. It is drawn, not typed,
+// so it sits in the exact middle of the circle
 export const backIcon = () => svgIcon('<path d="M15 5.5L8.5 12L15 18.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
 
 // a simple download icon: an arrow going down into a tray
@@ -182,7 +182,7 @@ export function similarLine(similarity) {
     button('What does this mean?', explainSimilar, 'text'));
 }
 
-export function explainSimilar() {
+function explainSimilar() {
   let close = null;
   close = sheet([
     el('h2', { class: 'similar-title' }, 'What “similar” means'),
