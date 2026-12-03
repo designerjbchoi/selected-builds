@@ -1,9 +1,9 @@
 # Palet
 
-A dating app prototype that shows what people write, and art made from it, before their photos.
+A dating app prototype where people meet through what they write, and through art made from it, before they see any photos.
 
-**Designed and directed solo.**
-MSc Creative Computing project, University of the Arts London, 2026.
+**Solo project.** MSc Creative Computing, University of the Arts London, 2026.<br>
+**Result:** tested with five people. All five reached the first chat, and ease of use scored 4.6 out of 5.
 
 ![Six Palet screens: the journal, your art, Today's Palet, a profile, the merged art and the first chat](docs/images/flow.jpg)
 

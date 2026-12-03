@@ -2,16 +2,18 @@
 
 Working products I designed and built. I'm JB Choi, a designer in London working across digital product design, UX/UI and brand.
 
-I design the product, the interface and the rules, and I build working versions, so ideas can be tested with real people instead of described in slides.
+I design the product, the interface and the rules, then build a working version so real people can test it.
+
+- **Portfolio:** [designerjbchoi.github.io/portfolio](https://designerjbchoi.github.io/portfolio/)
+- **LinkedIn:** [linkedin.com/in/jb-choi](https://www.linkedin.com/in/jb-choi/)
 
 ## Palet
 
 ![Palet screens](palet/docs/images/flow.jpg)
 
-A dating app prototype that shows what people write, and art made from it, before their photos. An AI reads a daily journal, code paints a watercolor artwork from it, and people meet through their art first.
+A dating app prototype where people meet through what they write, and through art made from it, before they see any photos. An AI reads a daily journal, and code paints a watercolor artwork from it.
 
-- **Role:** product, UX, UI, visual design, AI and art rules, user testing
+- **Result:** all five testers reached the first chat, and ease of use scored 4.6 out of 5
+- **Role:** solo project. Product, UX, UI, visual design, AI and art rules, user testing
 - **Stack:** HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq
 - **Code and docs:** [palet/](palet/)
-
-More projects will be added here.
