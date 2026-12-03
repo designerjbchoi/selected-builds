@@ -1,0 +1,139 @@
+// Matching. My code works out the similarity, not the AI.
+import { hashString, seededRandom, plainWords } from './util.js';
+
+const MATCH_COUNT = 6;
+const MAX_SCORE = 3;
+const KEYWORDS_PER_CATEGORY = 5;
+
+function scoresByKeyword(rows = []) {
+  return Object.fromEntries(rows.map((row) => [row.keyword, row.score]));
+}
+
+// In each category, the smaller the difference in scores, the closer the result is to 1.
+function categoryScore(rowsA, rowsB) {
+  const a = scoresByKeyword(rowsA);
+  const b = scoresByKeyword(rowsB);
+  const keywords = new Set([...Object.keys(a), ...Object.keys(b)]);
+  const difference = [...keywords].reduce((sum, key) => sum + Math.abs((a[key] ?? 0) - (b[key] ?? 0)), 0);
+  return 1 - difference / KEYWORDS_PER_CATEGORY / MAX_SCORE;
+}
+
+export function similarity(a, b) {
+  const names = Object.keys(a.categories);
+  const total = names.reduce((sum, key) => sum + categoryScore(a.categories[key], b.categories[key]), 0);
+  return Math.round((100 * total) / names.length);
+}
+
+// The persona saves "has children" as true or false. The filters use "yes" and "no".
+function valueOf(persona, key) {
+  if (key === 'hasChildren') return persona.hasChildren ? 'yes' : 'no';
+  return persona[key];
+}
+
+// Show Me must work both ways: I want to see them, and they want to see me.
+// both people must want to see each other's gender. An empty Show me means "everyone".
+function showMeBothWays(profile, filters, persona) {
+  const iWantThem = !filters.interestedIn.length || filters.interestedIn.includes(persona.gender);
+  return iWantThem && persona.interestedIn.includes(profile.gender);
+}
+
+// an empty box means no limit on that side: from 18, and no top age
+function fitsAge(filters, persona) {
+  return persona.age >= (filters.ageMin ?? 18) && persona.age <= (filters.ageMax ?? 99);
+}
+
+// A dealbreaker leaves people out. A filter that is not a dealbreaker is only a preference.
+function passesDealbreakers(filters, persona) {
+  if (filters.ageDealbreaker && !fitsAge(filters, persona)) return false;
+  for (const [key, rule] of Object.entries(filters)) {
+    if (!rule || !Array.isArray(rule.pick) || !rule.dealbreaker || !rule.pick.length) continue;
+    if (!rule.pick.includes(valueOf(persona, key))) return false;
+  }
+  return true;
+}
+
+// How many preferences (not dealbreakers) a person fits. Used only when two people are equally similar.
+function preferenceFit(filters, persona) {
+  let fit = fitsAge(filters, persona) ? 1 : 0;
+  for (const [key, rule] of Object.entries(filters)) {
+    if (rule && Array.isArray(rule.pick) && rule.pick.includes(valueOf(persona, key))) fit += 1;
+  }
+  return fit;
+}
+
+// Only the public fields go to the first match screen: no photos, age, motto or journal text.
+function publicCard(persona, myAnalysis) {
+  return {
+    id: persona.id,
+    name: persona.name,
+    similarity: similarity(myAnalysis, persona.analysis),
+    tags: persona.analysis.tags,
+    analysis: { categories: persona.analysis.categories },
+  };
+}
+
+// Shuffle with a fixed seed, so the order is not a ranking but stays the same after a refresh.
+function shuffle(list, seed) {
+  const random = seededRandom(seed);
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function findMatches(profile, filters, myAnalysis, personas, seed) {
+  const open = personas.filter((p) => showMeBothWays(profile, filters, p));
+  const rank = (list) => list
+    .map((p) => ({ p, sim: similarity(myAnalysis, p.analysis), fit: preferenceFit(filters, p) }))
+    .sort((a, b) => b.sim - a.sim || b.fit - a.fit || hashString(a.p.id) - hashString(b.p.id));
+  let chosen = rank(open.filter((p) => passesDealbreakers(filters, p))).slice(0, MATCH_COUNT);
+  // If nobody passes the dealbreakers, the prototype still shows the closest person who passes Show Me both ways.
+  if (!chosen.length) chosen = rank(open).slice(0, 1);
+  return shuffle(chosen.map(({ p }) => publicCard(p, myAnalysis)), seed);
+}
+
+// every keyword that is in both journals, in the same order as my keywords: its category, and both scores
+function keywordsInBoth(myAnalysis, persona) {
+  const both = [];
+  for (const [category, rows] of Object.entries(myAnalysis.categories)) {
+    for (const row of rows) {
+      const theirs = persona.analysis.categories[category]?.find((r) => r.keyword === row.keyword);
+      if (theirs) both.push({ category, keyword: row.keyword, mine: row.score, theirs: theirs.score });
+    }
+  }
+  return both;
+}
+
+// Up to two keywords that were found in both journals, strongest first, for the profile.
+// "SlowPaced" is shown as "Slow paced". If there are none, the list is empty.
+export function sharedKeywords(myAnalysis, persona, count = 2) {
+  const found = [];
+  for (const k of keywordsInBoth(myAnalysis, persona)) {
+    if (!found.some((f) => f.keyword === k.keyword)) {
+      found.push({ keyword: k.keyword, weak: Math.min(k.mine, k.theirs), both: k.mine + k.theirs });
+    }
+  }
+  found.sort((a, b) => b.weak - a.weak || b.both - a.both || a.keyword.localeCompare(b.keyword));
+  const words = (keyword) => {
+    const text = plainWords(keyword);
+    return text[0].toUpperCase() + text.slice(1);
+  };
+  return found.slice(0, count).map((f) => words(f.keyword));
+}
+
+// The strongest keyword both people share, for the icebreaker. A tie is broken by the two ids.
+export function sharedTopic(myAnalysis, persona) {
+  const shared = keywordsInBoth(myAnalysis, persona).map((k) => ({ category: k.category, keyword: k.keyword, score: Math.min(k.mine, k.theirs) }));
+  if (!shared.length) {
+    // no shared keyword: use the category of the user's strongest keyword
+    const mine = Object.entries(myAnalysis.categories)
+      .flatMap(([category, rows]) => rows.map((row) => ({ category, keyword: row.keyword, score: row.score })))
+      .sort((a, b) => b.score - a.score);
+    return { ...mine[0], shared: false };
+  }
+  const best = Math.max(...shared.map((s) => s.score));
+  const top = shared.filter((s) => s.score === best);
+  return { ...top[hashString(persona.id) % top.length], shared: true };
+}

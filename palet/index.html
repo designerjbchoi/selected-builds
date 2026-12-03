@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13110b">
+  <title>Palet</title>
+  <link rel="icon" href="icons/favicon-32.png">
+  <!-- Full screen on a phone: open the link in Safari, tap Share, then "Add to Home Screen".
+       Opened from the Home Screen, Palet fills the whole screen with no address bar. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Palet">
+  <!-- a dark status bar at the top, and the app starts just under it -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <!-- all the colors, sizes and fonts the app uses -->
+  <link rel="stylesheet" href="tokens.css">
+  <!-- the title font comes from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- p5 is loaded as a normal script. Every art drawing gets its own p5 (instance mode), so many can be on one screen. -->
+  <script src="vendor/p5-1.11.13.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- On a laptop, the app is shown inside a phone-sized frame (390 x 844). On a phone, it fills the screen. -->
+  <div id="phone">
+    <main id="app"></main>
+  </div>
+</body>
+</html>

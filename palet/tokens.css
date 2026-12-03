@@ -1,0 +1,152 @@
+/*
+ * Palet design tokens: brand colors, one dark theme
+ *
+ * Rules
+ * - Do not type values directly. Only use the variables in this file.
+ * - The minimum is WCAG 2.2 AA: text 4.5:1, large text and UI parts 3:1, touch targets 44px.
+ * - Text on a color fill (primary, secondary, accent) is always --color-on-tint (dark). Never put light text on a color fill.
+ * - Do not put primary, secondary and accent on top of each other (contrast only 1.07 to 1.19).
+ * - Never use color alone to show meaning. A picked chip turns from a dark fill to a light fill (a big change in brightness, 10.60:1 or more), and an error also gets an icon and a sentence.
+ * - There is one theme only. No light mode.
+ * - The contrast numbers are measured on background #13110b and surface #242117.
+ */
+
+:root {
+  /* ---------- Brand ---------- */
+  --brand-text: #fef9db;
+  --brand-background: #13110b; /* the dark brand brown behind every screen */
+  --brand-primary: #ccd8fe;
+  --brand-secondary: #a2dbe8; /* a soft aqua blue */
+  --brand-accent: #fcb897; /* a soft coral */
+
+  /* ---------- Color: surfaces ---------- */
+  --color-bg-grouped: var(--brand-background); /* screen background */
+  --color-surface: #242117;                    /* cards, bottom bar. The edge against the background is only decoration (1.17:1) */
+  --color-surface-raised: #332e21;             /* sheets, the backing of bigger views, messages you receive */
+
+  /* ---------- Color: text ---------- */
+  --color-label: var(--brand-text);  /* main text. 17.78 on background, 15.16 on surface, 12.74 on raised */
+  --color-label-secondary: #bab098;  /* secondary text, placeholder. 8.76 on background, 7.47 on surface, 6.28 on raised */
+  --color-link: var(--brand-secondary); /* text links. 12.43 on background, 10.60 on surface, 8.91 on raised. Always underline them */
+
+  /* ---------- Color: lines ---------- */
+  --color-separator: #443d2b;    /* lines for decoration only. No contrast rule */
+  --color-border-input: #797e91; /* edges of inputs, chips and checkboxes. A cool blue-gray made from primary (55%) and the background. 4.68 on background, 3.99 on surface, 3.35 on raised (UI needs 3:1 or more) */
+
+  /* ---------- Color: functional ---------- */
+  --color-button: var(--brand-primary);  /* main button fill. Its text is --color-on-tint (13.32) */
+  --color-tint: var(--brand-secondary);  /* selected marks, checks, progress bars. 10.60 on surface */
+  --color-on-tint: var(--brand-background); /* text and icons on a color fill. 13.32 on primary, 12.43 on secondary, 11.18 on accent */
+  --color-highlight: var(--brand-accent); /* small decorations like stars and marks. 11.18 on background */
+  --color-danger: var(--brand-accent);   /* error messages. 11.18 on background, 9.53 on surface. Always add an icon */
+  --color-focus: var(--brand-text);      /* 2px keyboard focus ring. 17.78 on background */
+
+  /* ---------- Color: brand accents on dark screens ----------
+     So the screens are not only cream and brown, small text parts use the other brand colors.
+     They are only for short labels and marks, never for long reading text. */
+  --color-eyebrow: var(--brand-accent);     /* small labels above a title: "Today's Journal", "Follow-up Question 1 of 2". 11.18 on background, 9.53 on surface */
+  --color-status: var(--brand-secondary);   /* counters and states: "1 of 6", "Asked" in a list. 12.43 on background, 10.60 on surface */
+  --color-hint: var(--brand-secondary);     /* the line under the journal question that asks for a longer answer. 12.43 on background. The only longer text in a brand color */
+  --color-section: var(--brand-accent);     /* section titles inside cards: "LIFESTYLE & PLANS". 11.18 on background, 9.53 on surface, 8.01 on raised */
+  --color-tag: var(--brand-primary);        /* life motto. (The similarity line is aqua now.) 13.32 on background, 11.36 on surface, 9.54 on raised */
+  --color-hashtag: var(--brand-accent);     /* hashtags (#MorningCoffee). 11.18 on background, 9.53 on surface, 8.01 on raised */
+  --color-emphasis: var(--brand-accent);    /* the key words in a hint, like "Swipe up". 11.18 on background */
+  --color-field-focus: var(--brand-secondary); /* edge of an input or the journal box while typing. 10.60 on surface (UI needs 3:1) */
+  --color-title: var(--brand-primary);         /* screen titles and pop-up titles: "About you". 13.32 on background, 9.54 on raised. The journal question is cream instead */
+  --color-field-label: var(--brand-text);      /* the short question above a field or chips: "Nickname", "Show me". Cream, so it does not compete with the title. 17.78 on background, 15.16 on surface */
+  --color-icon: var(--brand-secondary);        /* the back arrow. 10.60 on surface (UI needs 3:1) */
+  /* Where three marks sit side by side (start steps, waiting dots), they use coral, aqua and blue in this order,
+     so no screen leans on cream alone. The marks are never put on top of each other. */
+
+  /* ---------- Color: over art ---------- */
+  --color-badge-idle: rgb(0 0 0 / 0.28);       /* inside of a check button before it is picked, so the white ring shows even on bright art */
+  --color-scrim: rgb(254 249 219 / 0.88);      /* backing for text on top of art. Text on it only uses --color-on-scrim */
+  --color-on-scrim: var(--brand-background);  /* text on the backing. 13:1 or more even on black art */
+  /* Chat messages on the light chat background */
+  --chat-top-bg: #fdccab;                    /* the chat's top bar: the brand coral with a little brand cream (70% coral, 30% cream). The name on it is 12.94:1 */
+  --chat-host-bg: rgb(254 228 215 / 0.95);  /* Palet's messages: the brand coral mixed with white (38% coral), light and soft, a little see-through */
+  --chat-host-text: #2e2c27;                /* the brand brown with a little gray, dark and easy to read. 11.48:1 */
+  --chat-host-font: ui-serif, "New York", Georgia, serif; /* Palet's messages only: the phone's serif made for small text */
+  --chat-them-bg: #c7e9f1;                  /* the other person's messages: the brand aqua made lighter (60% aqua, 40% white) */
+  --chat-them-text: var(--brand-background); /* the dark brand brown. 14.7:1 on the light aqua */
+  --chat-me-bg: var(--brand-primary);       /* your messages: lavender */
+  /* the three dots in "Zoe is typing…": the brand coral, lavender and aqua made deeper, so they show on the light
+     message colors (the brand colors as they are would be almost the same as the light aqua and coral bubbles) */
+  --typing-dot-1: #e9845a;  /* coral, 2.1:1 on the light aqua */
+  --typing-dot-2: #7488ea;  /* lavender, 2.5:1 */
+  --typing-dot-3: #2f9ab4;  /* aqua, 2.6:1 */
+  --chat-me-text: #000;                     /* black. About 14.5:1 on lavender */
+  /* For the chat background, the art code lays a white layer on top at 70% (MERGE.veil 179, MERGE.veilColor white). Text on it uses --color-on-scrim. The worst case is 8.8:1 */
+
+  /* ---------- Small buttons on art ---------- */
+  --ring-soft: 0 0 0 4px rgb(255 255 255 / 0.35); /* a soft see-through white ring around small round buttons on art and photos (pause, remove). Only decoration */
+
+  /* ---------- Splash ---------- */
+  --splash-bg: var(--brand-primary);
+  --splash-mid: #fdd9b9; /* halfway between coral and cream. Dark text 14.20:1 */
+  --splash-wash: linear-gradient(225deg, var(--brand-accent) 22%, var(--splash-mid) 50%, var(--brand-text) 78%);
+  --splash-dot: 44px;
+  --splash-duration: 4.1s; /* under 5 seconds. The last 0.5s is the change to the dark screen */
+  --text-splash-tagline: 1rem; /* 16px */
+
+  /* ---------- Typography: family ---------- */
+  /* Body text, buttons, inputs and captions: SF Pro, the iOS standard font. It is not added as a web file. The system font is used, so Apple devices show SF Pro and other devices show their own font. */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  /* Only for the logo and big titles: DM Serif Display (OFL). The font file has one weight, 400. Only at 22px or bigger.
+     The journal question and the name on the decision card are bold (700): the browser makes them bold, and we keep that look.
+     The woff2 file goes inside the app (added during development) */
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --weight-display: 400;
+  /* Logo "Palet": DM Serif Display Italic, letter spacing -0.025em */
+  --logo-style: italic;
+  --logo-tracking: -0.025em;
+  --title-tracking: 0.01em; /* a tiny bit of space between letters for DM Serif Display titles and questions. Not for the logo */
+
+  /* ---------- Typography: sizes ---------- */
+  --text-logo: 3rem;            /* 48px logo "Palet". --font-display */
+  --text-large-title: 2.125rem; /* 34px screen title. --font-display */
+  --text-title-2: 1.375rem;     /* 22px today's question, surprise text. The smallest size that can use --font-display */
+  --text-headline: 1.0625rem;   /* 17px buttons, strong text */
+  --text-body: 1.0625rem;       /* 17px journal text. It must be 16px or more, or iOS zooms in when you type */
+  --text-subhead: 0.9375rem;    /* 15px follow-up questions, hints */
+  --text-footnote: 0.8125rem;   /* 13px captions. Never smaller than this */
+
+  /* ---------- Typography: line heights ---------- */
+  --leading-logo: 3.25rem;          /* 52px */
+  --leading-large-title: 2.5625rem; /* 41px */
+  --leading-title-2: 1.75rem;       /* 28px */
+  --leading-headline: 1.375rem;     /* 22px */
+  --leading-body: 1.5rem;           /* 24px */
+  --leading-subhead: 1.25rem;       /* 20px */
+  --leading-footnote: 1.125rem;     /* 18px */
+
+  /* ---------- Typography: weights ---------- */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Spacing: the name is the px value ---------- */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+
+  /* ---------- Radius ---------- */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* ---------- Layout ---------- */
+  --page-min: 390px; /* the width the design is made for */
+  --page-max: 430px; /* the widest screen we support */
+  --page-gutter: var(--space-16);
+  --grid-gap: var(--space-12);
+  --art-aspect: 4 / 5;
+  --touch-min: 44px;
+  --badge-size: 28px;
+  --border-hairline: 0.5px;
+  --border-badge: 2px;
+  --border-selected: 3px;
+  --border-focus: 2px;
+}

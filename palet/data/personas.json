@@ -1,0 +1,5603 @@
+[
+ {
+  "id": "p01",
+  "name": "Maya",
+  "age": 20,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p01-1-face.jpg",
+   "data/photos/p01-2-side.jpg",
+   "data/photos/p01-3-full.jpg"
+  ],
+  "motto": "Be gentle, then be brave.",
+  "icebreakerReplies": {
+   "personality": "Hi there, {name}! People think I'm shy. I'm just listening. I’ll show up weeks later with soup if you mention a cold 😂",
+   "coreValues": "Hi there, {name}! A friend told me my poem was bad and then stayed to help me fix it. 😊",
+   "hobbies": "Hi there, {name}! Mushrooms! I can show you which ones will kill you 😂",
+   "tastes": "Hi there, {name}! Wet leaves after rain, I'm instantly seven and in wellies. 😊",
+   "lifestyle": "Hi there, {name}! Soup, a slow walk and reading too late. just perfect 😌",
+   "futurePlans": "Hi there, {name}! I’m hoping for a place with a tiny garden and friends I can just pop over to. Feels right 😌"
+  },
+  "journal": {
+   "main": "I wake up around nine because my curtains don't really close. I usually make toast and tea for my flatmate before her shift since she forgets to eat otherwise, and I check in on Mr Lewis next door. After that I read my mushroom book on the floor (it started as a joke, I'm now very invested) and walk the long way through the park. It's a slow day, and I like it muddy.",
+   "followUps": [
+    {
+     "question": "When you bring toast and tea to your flatmate before her shift, what little habit makes the gesture feel special for you?",
+     "answer": "I cut it into triangles because her mum used to. And I try to get a bit better at something each month, right now it's listening properly instead of waiting for my turn. This month I'm learning to sew, badly."
+    },
+    {
+     "question": "You mentioned checking on old Mr Lewis next door, how do you see caring for neighbors fitting into your future plans?",
+     "answer": "I'd like a little house near people I care about, with a garden I can ruin. Knowing my neighbours matters to me. I want to build that slowly."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#MuddyWalk",
+    "#SewingJourney",
+    "#NeighbourCheck"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "make toast and tea for my flatmate before her shift since she forgets to eat otherwise, and I check in on Mr Lewis next door"
+     },
+     {
+      "keyword": "Calm",
+      "score": 1,
+      "words": "It's a slow day, and I like it muddy."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "make toast and tea for my flatmate before her shift since she forgets to eat otherwise, and I check in on Mr Lewis next door"
+     },
+     {
+      "keyword": "Growth",
+      "score": 2,
+      "words": "I try to get a bit better at something each month, right now it's listening properly instead of waiting for my turn. This month I'm learning to sew, badly."
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I'm learning to sew, badly"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "I read my mushroom book on the floor (it started as a joke, I'm now very invested)"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "I like it muddy."
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "It's a slow day, and I like it muddy."
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "read my mushroom book on the floor"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "I'd like a little house near people I care about, with a garden I can ruin."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p02",
+  "name": "Chloe",
+  "age": 20,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p02-1-face.jpg",
+   "data/photos/p02-2-side.jpg",
+   "data/photos/p02-3-full.jpg"
+  ],
+  "motto": "Wear the loud jacket. Bring your friends.",
+  "icebreakerReplies": {
+   "personality": "heyy {name}! lol everyone thinks I'm shallow cos i love clothes but honestly i'm putting my whole soul into this denim 😅",
+   "coreValues": "heyy {name}! my friend lent me her last clean top before my interview and wore a towel to lunch 😂",
+   "hobbies": "heyy {name}! omg i can save any dead jacket with scissors and bad decisions, lol 😅",
+   "tastes": "heyy {name}! omg body glitter!! takes me straight back to being 13 at the school disco so weird lol 😆",
+   "lifestyle": "heyy {name}! coffee with a friend, thrifting with two, dinner with five, tuesdays need a guest list 😂",
+   "futurePlans": "heyy {name}! anywhere with a good market and cheap flights out, so i can keep chasing new vibes and cheap getaways 😆"
+  },
+  "journal": {
+   "main": "omg ten probably, mascara still on 😅 by noon the group chat has turned into a mission and four of us are in a charity shop styling each other, it's literally a team sport! I found my mum's exact butterfly top from 2003 once and cried in the changing room and I'm NOT sorry. I tell the whole shop how I feel about everything. we end up at someone's flat cutting up old jeans. love that for us burst into happy tears at a bus stop last week because of a song 😭",
+   "followUps": [
+    {
+     "question": "When you cried in the changing room over your mum's butterfly top, what did you do to comfort the person with you?",
+     "answer": "there were four of us in there so it became a group thing lol. someone held the tissues and someone found the matching skirt. nobody shops alone on my watch!"
+    },
+    {
+     "question": "How do you see yourself using the jeans you cut up in the next few months?",
+     "answer": "bucket hat first, then a bag, then I'm off!! I want a whole year somewhere new, Tokyo or Lagos, just seeing what everyone wears"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#ButterflyTop",
+    "#CharityShopStyling",
+    "#TokyoDream"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "it's literally a team sport!"
+     },
+     {
+      "keyword": "Expressive",
+      "score": 2,
+      "words": "burst into happy tears at a bus stop last week because of a song 😭"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Teamwork",
+      "score": 2,
+      "words": "four of us are in a charity shop styling each other, it's literally a team sport!"
+     },
+     {
+      "keyword": "Caring",
+      "score": 1,
+      "words": "nobody shops alone on my watch!"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "cutting up old jeans"
+     },
+     {
+      "keyword": "Sociable",
+      "score": 2,
+      "words": "four of us are in a charity shop styling each other"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "found my mum's exact butterfly top from 2003"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "noon the group chat has turned into a mission"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "four of us are in a charity shop styling each other"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "I want a whole year somewhere new, Tokyo or Lagos"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p03",
+  "name": "Aisha",
+  "age": 20,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p03-1-face.jpg",
+   "data/photos/p03-2-side.jpg",
+   "data/photos/p03-3-full.jpg"
+  ],
+  "motto": "Look closely. It's all in there somewhere.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}. I come across as unfriendly, apparently. I'm still figuring out what to say 😅",
+   "coreValues": "Hi {name}. my aunt has kept every small promise for twenty years. i guess that’s why i trust anyone who never breaks the little things 😌",
+   "hobbies": "Hi {name}. i'd show you how to really look at a teacup, notice the tiny details, it's kinda meditative 😌",
+   "tastes": "Hi {name}. chai with way too much cardamom hits me with home vibes, mum's blanket and museum mornings 🥹",
+   "lifestyle": "Hi {name}. College, same library seat, home by six, dinner with my family and tea 😌",
+   "futurePlans": "Hi {name}. i'd love to be near my parents, in a house with a reading corner. that's my dream 😌"
+  },
+  "journal": {
+   "main": "I get up at eight, before anyone can ask me anything. I take my sketchbook to the same room in the museum and spend a couple of hours on one Persian tile, trying to work out why the blue looks sad. I want to know how it was made. Then I go home to my mum's chai and my blanket. I don't really go to parties.",
+   "followUps": [
+    {
+     "question": "How do you share your mum's chai with the people around you?",
+     "answer": "I keep a flask and bring it in. Same recipe every time. People know it will be there, and I think being reliable is how I show I care. I've had the same desk and the same route for four years, and I like that."
+    },
+    {
+     "question": "What new question would you like to explore in the next few months, and how might you go about finding the answer?",
+     "answer": "Why those old tile patterns repeat the way they do. I'd like to study it properly, and one day teach my own children to look this closely at things."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#PersianTiles",
+    "#MumsChai",
+    "#SketchbookSessions"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 2,
+      "words": "I don't really go to parties."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 3,
+      "words": "I've had the same desk and the same route for four years, and I like that."
+     },
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "People know it will be there, and I think being reliable is how I show I care."
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "Why those old tile patterns repeat the way they do."
+     },
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I take my sketchbook to the same room in the museum and spend a couple of hours on one Persian tile"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "my mum's chai and my blanket"
+     },
+     {
+      "keyword": "Nostalgic",
+      "score": 1,
+      "words": "old tile patterns"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Homebody",
+      "score": 2,
+      "words": "I don't really go to parties."
+     },
+     {
+      "keyword": "Planned",
+      "score": 1,
+      "words": "Same recipe every time."
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 2,
+      "words": "one day teach my own children to look this closely at things"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "I'd like to study it properly"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p04",
+  "name": "Sofia",
+  "age": 20,
+  "gender": "woman",
+  "interestedIn": [
+   "woman",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p04-1-face.jpg",
+   "data/photos/p04-2-side.jpg",
+   "data/photos/p04-3-seated.jpg",
+   "data/photos/p04-4-full.jpg"
+  ],
+  "motto": "Eat first. Argue after.",
+  "icebreakerReplies": {
+   "personality": "hiya {name}! people think I'm calm. this ends the moment you put cream in carbonara 😂",
+   "coreValues": "hiya {name}! my boss tasted my worst dish and actually told me why it was bad, then showed me 😆",
+   "hobbies": "hiya {name}! i’ll show you how to spot a lying tomato, squeeze it, check the skin and trust the scent 😂",
+   "tastes": "hiya {name}! basil and hot stone. i'm eight and stealing from my nonna's windowsill 😋",
+   "lifestyle": "hiya {name}! early shift, burn my arm on the grill, then staff dinner at 4, later dozed off during a film 😂",
+   "futurePlans": "hiya {name}! above my own restaurant, i want to hear the first orders from bed 😂"
+  },
+  "journal": {
+   "main": "so my nonna rings at nine every Saturday to check I'm alive and also to tell me what I did wrong with my sauce, she can smell it through the phone I swear. then I go to the market and walk around slowly squeezing tomatoes, buy too much bread, and try to cook what her kitchen in Bari smelled like. some food just tastes like 1994 and I wasn't even born. I'll have my own place one day, it's the plan! also I should say I ring my brother every time the sauce works because he's the only one who pretends to care, and then I take a plate to the lady downstairs even though she says she's not hungry, she always is. last week I burnt the garlic and my nonna knew before I told her, I don't know how, I think she has people.",
+   "followUps": [
+    {
+     "question": "When she calls to check you’re alive, how do you let her know you value her support?",
+     "answer": "I call back and let her shout haha. sometimes I tell her it went wrong even if it didn't, so she can teach me again. I'm still getting better at the basil"
+    },
+    {
+     "question": "When you imagine having your own place, what’s the first small morning routine you’d love to start there?",
+     "answer": "espresso and then walking to my own restaurant! I'm training in a kitchen now and honestly I'll work every hour for it. people will queue. they'll complain but they'll queue"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#NonnaSauce",
+    "#BasilTraining",
+    "#BariKitchen"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 2,
+      "words": "let her shout haha"
+     },
+     {
+      "keyword": "Warm",
+      "score": 1,
+      "words": "I take a plate to the lady downstairs even though she says she's not hungry"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "I take a plate to the lady downstairs even though she says she's not hungry"
+     },
+     {
+      "keyword": "Growth",
+      "score": 2,
+      "words": "I'm still getting better at the basil"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "try to cook what her kitchen in Bari smelled like"
+     },
+     {
+      "keyword": "Active",
+      "score": 1,
+      "words": "walk around slowly squeezing tomatoes"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "some food just tastes like 1994"
+     },
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "burnt the garlic"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "I'll have my own place one day, it's the plan"
+     },
+     {
+      "keyword": "SlowPaced",
+      "score": 1,
+      "words": "walk around slowly squeezing tomatoes"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "training in a kitchen now and honestly I'll work every hour for it"
+     },
+     {
+      "keyword": "HomeBuilder",
+      "score": 1,
+      "words": "I'll have my own place one day, it's the plan"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p05",
+  "name": "Grace",
+  "age": 20,
+  "gender": "woman",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p05-1-face.jpg",
+   "data/photos/p05-2-side.jpg",
+   "data/photos/p05-3-full.jpg"
+  ],
+  "motto": "Slow down. The hill will still be there.",
+  "icebreakerReplies": {
+   "personality": "Oh hi {name}! lol my friends call me lazy but I'm just saving energy for the people I love 😆",
+   "coreValues": "Oh hi {name}! My grandad always walked on the road side of the pavement and never mentioned it, so i just knew i could trust him. 😌",
+   "hobbies": "Oh hi {name}! I can teach you to breathe on a long walk. Sounds stupid, really helps. 😅",
+   "tastes": "Oh hi {name}! Wet soil and my mum's rosemary takes me straight back to the hill. love that vibe 😁",
+   "lifestyle": "Oh hi {name}! a good tuesday is a slow run, tea on the back step, then a long chat with my mum while we watch the dogs 😊",
+   "futurePlans": "Oh hi {name}! small house with a garden, close enough to walk to my mum's 😌"
+  },
+  "journal": {
+   "main": "I wake up at nine and nothing happens fast after that. Tea on the back step, a long stretch, then a very slow walk up the hill with my mum, stopping for every dog. I bring her a flask because her knees are bad and she won't admit it. We sit on the grass for ages. I don't look at a clock all day. That's my favourite thing about it.",
+   "followUps": [
+    {
+     "question": "When you bring your mum a flask, how do you decide which drink to choose for her?",
+     "answer": "She likes ginger tea with too much honey so I make that and act like it was an accident. She's never said thank you and that's completely fine."
+    },
+    {
+     "question": "In the coming years, how do you see your weekend walk with your mum evolving?",
+     "answer": "One day she'll need to go slower than this and I'll go slower too. I'd love my own little house at the bottom of that hill with a bench outside for her."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#HillWalk",
+    "#GingerTea",
+    "#BenchDream"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "I bring her a flask because her knees are bad"
+     },
+     {
+      "keyword": "Calm",
+      "score": 1,
+      "words": "nothing happens fast after that"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "She likes ginger tea with too much honey so I make that"
+     },
+     {
+      "keyword": "Stability",
+      "score": 1,
+      "words": "I don't look at a clock all day"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Outdoorsy",
+      "score": 2,
+      "words": "slow walk up the hill with my mum, stopping for every dog"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "Tea on the back step"
+     },
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "sit on the grass for ages"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "nothing happens fast after that"
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "I'd love my own little house at the bottom of that hill"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "own little house at the bottom of that hill"
+     },
+     {
+      "keyword": "FamilyMinded",
+      "score": 1,
+      "words": "One day she'll need to go slower than this and I'll go slower too"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p06",
+  "name": "Priya",
+  "age": 21,
+  "gender": "woman",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p06-1-face.jpg",
+   "data/photos/p06-2-side.jpg",
+   "data/photos/p06-3-seated.jpg",
+   "data/photos/p06-4-full.jpg"
+  ],
+  "motto": "Good notes save lives. Mostly mine.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}. haha everyone assumes i’m strict, but once we lock in a plan i’m actually pretty relaxed 😎",
+   "coreValues": "Hi {name}. honestly, my study partner sent me her notes when i was sick, no ask. that kinda sealed the trust for me 😊",
+   "hobbies": "Hi {name}. I'd show you how to read a tough book without crying, pencils, notes, and pausing for breath. Got a tear-jerker you love? 🤓",
+   "tastes": "Hi {name}. Old library paper. I'm eleven, hiding from PE with Persuasion 😆",
+   "lifestyle": "Hi {name}. my tuesday is library at 9, lecture later, quick gym, then call my sis before bed 😊",
+   "futurePlans": "Hi {name}. I'd love to be living near a great library on a five-year contract, so I can be surrounded by books all the time 😏"
+  },
+  "journal": {
+   "main": "7:45, and yes, there is a list. Library at nine for the good desk, then study group, where I bring the snacks and the highlighters. I'm rereading Austen and looking up every odd word, because I can't leave a question alone, and that old paperback smell is basically my childhood. I ring my sister in the evening. By bedtime everything is ticked off, which is my idea of a good day. My sister panicked about her flat last week. I made a list and finished my sandwich.",
+   "followUps": [
+    {
+     "question": "During your phone call with your sister, what's a simple gesture you do that shows you care?",
+     "answer": "I remember her exam dates and text her the night before. We're a good team really. She panics, I make the timetable."
+    },
+    {
+     "question": "How might an old paperback inspire a future goal you want to achieve this year, and what small step could you take now?",
+     "answer": "It already has. I'm making a five-year plan to become a university librarian. Step one is my master's application in January, and yes, there's a spreadsheet."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#LibraryDesk",
+    "#PaperbackNostalgia",
+    "#StudyGroupSnacks"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 1,
+      "words": "everything is ticked off"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Growth",
+      "score": 2,
+      "words": "I'm making a five-year plan to become a university librarian"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "We're a good team really"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 2,
+      "words": "I can't leave a question alone"
+     },
+     {
+      "keyword": "Creative",
+      "score": 1,
+      "words": "I bring the snacks and the highlighters"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "old paperback smell is basically my childhood"
+     },
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "good desk"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "yes, there's a spreadsheet"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "five-year plan to become a university librarian"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "five-year plan"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p07",
+  "name": "Hana",
+  "age": 21,
+  "gender": "woman",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p07-1-face.jpg",
+   "data/photos/p07-2-side.jpg",
+   "data/photos/p07-3-full.jpg"
+  ],
+  "motto": "Quiet people are taking notes.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}. lol everyone thinks I'm sad because of my face but I'm actually fine 😆",
+   "hobbies": "Hello {name}. I’d show you how to watch a single shot properly, it only takes like thirty seconds 🤓",
+   "tastes": "Hello {name}. Rain on a cinema queue in Seoul always hits me, like that cozy drizzle while waiting for the next film. 🥹",
+   "lifestyle": "Hello {name}. lectures, a walk, one film. just that, lowkey and cozy 😌",
+   "futurePlans": "Hello {name}. a quiet flat with a good screen, with someone who plans to stay. sounds cozy 😌",
+   "coreValues": "Hello {name}. A friend told me she hated my favourite film, and explained why. I respected that 😆"
+  },
+  "journal": {
+   "main": "8:15. I plan a double bill the night before, an old Ozu film and something Korean. Beanbag, blanket, then I read about how they shot it. If the plan falls through I'm fine.",
+   "followUps": [
+    {
+     "question": "When you notice someone’s mood shift during a quiet evening, what do you do to support them?",
+     "answer": "I tell them quietly that I noticed. I won't pretend it's fine. Then I make tea and sit nearby. I told my flatmate her script wasn't good. It wasn't, and she thanked me later."
+    },
+    {
+     "question": "When you plan a double bill the night before, what’s your go‑to way to choose the two movies?",
+     "answer": "One they love and one that scares them. I've kept a list for years. I'd like to share it with one person for a long time."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#BeanbagNight",
+    "#OzuCinema",
+    "#TeaAndTalk"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "If the plan falls through I'm fine"
+     },
+     {
+      "keyword": "Warm",
+      "score": 1,
+      "words": "I make tea and sit nearby"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 2,
+      "words": "I won't pretend it's fine"
+     },
+     {
+      "keyword": "Caring",
+      "score": 1,
+      "words": "I make tea and sit nearby"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 2,
+      "words": "then I read about how they shot it"
+     },
+     {
+      "keyword": "Creative",
+      "score": 1,
+      "words": "I plan a double bill the night before"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "Beanbag, blanket"
+     },
+     {
+      "keyword": "Nostalgic",
+      "score": 1,
+      "words": "old Ozu film"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "I plan a double bill the night before"
+     },
+     {
+      "keyword": "SlowPaced",
+      "score": 1,
+      "words": "If the plan falls through I'm fine"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "I'd like to share it with one person for a long time"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p08",
+  "name": "Zoe",
+  "age": 22,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "sometimes",
+  "photos": [
+   "data/photos/p08-1-face.jpg",
+   "data/photos/p08-2-side.jpg",
+   "data/photos/p08-3-seated.jpg",
+   "data/photos/p08-4-full.jpg"
+  ],
+  "motto": "Do the scales. Then break them.",
+  "icebreakerReplies": {
+   "personality": "hey {name}. people think i'm tough, but i actually cried at a tesco advert in march 😂",
+   "coreValues": "hey {name}. my teacher made me play a song again until it was honest 😌",
+   "hobbies": "hey {name}. i'd show you three chords, play them badly and just have fun with it 😆",
+   "tastes": "hey {name}. rain on a field and damp amps, glastonbury, i was 16, that vibe hits me every time. 🥹",
+   "lifestyle": "hey {name}. scales at 8, lessons at 10, field at 4, gig if i'm lucky 😌",
+   "futurePlans": "hey {name}. bristol probably, near good studios cause i love the vibe 😏"
+  },
+  "journal": {
+   "main": "up at 8.30 with or without an alarm, i've got a schedule and a guitar that's better than me. two hours of scales, then i teach a kid down the road who's frankly overtaking me. in the afternoon i get the open mic lot together cos music means nothing without people in a room. walk in a muddy field after to clear my head broke a string mid gig last month, just changed it and carried on",
+   "followUps": [
+    {
+     "question": "When you teach that kid, how do you encourage them when they get frustrated with a new chord?",
+     "answer": "i tell him i was way worse at his age, which is true. then we split it into smaller bits. being bad at something for ages is how you get better"
+    },
+    {
+     "question": "How do you imagine your weekend routine changing in the next few years, especially the walk in a muddy field to clear your head?",
+     "answer": "hopefully teaching less and touring more. proper album by 25 and a career that pays for my own strings. keeping the field though"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#MuddyField",
+    "#OpenMic",
+    "#AlbumBy25"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 3,
+      "words": "just changed it and carried on"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Growth",
+      "score": 2,
+      "words": "being bad at something for ages is how you get better"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "open mic lot together"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "walk in a muddy field"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "i've got a schedule"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "proper album by 25 and a career that pays for my own strings"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p09",
+  "name": "Amara",
+  "age": 22,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p09-1-face.jpg",
+   "data/photos/p09-2-side.jpg",
+   "data/photos/p09-3-full.jpg"
+  ],
+  "motto": "If it's not a bit messy, keep going.",
+  "icebreakerReplies": {
+   "personality": "Hi hi {name}! Honestly people think i’m always happy, but i get upset and end up painting it yellow 😂",
+   "hobbies": "Hi hi {name}! honestly i can show you how to make a monster out of a takeaway menu in ten minutes, plus a sandwich if you’re hungry 😆",
+   "tastes": "Hi hi {name}! Poster paint and PVA glue! That smell just takes me back to my chaotic art sessions 🥹",
+   "lifestyle": "Hi hi {name}! Honestly, I start at the sink and somehow end up at an art fair, sipping coffee and doodling on napkins. 😆",
+   "futurePlans": "Hi hi {name}! honestly a big messy house near my family, lots of paint splatters and random art everywhere 😆",
+   "coreValues": "Hi hi {name}! My friend sat in hospital with me for 8 hours and drew all the nurses 😊"
+  },
+  "journal": {
+   "main": "Honestly no idea what time I wake up, depends on the mood!! Today I painted my kitchen chairs yellow for no reason and now I'm making a collage out of takeaway menus. If you're nearby I will hand you a brush, you don't get a choice. I went out for milk and came back with a plant I can't keep alive. Everything I own has glue on it and I love it",
+   "followUps": [
+    {
+     "question": "When you hand a brush to someone nearby, how do you decide what to paint together?",
+     "answer": "I look at what's making them sad and we paint that! My friend's breakup became a very ugly bird. If you're low I turn up with paint and a sandwich"
+    },
+    {
+     "question": "What future project do you hope to tackle after painting your kitchen chairs yellow?",
+     "answer": "The whole flat, then a proper home with a massive kitchen table and every wall a different colour. I want it to look like someone's having a good time in there"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#YellowChairs",
+    "#CollageMenus",
+    "#MassiveKitchenTable"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "painted my kitchen chairs yellow for no reason"
+     },
+     {
+      "keyword": "Warm",
+      "score": 1,
+      "words": "If you're low I turn up with paint and a sandwich"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "If you're low I turn up with paint and a sandwich"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 3,
+      "words": "making a collage out of takeaway menus"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "every wall a different colour"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "Honestly no idea what time I wake up, depends on the mood!!"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "massive kitchen table and every wall a different colour"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "proper home"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p10",
+  "name": "Elena",
+  "age": 23,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p10-1-face.jpg",
+   "data/photos/p10-2-side.jpg",
+   "data/photos/p10-3-seated.jpg",
+   "data/photos/p10-4-full.jpg"
+  ],
+  "motto": "Smell the sea, then go home.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}. Most people think I'm cold. I'm just quiet, I like watching the weather and walking cliffs alone 😊",
+   "coreValues": "Hello {name}. hey, honestly that day a stranger on the cliff path just handed me her gloves and walked off. weird but I trusted them right away 😅",
+   "hobbies": "Hello {name}. haha i could spend ten minutes showing you how to spot a rock with a story, check the tide, feel the texture, think of the coast 😆",
+   "tastes": "Hello {name}. Woodsmoke and salt take me straight back to my abuela's village, the salty air and that warm kitchen. 🥹",
+   "lifestyle": "Hello {name}. quiet office, long bath, window open. feels just right, like a small escape 😌",
+   "futurePlans": "Hello {name}. Honestly, The coast in Norway for a while, then wherever the path goes 😊"
+  },
+  "journal": {
+   "main": "Eight. I check the weather from the window first, like a fisherman. I take the train to the coast alone and walk the cliffs, and I usually pick up one good rock. It's salt, wet stone and woodsmoke that I love. I bring some samphire back for my neighbour because she can't get out much. I'm home by dusk and I don't say much all day.",
+   "followUps": [
+    {
+     "question": "When you bring your neighbour samphire, what do you usually talk about while handing it over?",
+     "answer": "Her knees and the weather, mostly. I notice when she hasn't been out. She keeps my rocks in a jar."
+    },
+    {
+     "question": "When you picture future weekends, how might your solo train trips to the coast evolve?",
+     "answer": "I want to go further. A year walking the coast of Norway, then Portugal. I'd send her a rock."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CoastalWalks",
+    "#SamphireGift",
+    "#RockCollector"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 3,
+      "words": "I don't say much all day"
+     },
+     {
+      "keyword": "Calm",
+      "score": 1,
+      "words": "I'm home by dusk"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "I bring some samphire back for my neighbour because she can't get out much"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "I want to go further"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Outdoorsy",
+      "score": 2,
+      "words": "walk the cliffs"
+     },
+     {
+      "keyword": "Active",
+      "score": 1,
+      "words": "take the train to the coast alone"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "salt, wet stone and woodsmoke"
+     },
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "I'm home by dusk"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "I'm home by dusk"
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "I take the train to the coast alone"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "A year walking the coast of Norway, then Portugal"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "A year walking the coast"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p11",
+  "name": "Nadia",
+  "age": 21,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p11-1-face.jpg",
+   "data/photos/p11-2-side.jpg",
+   "data/photos/p11-3-full.jpg"
+  ],
+  "motto": "Stay in. The city will wait.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}! Apparently I don't like people. I do, after twelve, but I warm up fast 😏",
+   "coreValues": "Hi {name}! my housemate saw i stopped eating before finals and started leaving plates for me 😊",
+   "hobbies": "Hi {name}! Sure, I'd spend the ten minutes showing you the best tricks to win an argument with a landlord. 😏",
+   "tastes": "Hi {name}! Hot pavement and coffee, my first night alone in the city. That smell still hits me every time 🥹",
+   "lifestyle": "Hi {name}! lecture, then library, coffee at the window and home by seven 😊",
+   "futurePlans": "Hi {name}! In five years I see myself in a high flat near the courts, close to work and the city vibe. 😎"
+  },
+  "journal": {
+   "main": "Ten. I planned to stay in this flat, and I will. Coffee at the window, street noise far below, law books for pleasure. My housemate cooks, I wash up. No contact before noon.",
+   "followUps": [
+    {
+     "question": "When you finally break your no-contact rule, what small gesture do you use to reconnect with someone?",
+     "answer": "I leave a coffee outside my housemate's door. We don't discuss it."
+    },
+    {
+     "question": "When you picture your future, how do you see your Saturday morning coffee routine changing, if at all?",
+     "answer": "Same coffee, bigger view. I want to be a barrister in a high-floor flat, and I've planned the next ten years around it."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CoffeeWindow",
+    "#HighFloor",
+    "#LawBooks"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "I planned to stay in this flat, and I will"
+     },
+     {
+      "keyword": "Reserved",
+      "score": 1,
+      "words": "No contact before noon."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "planned the next ten years"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 2,
+      "words": "law books for pleasure"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "Coffee at the window"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "I planned to stay in this flat"
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "No contact before noon."
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "I want to be a barrister"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "planned the next ten years"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p12",
+  "name": "Freya",
+  "age": 21,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p12-1-face.jpg",
+   "data/photos/p12-2-side.jpg",
+   "data/photos/p12-3-seated.jpg",
+   "data/photos/p12-4-full.jpg"
+  ],
+  "motto": "Pack properly. Then look up.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}! My friends call me serious. I have fun, I just book it in advance 😏",
+   "coreValues": "Hello {name}! My friend carried my pack the last mile and told everyone it was hers. 😆",
+   "hobbies": "Hello {name}! I'd teach you the perfect way to fold a map, so it never gets crinkled 😆",
+   "tastes": "Hello {name}! Wool socks by a fire at my grandparents' cabin, instant cozy vibes 🥹",
+   "lifestyle": "Hello {name}! Up at six, swim, seminar, bed at ten. just my kinda Tuesday 😆",
+   "futurePlans": "Hello {name}! I'd love to be living near a lake in Sweden, just for the peace and endless paddling vibes 😍"
+  },
+  "journal": {
+   "main": "6:40. Rucksack packed the night before. Two friends and I go to the lake, since the canoe takes two and someone has to hold the map. We have a route, a lunch stop and a backup plan. Afterwards it's dry socks and a cosy pub with a fire. I know how that sounds but I like knowing what's next.",
+   "followUps": [
+    {
+     "question": "How did you decide who would hold the map during your canoe trip?",
+     "answer": "Whoever gets less seasick does the map. We rotate the jobs so nobody's stuck with the worst one. You paddle together or go in circles."
+    },
+    {
+     "question": "What future lake trip or similar adventure are you hoping to plan in the next year?",
+     "answer": "The Swedish lake route next summer, the spreadsheet's started. Long term I'd just like the same person in the boat for fifty years."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CanoeTrip",
+    "#LakeRoute",
+    "#CozyPub"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "I like knowing what's next"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Teamwork",
+      "score": 3,
+      "words": "We rotate the jobs so nobody's stuck with the worst one"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Outdoorsy",
+      "score": 2,
+      "words": "Two friends and I go to the lake, since the canoe takes two"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "cosy pub with a fire"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 3,
+      "words": "We have a route, a lunch stop and a backup plan"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "Long term I'd just like the same person in the boat for fifty years"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p13",
+  "name": "Mei",
+  "age": 23,
+  "gender": "woman",
+  "interestedIn": [
+   "woman",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p13-1-face.jpg",
+   "data/photos/p13-2-side.jpg",
+   "data/photos/p13-3-full.jpg"
+  ],
+  "motto": "Sing badly. Sing anyway.",
+  "icebreakerReplies": {
+   "personality": "ooh, hi {name}! people think i'm always on. i do sleep, rarely but i do 😅",
+   "coreValues": "ooh, hi {name}! my friend showed up to karaoke voice‑less so I wasn’t stuck solo 🥹",
+   "hobbies": "ooh, hi {name}! i could teach you how to harmonise with a washing machine, it's a real skill lol 😆",
+   "tastes": "ooh, hi {name}! omg impulse body spray and those 2009 CD cases just blast me back, lol. crazy how a whiff can teleport you 😆",
+   "lifestyle": "ooh, hi {name}! no idea, woke up with a plan, now at a ceilidh 😂",
+   "futurePlans": "ooh, hi {name}! wherever my friends are, coz that's where the karaoke vibes are 😂"
+  },
+  "journal": {
+   "main": "whenever my flatmate starts singing through the wall lol so like 11?? we do harmonies to the washing machine, it's a whole thing. someone always says karaoke at two in the afternoon and I ALWAYS say yes. I round up everyone I know and bring my old discman with our 2009 mixtapes because my best memories are just rooms full of friends singing badly!! no plan, never a plan",
+   "followUps": [
+    {
+     "question": "When you say yes to karaoke, what do you do to make sure everyone feels welcome to join?",
+     "answer": "I give the shy one a tambourine!! nobody can fail at tambourine. I used to be flat, now I'm flat with confidence"
+    },
+    {
+     "question": "How do you see your Saturday karaoke at two in the afternoon fitting into your life a few years from now?",
+     "answer": "I hope it's the same people with grey hair lol. I don't want big changes, just a long loud friendship group and someone who stays for the encore"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#KaraokeCrew",
+    "#OldMixtapes",
+    "#NoPlan"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "no plan, never a plan"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "I don't want big changes"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "I round up everyone I know"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Sociable",
+      "score": 2,
+      "words": "rooms full of friends singing badly"
+     },
+     {
+      "keyword": "Creative",
+      "score": 1,
+      "words": "bring my old discman"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "old discman with our 2009 mixtapes"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "no plan, never a plan"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "I give the shy one a tambourine"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "just a long loud friendship group"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p14",
+  "name": "Tara",
+  "age": 24,
+  "gender": "woman",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "sometimes",
+  "photos": [
+   "data/photos/p14-1-face.jpg",
+   "data/photos/p14-2-side.jpg",
+   "data/photos/p14-3-seated.jpg",
+   "data/photos/p14-4-full.jpg"
+  ],
+  "motto": "Tell the truth and buy the next round.",
+  "icebreakerReplies": {
+   "personality": "yo {name}! honestly, people think i'm always out. mostly i'm just walking home slowly 😏",
+   "coreValues": "yo {name}! my flatmate called me a nightmare and then made me tea, lol that was oddly sweet 😆",
+   "hobbies": "yo {name}! two-stepping. you'll hate it, then you'll ask to go again 😆",
+   "tastes": "yo {name}! stale beer and vinyl hits me straight back to my dad's pub in cork, that musty mix of old wood and records 😆",
+   "lifestyle": "yo {name}! just a long walk, then a late lunch at the pub with the old jukebox, and maybe dancing after 😆",
+   "futurePlans": "yo {name}! no idea, probably answering from a bus in argentina 😂"
+  },
+  "journal": {
+   "main": "eleven, gently. slow walk then a long lunch at the pub with the old jukebox, and today i told my friend exactly what i think of her boyfriend. someone had to. then dancing cos i'd rather sweat than sulk. i've got a tin of old photo strips by the bed and i get them out when i get in lost my phone last month and finished my pint first",
+   "followUps": [
+    {
+     "question": "When you told your friend exactly what you think of her boyfriend, what did you say and how did you choose your words?",
+     "answer": "i said he's boring and you know it. she laughed, then cried, then dumped him. i don't really soften things. i buy the drink after"
+    },
+    {
+     "question": "How do you imagine sharing that tin of old photo strips by the bed with someone special in the next few years?",
+     "answer": "probably in a hostel somewhere. buenos aires next year for tango then wherever the cheap flight goes. the tin comes with me"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#OldJukebox",
+    "#TangoTrip",
+    "#HostelWanderer"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 2,
+      "words": "i'd rather sweat than sulk"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 3,
+      "words": "i told my friend exactly what i think of her boyfriend"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "then dancing cos i'd rather sweat than sulk"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "old jukebox"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "slow walk then a long lunch"
+     },
+     {
+      "keyword": "Spontaneous",
+      "score": 1,
+      "words": "wherever the cheap flight goes"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 3,
+      "words": "probably in a hostel somewhere. buenos aires next year for tango"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p15",
+  "name": "Layla",
+  "age": 26,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p15-1-face.jpg",
+   "data/photos/p15-2-side.jpg",
+   "data/photos/p15-3-full.jpg"
+  ],
+  "motto": "There's always room for one more plate.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}! I get called bossy. I'm just telling you the correct amount of pepper. 😆",
+   "coreValues": "Hello {name}! My auntie paid my rent for two months and told me never to mention it 😏",
+   "hobbies": "Hello {name}! lol I’d show you how to fry plantain without burning your dignity, quick tips, perfect crisp, no drama 😆",
+   "tastes": "Hello {name}! Scotch bonnet sizzling in hot oil at my grandma's brings back the whole kitchen chaos and love 😋",
+   "lifestyle": "Hello {name}! hey, just work then a pot on the stove, and my sis keeps stealing bites 😂",
+   "futurePlans": "Hello {name}! Honestly, I see myself near family, kids literally under my feet, chaos and love everywhere. That's the dream 😍"
+  },
+  "journal": {
+   "main": "Nine, slowly, thinking about jollof. I go to the market with my auntie and then cook for whoever turns up. The cooking is just my excuse, I really do it to get everyone round one table. My cousins argue, the kitchen gets loud and orange, and I save a plate for the old guy downstairs. When the pot is empty and everyone's still there, that's a 10/10 for me. Last week there were fourteen of us and only eleven chairs, so my cousin sat on the washing machine and nobody even mentioned it, that's the kind of Saturday I mean. I don't really know what I'd do with a quiet one.",
+   "followUps": [
+    {
+     "question": "When you saved a plate for the old guy downstairs, how did you decide what to give him?",
+     "answer": "He's diabetic and thinks I don't know, so it's less rice and extra fish. I've never told him. People should be able to rely on one plate. I've done the same Saturday pot for six years and people plan around it."
+    },
+    {
+     "question": "In a few years, how do you see your gatherings evolving when the pot is empty and everyone's still there?",
+     "answer": "Same table with more children under it! I want a big family, my kids running around with their cousins and my mum telling me I'm doing it wrong."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#SaturdayPot",
+    "#Jollof",
+    "#BigFamily"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "get everyone round one table"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 3,
+      "words": "I really do it to get everyone round one table"
+     },
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "I've done the same Saturday pot for six years"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Sociable",
+      "score": 1,
+      "words": "cousins argue, the kitchen gets loud"
+     },
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "cook for whoever turns up"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "kitchen gets loud and orange"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 1,
+      "words": "slowly, thinking about jollof"
+     },
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "people plan around it"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 3,
+      "words": "I want a big family"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p16",
+  "name": "Rosa",
+  "age": 32,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": true,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p16-1-face.jpg",
+   "data/photos/p16-2-side.jpg",
+   "data/photos/p16-3-seated.jpg",
+   "data/photos/p16-4-full.jpg"
+  ],
+  "motto": "Say it honestly, then pass the bread.",
+  "icebreakerReplies": {
+   "personality": "{name}! Hi! That I must be organised because I have a child, but really it's just shouting, snacks and hoping 😂",
+   "coreValues": "{name}! Hi! A friend told me my new boyfriend was boring, to my face, with love. She was right. I still trust her with everything. 😌",
+   "hobbies": "{name}! Hi! How to feed twelve people from one sad onion. You'll leave confident and slightly crying 😂",
+   "tastes": "{name}! Hi! garlic in olive oil, reminds me of grandma's kitchen. someone already says i look thin 😂",
+   "lifestyle": "{name}! Hi! school run, a chat that makes me late, and a friend showing up at six 'cause i said maybe 😆",
+   "futurePlans": "{name}! Hi! I’m dreaming of a house with a massive table and a door no one bothers, right by a bakery ‘cause I’ve got standards 😏"
+  },
+  "journal": {
+   "main": "My daughter is my alarm, so seven thirty, usually a foot in my back. We make pancakes badly, on purpose, and call it modern art. By noon I have texted three friends and somehow eleven people are coming, so everything in the fridge goes into one pot. Honestly, the food is just bait, I want all my friends in one room. No plan has ever survived past eleven in my house. A 10/10 day means candles, a loud table and someone staying far too long.",
+   "followUps": [
+    {
+     "question": "When your daughter is your alarm, how do you show her you appreciate her help each morning?",
+     "answer": "I tell her the truth, which is that seven thirty is a crime. Then I do the voices at breakfast. We don't fake anything in my house. If I'm tired I say so, and she brings me a very bad drawing about it. She knows when I'm tired because I tell her."
+    },
+    {
+     "question": "Looking ahead, what new weekend tradition would you like to start with your daughter?",
+     "answer": "I want a house with a table too big for the room. Every last Sunday we cook for anyone who needs a seat, and she gets to pick the guest of honour. So far she has chosen the cat, twice."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#PancakeArt",
+    "#BigTable",
+    "#SundayCook"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "Every last Sunday we cook for anyone who needs a seat"
+     },
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "We make pancakes badly, on purpose, and call it modern art."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 2,
+      "words": "I tell her the truth"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "We make pancakes badly, on purpose, and call it modern art."
+     },
+     {
+      "keyword": "Sociable",
+      "score": 1,
+      "words": "eleven people are coming"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "candles"
+     },
+     {
+      "keyword": "Vibrant",
+      "score": 1,
+      "words": "candles, a loud table"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "No plan has ever survived past eleven in my house"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "eleven people are coming"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "I want a house with a table too big for the room"
+     },
+     {
+      "keyword": "FamilyMinded",
+      "score": 1,
+      "words": "My daughter is my alarm"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p17",
+  "name": "Imogen",
+  "age": 24,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p17-1-face.jpg",
+   "data/photos/p17-2-side.jpg",
+   "data/photos/p17-3-full.jpg"
+  ],
+  "motto": "Say it loud, then pass the ball.",
+  "icebreakerReplies": {
+   "personality": "Hey {name}! people think I'm angry, but I'm just loud about the nice stuff 😆",
+   "coreValues": "Hey {name}! honestly my captain owned my own goal and then got us chips, felt like he’d always have my back 😆",
+   "hobbies": "Hey {name}! Slide tackles. I'll bring plasters, promise you won't leave the pitch in pieces 😂",
+   "tastes": "Hey {name}! Cut grass and Deep Heat, I'm twelve again. lol reminds me of endless summer days 😆",
+   "lifestyle": "Hey {name}! Coaching at four, training at seven, chips at nine. that's my perfect Tuesday 😆",
+   "futurePlans": "Hey {name}! honestly hoping to be living near a pitch, academy sign over the door, so i can run sessions any time 😎"
+  },
+  "journal": {
+   "main": "SEVEN and already talking, sorry. Five-a-side at nine then I drag the whole team to brunch because I can't be alone with a good mood and I need to tell everyone how I feel about it. Then a park, someone's dog, frisbee, a loud argument about offside. I know everyone at the leisure centre by name. I get told to calm down about twice a week! I BURST INTO TEARS when we won a friendly last week, in front of everyone!",
+   "followUps": [
+    {
+     "question": "When you round up the whole team for brunch, how do you decide who to invite and make sure everyone feels welcome?",
+     "answer": "EVERYONE gets invited, including the sub keeper and his new girlfriend. I do the seating. A team's only a team if the worst player gets the best bacon!"
+    },
+    {
+     "question": "How do you see your Saturday brunch with the whole team evolving in the next few years?",
+     "answer": "I want to be coaching! I'm doing my badges now and I want to run a proper women's academy in five years. Brunch will have a whiteboard"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#FrisbeeFun",
+    "#BaconBrunch",
+    "#TeamTears"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Expressive",
+      "score": 2,
+      "words": "BURST INTO TEARS when we won a friendly"
+     },
+     {
+      "keyword": "Warm",
+      "score": 3,
+      "words": "drag the whole team to brunch because I can't be alone"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Teamwork",
+      "score": 2,
+      "words": "I know everyone at the leisure centre by name"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "I'm doing my badges now"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "Five-a-side at nine"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "Then a park, someone's dog, frisbee"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "brunch"
+     },
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "best bacon"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Outgoing",
+      "score": 2,
+      "words": "EVERYONE gets invited"
+     },
+     {
+      "keyword": "Spontaneous",
+      "score": 1,
+      "words": "I can't be alone with a good mood"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "in five years"
+     },
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "I want to be coaching"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p18",
+  "name": "Kavya",
+  "age": 21,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p18-1-face.jpg",
+   "data/photos/p18-2-side.jpg",
+   "data/photos/p18-3-seated.jpg",
+   "data/photos/p18-4-full.jpg"
+  ],
+  "motto": "Plan the mess. Then paint it.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}. lol people think I'm sweet and quiet but actually I've got strong opinions about pink 😏",
+   "hobbies": "Hi {name}. How to paint one flat colour perfectly. It's soothing. 😊",
+   "tastes": "Hi {name}. the scent of sandalwood and a hint of turmeric takes me right back to my grandma's kitchen 🥹",
+   "lifestyle": "Hi {name}. paint at eight, lunch at one, walk at four. just a chill day 😊",
+   "futurePlans": "Hi {name}. Honestly, a studio with big north light so i can keep painting those bright saris patterns. It just feels right 🤓",
+   "coreValues": "Hi {name}. My teacher told me my favourite piece was dishonest. She was right. 😅"
+  },
+  "journal": {
+   "main": "Eight. I lay my brushes out the night before. I'm painting big bright patterns from my grandmother's saris, one panel a week, and the schedule is on my wall. It's peaceful, even when the colours are loud. Lunch is always at one, then a walk. I finish one panel, get the pink right, and have some dal. That's enough for me.",
+   "followUps": [
+    {
+     "question": "When you lay your brushes out the night before, how do you choose which colors to start with and why?",
+     "answer": "Blue first, because my grandmother's kitchen was blue. If a panel isn't working I admit it and start again. I told my tutor her feedback was wrong, which was terrifying."
+    },
+    {
+     "question": "What’s the next painting you hope to start, and how will you schedule its completion?",
+     "answer": "It's twelve panels, one a month, finished by next December. I'd like to keep this pace my whole life."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#BrightPatterns",
+    "#GrandmothersSaris",
+    "#DailyWalk"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "It's peaceful, even when the colours are loud"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "schedule is on my wall"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 3,
+      "words": "painting big bright patterns"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "big bright patterns"
+     },
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "peaceful"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "schedule is on my wall"
+     },
+     {
+      "keyword": "SlowPaced",
+      "score": 1,
+      "words": "That's enough for me"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "I'd like to keep this pace my whole life"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p19",
+  "name": "Jess",
+  "age": 23,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "sometimes",
+  "photos": [
+   "data/photos/p19-1-face.jpg",
+   "data/photos/p19-2-side.jpg",
+   "data/photos/p19-3-full.jpg"
+  ],
+  "motto": "Louder. No, louder than that.",
+  "icebreakerReplies": {
+   "personality": "hi hi {name}! lol people think i'm angry but i'm actually overjoyed, just sounds the same 😅",
+   "coreValues": "hi hi {name}! honestly my drummer drove 3 hours with a spare guitar for me, felt like instant trust 😄",
+   "hobbies": "hi hi {name}! screaming without losing your voice, use your stomach babe. trust me, it feels wild 😂",
+   "tastes": "hi hi {name}! fog machine and spilt lager hits me every time 😂",
+   "lifestyle": "hi hi {name}! a typical tuesday is rehearsal till noon, then work, a quick gig in a neon basement, a tiny argument, then a big hug 😊",
+   "futurePlans": "hi hi {name}! manchester or a van, depending on if i’m still touring or just chasing gigs 😂"
+  },
+  "journal": {
+   "main": "noon and already mid sentence. text everyone in capitals, drag the band to the rehearsal room, scream through three songs and hug it out. i collect people, a saturday needs a crowd. i feel everything at full volume and it's exhausting for all involved. then neon, noise and a gig in a basement that smells of regret. i cry at encores. told a stranger i loved their shoes last week sobbed on the night bus last week over a song and told the driver why",
+   "followUps": [
+    {
+     "question": "After you tell a stranger you love their shoes, what’s the next thing you do?",
+     "answer": "ask where they got them, recruit them to the band, cry. we've got two bassists and a tambourine player that way"
+    },
+    {
+     "question": "In a few months, how would you plan a weekend moment like telling a stranger you love their shoes?",
+     "answer": "by then i want this to be my job. booking our first tour in spring and i'll drive the van myself"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#NeonNoise",
+    "#NightBus",
+    "#BandTour"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Expressive",
+      "score": 3,
+      "words": "i feel everything at full volume"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Teamwork",
+      "score": 2,
+      "words": "recruit them to the band"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "drag the band to the rehearsal room"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "neon, noise"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "i collect people, a saturday needs a crowd"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "by then i want this to be my job"
+     },
+     {
+      "keyword": "Explorer",
+      "score": 1,
+      "words": "booking our first tour in spring"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p20",
+  "name": "Naomi",
+  "age": 27,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p20-1-face.jpg",
+   "data/photos/p20-2-side.jpg",
+   "data/photos/p20-3-seated.jpg",
+   "data/photos/p20-4-full.jpg"
+  ],
+  "motto": "Bring snacks to the apocalypse.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}! People think I'm laid-back but I'm actually a very organised disaster 😆",
+   "coreValues": "Hi {name}! My friend remembered the date my dad died and sent me a picture of a duck that really stuck with me 🥹",
+   "hobbies": "Hi {name}! I'd spend the ten minutes rewriting a terrible film ending, while we snack. got any favorite junk food? 😋",
+   "tastes": "Hi {name}! bus seats and rain, every audition I've ever been to. takes me right back 🥹",
+   "lifestyle": "Hi {name}! work, a phone call, then a detour across town with a casserole. feels lowkey perfect 😊",
+   "futurePlans": "Hi {name}! hoping for a real home of our own in London, so we finally have a place to call ours 😌"
+  },
+  "journal": {
+   "main": "Depends who's calling, to be honest. This morning a friend needed a dress hemmed so I went round at nine with pins and croissants. Saturday plans form and die in about four minutes with me. I'm usually on a bus across town with a script in my bag that I'm secretly writing. If somebody I love feels a bit better by the evening, I've had a great day. Last Saturday it was a friend's cat, the Saturday before that a sofa up three flights of stairs, and I honestly can't tell you what next week is, but my phone will ring around ten and I'll say yes before I've heard the question.",
+   "followUps": [
+    {
+     "question": "When a loved one was feeling down, what simple act did you do to help them feel better?",
+     "answer": "I turned up with soup and a very bad film, then cried first so she wouldn't have to. Bringing snacks to people's worst days is sort of my thing."
+    },
+    {
+     "question": "Thinking of a Saturday like that, what's one weekend habit you'd like to keep developing in the coming year?",
+     "answer": "Cooking on Saturdays in a place that's actually ours, not rented. A table, a shelf of scripts, friends who know where the spoons are."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CroissantRescue",
+    "#SecretScript",
+    "#SoupAndSnacks"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 3,
+      "words": "If somebody I love feels a bit better by the evening, I've had a great day."
+     },
+     {
+      "keyword": "Expressive",
+      "score": 2,
+      "words": "then cried first so she wouldn't have to"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "Bringing snacks to people's worst days is sort of my thing"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "a script in my bag that I'm secretly writing"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "secretly writing"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "Cooking on Saturdays in a place that's actually ours, not rented"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "Saturday plans form and die in about four minutes with me"
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "Cooking on Saturdays in a place that's actually ours, not rented"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "Cooking on Saturdays in a place that's actually ours, not rented"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p21",
+  "name": "Liam",
+  "age": 25,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p21-1-face.jpg",
+   "data/photos/p21-2-side.jpg",
+   "data/photos/p21-3-full.jpg"
+  ],
+  "motto": "Warm up first. It's not optional.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}. Not sure, people think I'm unfriendly but I'm just focused on not falling 😆",
+   "coreValues": "Hello {name}. My partner caught a fall I didn't deserve and never mentioned it. 😊",
+   "hobbies": "Hello {name}. Sure thing, I’ll show you the figure‑8 knot, it’s the go‑to for climbing, keeps you safe on the wall. 😎",
+   "tastes": "Hello {name}. Chalk and rubber shoes, that scent hits me every time i hit the climbing wall 😂",
+   "lifestyle": "Hello {name}. Run at six, work, wall at seven. feels good, pretty solid. 😎",
+   "futurePlans": "Hello {name}. hoping for a flat with a pull‑up bar so i can keep training at home 😎"
+  },
+  "journal": {
+   "main": "6:50. Climbing wall at eight when it's empty, training plan on my phone. Stretches everyone skips, then a run along the canal past the tower blocks. Lost a shoe on the wall last week, finished anyway.",
+   "followUps": [
+    {
+     "question": "When you notice someone struggling on the climbing wall, how do you decide whether to help them?",
+     "answer": "I wait a bit, offer one tip, hold the rope. You trust each other or you fall."
+    },
+    {
+     "question": "How do you plan to celebrate the next personal best you achieve?",
+     "answer": "Quietly. I'm saving for my own flat, that's the next big thing."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#ClimbingWall",
+    "#CanalRun",
+    "#FlatGoals"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "Quietly."
+     },
+     {
+      "keyword": "Reserved",
+      "score": 1,
+      "words": "I wait a bit"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Teamwork",
+      "score": 2,
+      "words": "You trust each other or you fall."
+     },
+     {
+      "keyword": "Stability",
+      "score": 1,
+      "words": "saving for my own flat"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "run along the canal"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "along the canal"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Urban",
+      "score": 2,
+      "words": "tower blocks"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "training plan on my phone"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "saving for my own flat"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "next big thing"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p22",
+  "name": "Kofi",
+  "age": 20,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p22-1-face.jpg",
+   "data/photos/p22-2-seated.jpg",
+   "data/photos/p22-3-full.jpg"
+  ],
+  "motto": "Stay late, learn the song, thank the sound guy.",
+  "icebreakerReplies": {
+   "personality": "hi there, {name}! people think i’m ignoring them, i’ve just got one headphone in, so i’m actually just zoning out 😂",
+   "hobbies": "hi there, {name}! honestly, I'd show you how to actually hear a bassline, close those headphones, feel the sub under the bridge vibe. 😆",
+   "tastes": "hi there, {name}! honestly the smell of hot tarmac after rain outside a venue just slams me back there. kinda weird but love it 😆",
+   "lifestyle": "hi there, {name}! lol a late start, long bus ride and then four hours just grinding on one snare with headphones on, nan nodding along 😌",
+   "futurePlans": "hi there, {name}! i hope to be in south london near a studio with a real door 😏",
+   "coreValues": "hi there, {name}! a guy lent me his cable before my set, and he still reminds me to bring a spare. 😆"
+  },
+  "journal": {
+   "main": "ten-ish then i lie there with headphones on pretending it's work. i take my nan her paper first cos she likes the company. then top deck into town, the whole city going past like a slow music video. i round up the crew and we argue about basslines under the bridge, a saturday without my people is just admin. smell of diesel and hot chips and nobody rushing me",
+   "followUps": [
+    {
+     "question": "When you bring your nan her paper first, what small gesture do you add to show you care?",
+     "answer": "i fold it to the crossword and sharpen her pencil, then sit with her while she corrects my grammar. she's 90 and still teaching me took me a year to finish that crossword without her, getting better tho"
+    },
+    {
+     "question": "In a few months, how do you imagine spending a Saturday morning like this with your nan?",
+     "answer": "playing her my first release on proper speakers. i want to produce full time in five years. she says she'll hate it. she'll come anyway"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#DieselAndChips",
+    "#CrosswordWithNan",
+    "#FirstRelease"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "i take my nan her paper first cos she likes the company"
+     },
+     {
+      "keyword": "Calm",
+      "score": 1,
+      "words": "nobody rushing me"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "i take my nan her paper first cos she likes the company"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "getting better tho"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "playing her my first release on proper speakers"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "i fold it to the crossword and sharpen her pencil"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Urban",
+      "score": 2,
+      "words": "the whole city going past like a slow music video"
+     },
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "smell of diesel and hot chips"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "nobody rushing me"
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "i take my nan her paper first"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "i want to produce full time in five years"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "i want to produce full time in five years"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p23",
+  "name": "Jun",
+  "age": 20,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p23-1-face.jpg",
+   "data/photos/p23-2-side.jpg",
+   "data/photos/p23-3-full.jpg"
+  ],
+  "motto": "Tea first. Everything else can wait.",
+  "icebreakerReplies": {
+   "personality": "Hey {name}. Maybe that I am boring. It might be true, but I am kind about it. I just take things slow 😅",
+   "coreValues": "Hey {name}. My roommate always leaves me the last dumpling, so I kinda trust them with food 😏",
+   "hobbies": "Hey {name}. I’d show you how to pick a tea that matches your mood, like rainy day chamomile or bright lemon ginger. 😊",
+   "tastes": "Hey {name}. jasmine tea and old paper takes me straight back to my grandfather's flat in Hangzhou. you? 🥹",
+   "lifestyle": "Hey {name}. lecture, dinner, a chapter, early night. just a chill day 😌",
+   "futurePlans": "Hey {name}. I hope to be living in a quiet flat full of books, just me and endless reading 🤓"
+  },
+  "journal": {
+   "main": "I wake at nine and I do nothing quickly. I pour tea slowly, read one chapter, water my plants, then read another chapter. My mother calls and I stay on as long as she likes. Maybe around three I will go to the bookshop, if it feels close enough. I enjoy a slow Saturday with rain and a blanket.",
+   "followUps": [
+    {
+     "question": "When your mother calls and you have a busy day, how do you decide to stay on the line?",
+     "answer": "I don't really decide. I stop what I'm doing and listen. She has called every Saturday for ten years. I have used the same teapot for nine years."
+    },
+    {
+     "question": "When you finally get to the bookshop, what’s the first thing you’ll look for on the shelves?",
+     "answer": "The old translated poetry, always. In the long run I would like to read those books to the same person for fifty years."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#RainySaturday",
+    "#TeaTime",
+    "#PoetryReading"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 3,
+      "words": "I enjoy a slow Saturday with rain and a blanket."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "I have used the same teapot for nine years."
+     },
+     {
+      "keyword": "Caring",
+      "score": 1,
+      "words": "I stay on as long as she likes."
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 2,
+      "words": "The old translated poetry, always."
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "I enjoy a slow Saturday with rain and a blanket."
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "I wake at nine and I do nothing quickly."
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "I stay on as long as she likes."
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "read those books to the same person for fifty years."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p24",
+  "name": "Tom",
+  "age": 21,
+  "gender": "man",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "sometimes",
+  "photos": [
+   "data/photos/p24-1-face.jpg",
+   "data/photos/p24-2-side.jpg",
+   "data/photos/p24-3-seated.jpg",
+   "data/photos/p24-4-full.jpg"
+  ],
+  "motto": "Say yes, then find your shoes.",
+  "icebreakerReplies": {
+   "personality": "ooh, hi {name}! lol they think i’m stone cold but i actually cried at a goose once 😆",
+   "coreValues": "ooh, hi {name}! lol, a barman walked me home once and never told anyone what i said, felt weirdly solid 😆",
+   "hobbies": "ooh, hi {name}! i'd teach you how to survive a hostel with just one sock, crazy hacks, epic stories, and how to dodge the laundry monster 😂",
+   "tastes": "ooh, hi {name}! pipe tobacco and leather, it’s dad’s jacket. smells like old pubs and crazy goose stories 😆",
+   "lifestyle": "ooh, hi {name}! just survived a bad shift, grabbed a good pint, met a new person, that's my kinda Tuesday 😆",
+   "futurePlans": "ooh, hi {name}! nowhere for long, just drifting, maybe on a boat or wherever the next pub is 😆"
+  },
+  "journal": {
+   "main": "1pm mate. bad squash game then everyone down the pub with the red booths cos it was my dad's favourite. i'm loud, i get emotional, i'm wearing his 1982 jacket and tearing up telling the story of the goose again. then dancing. every saturday i swear i'll book a one way ticket and i mean it",
+   "followUps": [
+    {
+     "question": "When you tell the story of the goose again at the pub, what do you hope it brings to the friends listening?",
+     "answer": "want them to laugh really. it gets better every time i tell it. working on being a better storyteller, and less of an idiot around geese"
+    },
+    {
+     "question": "Which place would you choose for that one-way ticket you keep promising to book?",
+     "answer": "patagonia then vietnam then wherever the money stops. want a few years working on boats and seeing everything before my knees go"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#RedBooths",
+    "#GooseStory",
+    "#PatagoniaDream"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 2,
+      "words": "want them to laugh really"
+     },
+     {
+      "keyword": "Expressive",
+      "score": 3,
+      "words": "i'm loud, i get emotional"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Growth",
+      "score": 2,
+      "words": "working on being a better storyteller"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "bad squash game"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 2,
+      "words": "patagonia then vietnam"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "dad's favourite"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "i swear i'll book a one way ticket"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "everyone down the pub"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 3,
+      "words": "patagonia then vietnam then wherever the money stops"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p25",
+  "name": "Omar",
+  "age": 21,
+  "gender": "man",
+  "interestedIn": [
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p25-1-face.jpg",
+   "data/photos/p25-2-side.jpg",
+   "data/photos/p25-3-full.jpg"
+  ],
+  "motto": "Hug first, ask questions later.",
+  "icebreakerReplies": {
+   "personality": "{name}! Hi! That I'm a bit much. I am, but I'll also carry your sofa 😆",
+   "coreValues": "{name}! Hi! my cousin drove through the night when my dad was ill, that’s when I really trusted them 😅",
+   "hobbies": "{name}! Hi! I’d spend ten minutes showing you a perfect free kick, watch me bend it, might crack a window 😂",
+   "tastes": "{name}! Hi! omg the scent of oud and mum's fresh bread on Fridays just hits me every time 😍",
+   "lifestyle": "{name}! Hi! Gym in the morning, then lectures, hit the football pitch, end at Mum's table. 😁",
+   "futurePlans": "{name}! Hi! Honestly, I see myself near my family in London with a super long dinner table, lots of chaos and love 😁"
+  },
+  "journal": {
+   "main": "8am and I'm shouting good morning at the group chat!! I run along the river with my cousins then it's a rooftop five-a-side and I commentate the whole game like I'm having a breakdown. I hug people as a greeting, a goodbye and a medical treatment. I'll tell you how I feel before you ask, loudly, with my whole face. Then all of us at my mum's. I cried at a film again last week, no shame I told my barber I loved him last week and I meant it!!",
+   "followUps": [
+    {
+     "question": "When you hug someone as a greeting, what do you usually say or do right after?",
+     "answer": "I ask how their mum is and I actually wait for the answer! I remember everyone's mum. My friends call me a very loud nurse"
+    },
+    {
+     "question": "In a few years, where do you hope to run along the river with your cousins?",
+     "answer": "Near my family with my own kids being embarrassed by me! Big noisy house, and my mum ten minutes away"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#RiverRun",
+    "#RooftopFiveASide",
+    "#LoudNurse"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Expressive",
+      "score": 3,
+      "words": "I'll tell you how I feel before you ask, loudly, with my whole face."
+     },
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "I hug people as a greeting, a goodbye and a medical treatment."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "I hug people as a greeting, a goodbye and a medical treatment."
+     },
+     {
+      "keyword": "Honest",
+      "score": 1,
+      "words": "I told my barber I loved him last week and I meant it!!"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "I run along the river with my cousins then it's a rooftop five-a-side"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "run along the river"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 1,
+      "words": "shouting good morning at the group chat!!"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Outgoing",
+      "score": 2,
+      "words": "friends call me a very loud nurse"
+     },
+     {
+      "keyword": "Spontaneous",
+      "score": 1,
+      "words": "I run along the river with my cousins then it's a rooftop five-a-side"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 2,
+      "words": "Near my family with my own kids being embarrassed by me!"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p26",
+  "name": "Ben",
+  "age": 22,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p26-1-face.jpg",
+   "data/photos/p26-2-side.jpg",
+   "data/photos/p26-3-seated.jpg",
+   "data/photos/p26-4-full.jpg"
+  ],
+  "motto": "Keep your promises. Return your library books.",
+  "icebreakerReplies": {
+   "personality": "Oh, hi {name}. I get called shy. I just have nothing to add about football. 😅",
+   "coreValues": "Oh, hi {name}. my dad kept all my school reports, never said a thing about it 😊",
+   "hobbies": "Oh, hi {name}. I'd show you how to read a 1950s railway timetable, like spotting the old codes and routes. 😏",
+   "tastes": "Oh, hi {name}. Coal smoke takes me right back to a heritage railway, holding dad's hand. 🥹",
+   "lifestyle": "Oh, hi {name}. Same train, same seat, same crossword. just a quiet ride and the puzzle 😌",
+   "futurePlans": "Oh, hi {name}. Close to my parents, with a long bookshelf. Feels right 😌"
+  },
+  "journal": {
+   "main": "Nine. Same chipped mug, crossword, old cardigan. I help my dad catalogue his railway books, we've been at it since I was eleven. I miss steam trains I never saw. We don't say much.",
+   "followUps": [
+    {
+     "question": "When you help your dad catalogue his railway books, what do you do to make sure his work feels appreciated?",
+     "answer": "I hold the ladder and write what he says, even when he's wrong about the dates. It's our project, not mine."
+    },
+    {
+     "question": "What new skill or tool would you like to learn to make cataloguing the railway books easier in the coming months?",
+     "answer": "A proper database, though he'd hate it. Mostly I'd like to keep doing this with him for as long as I can."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#ChippedMug",
+    "#RailwayProject",
+    "#SteamTrains"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 2,
+      "words": "We don't say much"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "It's our project, not mine"
+     },
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "keep doing this with him for as long as I can"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 2,
+      "words": "catalogue his railway books"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "Same chipped mug, crossword, old cardigan"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "We don't say much"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "keep doing this with him for as long as I can"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p27",
+  "name": "Mateo",
+  "age": 23,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p27-1-face.jpg",
+   "data/photos/p27-2-side.jpg",
+   "data/photos/p27-3-full.jpg"
+  ],
+  "motto": "Más comida, fewer speeches.",
+  "icebreakerReplies": {
+   "personality": "Oh hi {name}! tbh people think I'm always joking, but i’m actually seriously feeding you 😆",
+   "coreValues": "Oh hi {name}! My tía ran my stall for a week when I had flu and doubled the sales, so I trusted her right away 😊",
+   "hobbies": "Oh hi {name}! oh yeah, I can show you how to toast a chilli properly, your eyes will water 😆",
+   "tastes": "Oh hi {name}! lime and charred corn at my abuela's in Puebla takes me right back 😋",
+   "lifestyle": "Oh hi {name}! market at six, then customers all day, then family at the end 😊",
+   "futurePlans": "Oh hi {name}! in five years i wanna be living above my own restaurant, cooking for fam and friends every day 😎"
+  },
+  "journal": {
+   "main": "Nine, and I'm already thinking about tamales for twenty! Saturdays I run the food stall with my cousin and I talk to every human who comes near it, I wave my arms, I tell them exactly how I feel about their day. The tamales are only my excuse to meet the whole neighbourhood. I give students extra and pretend I miscounted. Someone hugged me over a salsa last week. Best job in the world I sang to a customer last week because I was too happy not to! Also my cousin will tell you I give away more than I sell, which is true, but those kids come back with their whole family, so who's the real business genius here. We finish around five and then I go to my mum's and tell her the entire day, every customer, even though she was there for half of it.",
+   "followUps": [
+    {
+     "question": "When someone hugs you over a salsa, what do you usually say or do next?",
+     "answer": "I hug them back and give them a free tamal! If you're crying into my salsa you're family now"
+    },
+    {
+     "question": "When you imagine future Saturdays, what new dish would you love to add to the stall before you sell out?",
+     "answer": "My mum's mole. One day I want a little home above a restaurant, chillies in the garden, the whole family fighting about the recipe"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#TamaleStall",
+    "#ChiliGarden",
+    "#FamilyRecipe"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 3,
+      "words": "talk to every human who comes near it"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "I give away more than I sell"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "run the food stall with my cousin"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "run the food stall"
+     },
+     {
+      "keyword": "Sociable",
+      "score": 1,
+      "words": "talk to every human who comes near it"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "chillies in the garden"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Outgoing",
+      "score": 2,
+      "words": "talk to every human who comes near it"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 3,
+      "words": "little home above a restaurant"
+     },
+     {
+      "keyword": "FamilyMinded",
+      "score": 1,
+      "words": "the whole family fighting about the recipe"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p28",
+  "name": "Dev",
+  "age": 24,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p28-1-face.jpg",
+   "data/photos/p28-2-side.jpg",
+   "data/photos/p28-3-seated.jpg",
+   "data/photos/p28-4-full.jpg"
+  ],
+  "motto": "Good films deserve good blankets.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}! people assume i'm old lol i’m twenty-four, my cardigans are retired 😆",
+   "coreValues": "Hi {name}! hey, honestly my friend's mom would bring me dinner every night during exams, that totally made me trust her. 😌",
+   "hobbies": "Hi {name}! I’d show you how to use soft lamps and a candle to make a room feel warm and kind 😊",
+   "tastes": "Hi {name}! cardamom and sandalwood at my grandma’s flat always bring me back. love that cozy vibe 🥹",
+   "lifestyle": "Hi {name}! work in the morning, tea in the afternoon, one film at night, lights out by eleven 😌",
+   "futurePlans": "Hi {name}! in five years i picture a warm home near my parents, with tea, rain and that comfy blanket 😌"
+  },
+  "journal": {
+   "main": "I wake at eight. I keep a warm, dim living room with lamps rather than big lights, a wall of DVDs and a very good blanket. I make cardamom tea, watch one carefully chosen film, and write a short note about it in a small book. My mother says I live like a retired professor. She is correct. I find rain outside the window helps. The boiler broke last Saturday. I put on a jumper and carried on with the film.",
+   "followUps": [
+    {
+     "question": "When a friend feels down, how would you comfort them in a quiet, cardamom‑scented room?",
+     "answer": "I would light a candle, put on something gentle and say very little. I would make sure they know I will be there tomorrow too. I arrive at the same time every week, rain or not."
+    },
+    {
+     "question": "You mentioned making cardamom tea on weekends, how do you see this ritual fitting into your life in the next few years?",
+     "answer": "I hope to make it for my own children one day. A family, a warm house and the same tin of cardamom. That is the plan."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CardamomTea",
+    "#RainyWindow",
+    "#DimLivingRoom"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 3,
+      "words": "I would light a candle, put on something gentle and say very little."
+     },
+     {
+      "keyword": "Reserved",
+      "score": 1,
+      "words": "I wake at eight."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 3,
+      "words": "I arrive at the same time every week, rain or not."
+     },
+     {
+      "keyword": "Caring",
+      "score": 1,
+      "words": "I would make sure they know I will be there tomorrow too."
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "carefully chosen film"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "cardamom tea"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 3,
+      "words": "I would light a candle, put on something gentle and say very little."
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "I keep a warm, dim living room"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 3,
+      "words": "I hope to make it for my own children one day. A family, a warm house"
+     },
+     {
+      "keyword": "HomeBuilder",
+      "score": 1,
+      "words": "a warm house and the same tin of cardamom"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p29",
+  "name": "Sam",
+  "age": 26,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p29-1-face.jpg",
+   "data/photos/p29-2-side.jpg",
+   "data/photos/p29-3-full.jpg"
+  ],
+  "motto": "Measure twice, say nothing, have a biscuit.",
+  "icebreakerReplies": {
+   "personality": "hello {name}! that im grumpy. my face just finished work before me 😅",
+   "coreValues": "hello {name}! my neighbour gave me her keys after one chat about a gate 😏",
+   "hobbies": "hello {name}! honestly, i'd spend those ten minutes showing you how i sharpen a chisel, angle, stone, a bit of oil, super satisfying 🤓",
+   "tastes": "hello {name}! sawdust, grandads shed always takes me back, like when i was a kid 😆",
+   "lifestyle": "hello {name}! work in the morning, then a few hours in the shed, dinner while the radio's on 😌",
+   "futurePlans": "hello {name}! here, in the house im fixing. tbh it feels right 😏"
+  },
+  "journal": {
+   "main": "half 8 ish. tea, toast, then the shed mostly tbh. been building a bookcase for 3 months, oak, proper joints, no screws. slow going but i like it slow. one run round the reservoir if its dry, just me and the ducks. radio 4 on all afternoon. fixed my neighbours gate last week, took ten minutes and she was made up. 10/10 is sawdust on my jumper, a chippy tea and an early night. thats about it",
+   "followUps": [
+    {
+     "question": "When your neighbour asked you to fix her gate, what went through your mind as you decided to help?",
+     "answer": "not much tbh. it was broken and i own a drill. she's been on her own a while and she does my bins when im away, so it felt like the obvious thing. took ten minutes. she brought round a cake after, which was a nice bonus"
+    },
+    {
+     "question": "What’s the next project you hope to tackle after finishing the bookcase?",
+     "answer": "the kitchen then the rest of the house. bought a wreck last year, doing it room by room. kitchen first because im sick of cooking on a camping stove. want to build the cupboards myself. probably take me a year but no rush, im not going anywhere"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#BookcaseBuild",
+    "#GateFix",
+    "#ReservoirRun"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 1,
+      "words": "not much tbh"
+     },
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "one run round the reservoir if its dry"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "fixed my neighbours gate"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "she does my bins when im away"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 3,
+      "words": "been building a bookcase for 3 months"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "one run round the reservoir"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "shed mostly tbh"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "the kitchen then the rest of the house"
+     },
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "been building a bookcase for 3 months"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "been building a bookcase for 3 months"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "doing it room by room"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p30",
+  "name": "Jisung",
+  "age": 29,
+  "gender": "man",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": true,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p30-1-face.jpg",
+   "data/photos/p30-2-side.jpg",
+   "data/photos/p30-3-seated.jpg",
+   "data/photos/p30-4-full.jpg"
+  ],
+  "motto": "Feed them first. Everything else is details.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}! people think i'm all serious but i break out a dinosaur dance at bath time 😂",
+   "coreValues": "Hello {name}! hey that was a lifesaver, my neighbour took my son for an afternoon so i could finally sleep. feeling grateful 😌",
+   "hobbies": "Hello {name}! Kimchi. Ten minutes isn't enough but we can start. 🤩",
+   "tastes": "Hello {name}! Sesame oil and rain, my mother's kitchen in Busan. it takes me right back 😋",
+   "lifestyle": "Hello {name}! school run, work, dinner, bath, the same story again. just the usual vibe 😌",
+   "futurePlans": "Hello {name}! Near a good school, where his friends can stay for dinner. What about you? 😊"
+  },
+  "journal": {
+   "main": "Seven, because my son plays drums on my head. We walk slowly to Koreatown hand in hand and he names every fish. I cook kimchi jjigae all afternoon, and the whole building ends up at my table because I can't cook for fewer than eight. Food is just how I gather people. The day I like best ends with a full pot and a boy asleep on my arm.",
+   "followUps": [
+    {
+     "question": "When your son fell asleep on your arm, what small act did you do to make sure he felt safe and cared for?",
+     "answer": "I stayed still until my arm went numb and hummed the song his mother used to sing. I've been doing both jobs for a while now. Every night is the same song at the same time, so he knows where he stands."
+    },
+    {
+     "question": "When you picture the years ahead, what small weekend tradition do you hope to keep with your son?",
+     "answer": "Sunday soup, just us, even when he's a teenager and pretending not to like it. I want to raise him here and build our family around that table."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#KimchiJjigae",
+    "#KoreatownWalk",
+    "#SundaySoup"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 3,
+      "words": "Food is just how I gather people."
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "I want to raise him here and build our family around that table."
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I cook kimchi jjigae all afternoon"
+     },
+     {
+      "keyword": "Sociable",
+      "score": 1,
+      "words": "the whole building ends up at my table"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "Sunday soup, just us"
+     },
+     {
+      "keyword": "Nostalgic",
+      "score": 1,
+      "words": "hummed the song his mother used to sing"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "We walk slowly to Koreatown hand in hand"
+     },
+     {
+      "keyword": "Planned",
+      "score": 1,
+      "words": "Every night is the same song at the same time"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 2,
+      "words": "I want to raise him here"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p31",
+  "name": "Leo",
+  "age": 20,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p31-1-face.jpg",
+   "data/photos/p31-2-side.jpg",
+   "data/photos/p31-3-full.jpg"
+  ],
+  "motto": "Draw it again. Quietly.",
+  "icebreakerReplies": {
+   "personality": "Hey {name}. People think I'm rude at first, but it's just me being quiet for the first three years 😅",
+   "coreValues": "Hey {name}. My grandfather let me use his charcoal and never corrected me. 😌",
+   "hobbies": "Hey {name}. I could show you how to draw a chair, looks easy but it's actually pretty tricky 🤓",
+   "tastes": "Hey {name}. tbh charcoal and floor polish, his studio in Lyon. kinda hits me every time 😆",
+   "lifestyle": "Hey {name}. I draw, I eat, I draw. just a quiet Tuesday in my room with Chopin on the radio 😌",
+   "futurePlans": "Hey {name}. in five years i’ll be in a small room with north light, just the same quiet space i love 😌"
+  },
+  "journal": {
+   "main": "Ten. I stay in my room with the window open and my grandfather's old charcoal. I do not speak much before four. I draw the same chair many times and listen to Chopin on a radio older than me. People think I am rude but I am only slow to arrive. Visitors are not necessary.",
+   "followUps": [
+    {
+     "question": "When a text message pops up on your quiet Saturday, how do you decide whether to reply right away or wait?",
+     "answer": "I wait until I have something true to say. It can take a day. I am trying to improve this."
+    },
+    {
+     "question": "How would you like that Saturday morning routine to evolve over the next few years?",
+     "answer": "I hope it does not change. The same room, the same chair, and one person who is happy to be quiet beside me."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#GrandfatherCharcoal",
+    "#ChopinRadio",
+    "#QuietRoom"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 3,
+      "words": "I do not speak much before four"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "I hope it does not change"
+     },
+     {
+      "keyword": "Honest",
+      "score": 1,
+      "words": "I wait until I have something true to say"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I draw the same chair many times"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "my grandfather's old charcoal"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Homebody",
+      "score": 2,
+      "words": "Visitors are not necessary"
+     },
+     {
+      "keyword": "SlowPaced",
+      "score": 1,
+      "words": "I am only slow to arrive"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "I hope it does not change"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p32",
+  "name": "Ravi",
+  "age": 22,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "sometimes",
+  "photos": [
+   "data/photos/p32-1-face.jpg",
+   "data/photos/p32-2-seated.jpg",
+   "data/photos/p32-3-full.jpg"
+  ],
+  "motto": "If it clashes, wear it twice.",
+  "icebreakerReplies": {
+   "personality": "heyy {name}! tbh people think i don’t take anything seriously but i’m actually super serious about colour 😂",
+   "coreValues": "heyy {name}! tbh my friend called my collection a mess, then stayed up all night fixing it. that earned my trust 😅",
+   "hobbies": "heyy {name}! i could teach you how to sew a button that’d survive a fight, quick, sturdy, kinda badass 😆",
+   "tastes": "heyy {name}! bleach and hot fabric from my aunt's shop in Leicester hits me right away, ngl it floods my brain 🥹",
+   "lifestyle": "heyy {name}! i grab a coffee, wander aimlessly and somehow end up in a fabric warehouse. best vibe 😁",
+   "futurePlans": "heyy {name}! lagos first, then marrakech, then who knows maybe later anyway 🤔"
+  },
+  "journal": {
+   "main": "11ish no plan, thats the plan. dyed a shirt in a bucket yesterday and now my bath is purple. wander down brick lane in whatever's clean, see a bright fabric, suddenly i'm sewing. i'll tell you straight if your outfit's bad cos someone should. once went out for milk and came back from margate",
+   "followUps": [
+    {
+     "question": "When you told someone their outfit was bad, how did you make sure your honesty felt supportive?",
+     "answer": "said that's terrible take it off try this. then lent him my jacket. honesty is a service"
+    },
+    {
+     "question": "What future weekend adventure would you plan after you wander down to Brick Lane?",
+     "answer": "no plan but probably a one way ticket to lagos for the fabric markets. a year or two following colour around"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#PurpleBath",
+    "#FabricMarkets",
+    "#BrickLane"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "no plan, thats the plan"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 2,
+      "words": "honesty is a service"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "dyed a shirt in a bucket"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "wander down brick lane"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "bath is purple"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 3,
+      "words": "no plan, thats the plan"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "one way ticket to lagos"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p33",
+  "name": "Theo",
+  "age": 21,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p33-1-face.jpg",
+   "data/photos/p33-2-side.jpg",
+   "data/photos/p33-3-full.jpg"
+  ],
+  "motto": "Turn up, even when it's raining.",
+  "icebreakerReplies": {
+   "personality": "Hey {name}! Everyone thinks mornings make me happy, but honestly I stopped fighting it. 😅",
+   "coreValues": "Hey {name}! My old coach drove forty minutes to watch me come last. kinda wild, right? 😆",
+   "hobbies": "Hey {name}! I'd spend ten minutes showing you how to run uphill without hating your family, trust me it's doable 😆",
+   "tastes": "Hey {name}! cut grass always reminds me of early morning runs, and Deep Heat brings back the post‑run vibes 😆",
+   "lifestyle": "Hey {name}! honestly a good Tuesday is just run, lectures, placement, tea with the lads and bed by ten 😊",
+   "futurePlans": "Hey {name}! honestly hoping to be near hills, with my name on a small clinic door so i can help runners. how about you? 🤩"
+  },
+  "journal": {
+   "main": "Seven without an alarm, my flatmates think something's wrong with me. Muddy trail with the running club by eight and I always drop back to run with whoever's struggling, nobody finishes alone. Then eggs, five-a-side, and digging up my brother's garden for free. Then I cycle home. Basically I don't sit down. Dirt on the trainers and sore legs by the end of it, perfect.",
+   "followUps": [
+    {
+     "question": "When you dropped back to run with someone struggling, what did you say or do to support them?",
+     "answer": "Told her it's only one more lamp post. Then said that for four miles. We finished together. People know I won't leave them. Same route, same day, same time every week."
+    },
+    {
+     "question": "In a few years, how do you see your Saturdays with dirt on your trainers and sore legs evolving?",
+     "answer": "Same trainers, but I'll be a qualified physio by then with my own clinic for runners. I've got the steps planned. Someone has to look after all these knees."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#RunningClub",
+    "#PhysioClinic",
+    "#MuddyTrail"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 3,
+      "words": "People know I won't leave them"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "Someone has to look after all these knees"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "nobody finishes alone"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "Muddy trail with the running club by eight"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "digging up my brother's garden"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 1,
+      "words": "Dirt on the trainers"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "I've got the steps planned"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "run with whoever's struggling"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "qualified physio by then with my own clinic"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p34",
+  "name": "Malik",
+  "age": 23,
+  "gender": "man",
+  "interestedIn": [
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p34-1-face.jpg",
+   "data/photos/p34-2-side.jpg",
+   "data/photos/p34-3-seated.jpg",
+   "data/photos/p34-4-full.jpg"
+  ],
+  "motto": "Keep it steady. Let the groove do the work.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}! lol, people think I'm quiet but I'm just waiting for the right eight bars 😆",
+   "coreValues": "Hi {name}! My uncle taught me for free for six years. tbh that’s why i trust anyone who gives without expecting anything 😌",
+   "hobbies": "Hi {name}! I'd show you how to hold a steady groove, just patience in a hat, lol 😆",
+   "tastes": "Hi {name}! Curry goat and steel pans, Notting Hill in August 😋",
+   "lifestyle": "Hi {name}! tbh work, Mum's, rehearse at home, everyone gone by ten. 😆",
+   "futurePlans": "Hi {name}! Close to Mum, with room for a family and a drum kit. i want the same vibe, music always. 😌"
+  },
+  "journal": {
+   "main": "Nine-ish, with the sound of steel pans in my head because my uncle rehearses next door. Every colour in my flat came from Carnival, orange walls, green sofa, feathers I refuse to bin. I stay in with my records and Mum's curry goat, and the whole band and half the street come round, because I play to be with people, not to be good. Hot, loud and golden, but on my own sofa. The amp blew mid set last month and I just played on without it.",
+   "followUps": [
+    {
+     "question": "When the band comes round, how do you make sure everyone feels welcome and included?",
+     "answer": "One rule, everybody eats before anyone plays. I keep the sofa free and nobody packs up twice. No one needs to perform at mine. Same food, same night, every week for six years."
+    },
+    {
+     "question": "How do you picture the bright sound of steel pans shaping a Saturday you’ll have a year from now?",
+     "answer": "Hopefully with kids dancing to it in that same room. I want to get married, stay close to Mum and raise a family who know every word."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CarnivalColors",
+    "#WeeklyJam",
+    "#FamilyMusicRoom"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "everybody eats before anyone plays"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 3,
+      "words": "Same food, same night, every week for six years"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "the whole band and half the street come round"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I play to be with people"
+     },
+     {
+      "keyword": "Sociable",
+      "score": 1,
+      "words": "the whole band and half the street come round"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "Every colour in my flat came from Carnival, orange walls, green sofa"
+     },
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "I stay in with my records and Mum's curry goat"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "One rule, everybody eats before anyone plays"
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "I stay in with my records"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 3,
+      "words": "I want to get married, stay close to Mum and raise a family"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "Hopefully with kids dancing to it in that same room"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p35",
+  "name": "Finn",
+  "age": 27,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p35-1-face.jpg",
+   "data/photos/p35-2-side.jpg",
+   "data/photos/p35-3-full.jpg"
+  ],
+  "motto": "Get lost on purpose.",
+  "icebreakerReplies": {
+   "personality": "Hiya {name}! tbh people think I'm irresponsible, but I just carry socks and a whistle, well, mostly socks 😂",
+   "coreValues": "Hiya {name}! honestly, a farmer in Wales let me crash in his barn and told me the truth about my map 😆",
+   "hobbies": "Hiya {name}! I'd show you the art of getting lost properly, grab a bag, follow a sign, end up sleeping in a pub with a dog. 😆",
+   "tastes": "Hiya {name}! hi, peat fire and that wet dog smell in Connemara just hits me every time 😂",
+   "lifestyle": "Hiya {name}! lol honestly I don't really do Tuesdays, just wander wherever the train takes me and end up in a random pub 😆",
+   "futurePlans": "Hiya {name}! honestly, hoping to be somewhere with a hill, just so i can keep ringing from every summit 😏"
+  },
+  "journal": {
+   "main": "No idea. Last Saturday I woke at nine and by ten I was on a train to Wales because the sky looked good. I've never booked anything in my life. I grab a bag, follow a sign, and sometimes end up asleep in a pub with a dog on my feet, which worries my mother. If I could have predicted it at breakfast, it wasn't a good day. Weirdest one was a ferry to Skye because a bloke in a chip shop said the light was good, and it was, and I slept in a bus shelter with two Germans who are now my friends. I've got a list of places in my head but I lose it all the time.",
+   "followUps": [
+    {
+     "question": "When your spontaneous plans worried your mother, what did you do to reassure her?",
+     "answer": "Told her the truth, I'm lost but I've got socks. I ring from every hill and say exactly where I am. She likes the honesty, not the hills."
+    },
+    {
+     "question": "When you “I grab a bag, follow a sign”, what’s one place you’d love to discover next year?",
+     "answer": "Patagonia, Georgia or the Faroes. I'm saving to walk somewhere for six months with no return date."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#WalesAdventure",
+    "#FerryToSkye",
+    "#SixMonthWalk"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 2,
+      "words": "bloke in a chip shop said the light was good"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 2,
+      "words": "She likes the honesty"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "saving to walk somewhere for six months"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Outdoorsy",
+      "score": 2,
+      "words": "walk somewhere for six months"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "list of places in my head"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "sky looked good"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 3,
+      "words": "I've never booked anything in my life"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "walk somewhere for six months"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "no return date"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p36",
+  "name": "Hiro",
+  "age": 28,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p36-1-face.jpg",
+   "data/photos/p36-2-side.jpg",
+   "data/photos/p36-3-seated.jpg",
+   "data/photos/p36-4-full.jpg"
+  ],
+  "motto": "Make less. Make it matter.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}. They think I'm distant. I'm just thinking about a glaze 😆",
+   "coreValues": "Hi {name}. Tomo told me my best bowl was too pleased with itself, and that just made me trust him. 😏",
+   "hobbies": "Hi {name}. Centring clay on a wheel, it'll humble you, promise. You’ll feel the spin right away 🤓",
+   "tastes": "Hi {name}. honestly the smell of wet clay and the Underground takes me straight back to the studio 🥹",
+   "lifestyle": "Hi {name}. studio, silence, lunch, silence, home. just the usual flow, nothing fancy. 😌",
+   "futurePlans": "Hi {name}. the same studio, making fewer and better things, just focusing on the work. 😊"
+  },
+  "journal": {
+   "main": "Eight. Studio above a garage, all concrete round there. Tomo and I share a ceramics commission and work without talking. Home to draw. I want the kiln to open and nothing to have cracked.",
+   "followUps": [
+    {
+     "question": "When the kiln opens and you see a piece might crack, how do you and Tomo decide what to do?",
+     "answer": "We look at it. One of us picks up the hammer. Six years sharing a kiln, we don't need many words."
+    },
+    {
+     "question": "When the kiln opens next month, what small step will you take to prepare for your next ceramics project?",
+     "answer": "I've been preparing for years. A solo show in 2030, same studio. Clay teaches you to wait."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CeramicsStudio",
+    "#KilnWait",
+    "#SoloShow2030"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 2,
+      "words": "we don't need many words"
+     },
+     {
+      "keyword": "Calm",
+      "score": 1,
+      "words": "Clay teaches you to wait"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "Six years sharing a kiln"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "share a ceramics commission"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "share a ceramics commission"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "kiln"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "Clay teaches you to wait"
+     },
+     {
+      "keyword": "Planned",
+      "score": 1,
+      "words": "I've been preparing for years"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "solo show in 2030, same studio"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p37",
+  "name": "Ethan",
+  "age": 26,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p37-1-face.jpg",
+   "data/photos/p37-2-side.jpg",
+   "data/photos/p37-3-full.jpg"
+  ],
+  "motto": "Cry at the film. Blame the popcorn.",
+  "icebreakerReplies": {
+   "personality": "Hi hi {name}! honestly, people think i’m never serious, i even do my taxes in a sad voice 😂",
+   "coreValues": "Hi hi {name}! My flatmate has come to every terrible show I've done, always shows up even when it's a disaster 😂",
+   "hobbies": "Hi hi {name}! ok so i’d teach you a fake sneeze, perfect for opening doors and getting out of awkward stuff you up for a demo? 😂",
+   "tastes": "Hi hi {name}! Popcorn and carpet. Odeon vibes, dad asleep, me at eleven. still love that chaos. 🥹",
+   "lifestyle": "Hi hi {name}! A plan, a change of plan, a bit about a man on the bus, just rolling with whatever pops out. 😆",
+   "futurePlans": "Hi hi {name}! anywhere with a stage, so i can keep the chaos alive and improvise every night 🤩"
+  },
+  "journal": {
+   "main": "Ten? I once slept through a matinee I was running. Today I dragged my mates to a cinema on a whim, in a dressing gown, as a dare, and we made up new endings all the way home. I do voices, I can't stop. By tonight there'll be a blanket fort and a full sketch about the man who sold us the popcorn. My stomach hurts from laughing, which is how I know it went well.",
+   "followUps": [
+    {
+     "question": "When you dragged your mates to a cinema on a whim, what made you decide to include them and how did you keep everyone comfortable?",
+     "answer": "I told them it was a dare, which kept things light, then bought the popcorn and sat in the same seat as always. I'm chaos, but reliable chaos."
+    },
+    {
+     "question": "When you finally write that sketch about the popcorn seller, where do you see yourself performing it first?",
+     "answer": "A pub in Edinburgh, then a tour of terrible theatres. I want to take this on the road and see how far it gets before someone stops me."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#BlanketFort",
+    "#CinemaDare",
+    "#RoadTripShow"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "dragged my mates to a cinema on a whim"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Teamwork",
+      "score": 2,
+      "words": "dragged my mates"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "full sketch about the man who sold us the popcorn"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Urban",
+      "score": 1,
+      "words": "A pub in Edinburgh"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "on a whim"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "pub in Edinburgh"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "take this on the road"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p38",
+  "name": "Karim",
+  "age": 22,
+  "gender": "man",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p38-1-face.jpg",
+   "data/photos/p38-2-seated.jpg",
+   "data/photos/p38-3-full.jpg"
+  ],
+  "motto": "Learn the stitch before you break the rule.",
+  "icebreakerReplies": {
+   "personality": "Hi {name}. Apparently I'm a snob about clothes, only when it comes to buttonholes 😏",
+   "coreValues": "Hi {name}. Honestly, a tailor in Whitechapel unpicked my jacket and showed me where I went wrong. Made me trust him right away 😏",
+   "hobbies": "Hi {name}. ok i could show you how to sew a perfect hem, take it slow step by step. sound good? 🤓",
+   "tastes": "Hi {name}. Steam and wool in my uncle's workshop, that smell just takes me back. 🥹",
+   "lifestyle": "Hi {name}. Coffee, then an hour of stitching, then work, and I already have a plan for tomorrow 😌",
+   "futurePlans": "Hi {name}. hoping to be in Naples for a while, then Tokyo, love learning from the best hands cutting there. 🤩"
+  },
+  "journal": {
+   "main": "I get up at eight and open my planner. I've set myself a course, one tailoring technique each week. Today is a buttonhole. I do it slowly, unpick it, and do it again until it's right, with a warm lamp on and a very patient teacher from Naples on YouTube. Nobody will ever notice this buttonhole. I still want it to be good.",
+   "followUps": [
+    {
+     "question": "When you see a friend need help, how does your patience guide you in offering assistance?",
+     "answer": "I show them once and let them try, even if it takes a long time. Everything I've improved at, I've improved at slowly."
+    },
+    {
+     "question": "After nailing that buttonhole, what's the next small tailoring goal you hope to tackle in the coming weeks?",
+     "answer": "A full jacket next. Then I'd like a year or two in Naples or Tokyo, to see how the best hands cut."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#Buttonhole",
+    "#TailoringPractice",
+    "#NaplesOrTokyo"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "I do it slowly, unpick it, and do it again until it's right"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Growth",
+      "score": 3,
+      "words": "one tailoring technique each week"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "one tailoring technique each week"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "to see how the best hands cut"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Cozy",
+      "score": 2,
+      "words": "with a warm lamp on"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "I get up at eight and open my planner"
+     },
+     {
+      "keyword": "SlowPaced",
+      "score": 1,
+      "words": "I do it slowly"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "a year or two in Naples or Tokyo"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p39",
+  "name": "Jordan",
+  "age": 22,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "sometimes",
+  "photos": [
+   "data/photos/p39-1-face.jpg",
+   "data/photos/p39-2-side.jpg",
+   "data/photos/p39-3-full.jpg"
+  ],
+  "motto": "Run first. Think later. Apologise after.",
+  "icebreakerReplies": {
+   "personality": "ooh, hi {name}! people think i'm not listening but actually i'm listening at high speed 😂",
+   "coreValues": "ooh, hi {name}! my mate said i’d been a bad friend then challenged me to a race about it. felt weird but it showed they cared 😅",
+   "hobbies": "ooh, hi {name}! i’d teach you kick-ups, 3 mins basics then i’ll show off 😏",
+   "tastes": "ooh, hi {name}! rubber floor and energy drink, gets me right back in the gym vibe 😆",
+   "lifestyle": "ooh, hi {name}! run in the morning, work a bit, hit the gym, then something unplanned shows up and i just roll with it 😁",
+   "futurePlans": "ooh, hi {name}! hoping to be in london, running a gym with my name over the door. gotta love that vibe 😎"
+  },
+  "journal": {
+   "main": "whenever the group chat explodes lol. sprints, climbing wall, then a dance class i signed up for by accident. last sat i did parkour, a 10k and a 3 hour dance battle and i've still got the bruise. i get itchy if i sit down. neon trainers, big energy. resting means jogging slower",
+   "followUps": [
+    {
+     "question": "When the group chat explodes, how do you make sure everyone's voice is heard?",
+     "answer": "i don't. i shout the plan and see who turns up. i'll tell you straight if you're slowing us down but i'll wait at the end. doing press ups probs"
+    },
+    {
+     "question": "When you imagine a future Saturday like this, what new activity would you like to add to your weekend routine?",
+     "answer": "boxing obviously. and i'm starting a street fitness business by 25. got the logo, no plan, most of the work done"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#Parkour",
+    "#NeonTrainers",
+    "#StreetFitness"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 2,
+      "words": "group chat explodes lol"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 2,
+      "words": "i'll tell you straight if you're slowing us down"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "i shout the plan and see who turns up"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 3,
+      "words": "parkour, a 10k and a 3 hour dance battle"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "climbing wall"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "neon trainers, big energy"
+     },
+     {
+      "keyword": "Urban",
+      "score": 1,
+      "words": "street fitness business"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 3,
+      "words": "no plan, most of the work done"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "shout the plan"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "starting a street fitness business by 25"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p40",
+  "name": "Callum",
+  "age": 24,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p40-1-face.jpg",
+   "data/photos/p40-2-seated.jpg",
+   "data/photos/p40-3-full.jpg"
+  ],
+  "motto": "Smell the rain. Mend the fence.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}. haha folk think I'm unfriendly, but it's just the Scottish rain 😏",
+   "hobbies": "Hello {name}. Sure, I'd show you how to split a log without losing a toe. It's all about the right angle and grip 😆",
+   "tastes": "Hello {name}. Peat and wet wool at my granny's in Skye. always takes me back 😆",
+   "lifestyle": "Hello {name}. just a typical Tuesday: work, wood, dinner, dog. pretty solid. 😎",
+   "futurePlans": "Hello {name}. The Highlands, in a house I built. just love being out in nature, away from city noise 🤩",
+   "coreValues": "Hello {name}. My dad's handshake. If he says he'll be there, he's already outside. 😏"
+  },
+  "journal": {
+   "main": "Seven. Boots on. Chopping wood and fixing the shed at home. Peat, wet wool, pine sap and smoke from my dad's stove. Don't need much company. End of the day I smell like a damp forest.",
+   "followUps": [
+    {
+     "question": "When you’re fixing whatever's broken in the shed, how do you decide whether to ask for help or handle it alone?",
+     "answer": "I try alone for about three days. Then I ring my dad and he tells me what he told me last time. I like knowing things hold."
+    },
+    {
+     "question": "In a few years, what new project or activity would you like to add to your boot‑clad Saturday mornings?",
+     "answer": "Teaching my own kids to split logs, I hope. A family up in the Highlands, a dog and a roof I built."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#DampForest",
+    "#PeatAndPine",
+    "#HighlandHome"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 2,
+      "words": "Don't need much company."
+     },
+     {
+      "keyword": "Calm",
+      "score": 1,
+      "words": "I try alone for about three days"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 3,
+      "words": "I like knowing things hold"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "Chopping wood and fixing the shed"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "End of the day I smell like a damp forest"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "Peat, wet wool, pine sap and smoke"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Homebody",
+      "score": 2,
+      "words": "I try alone for about three days"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 2,
+      "words": "Teaching my own kids to split logs"
+     },
+     {
+      "keyword": "HomeBuilder",
+      "score": 1,
+      "words": "a roof I built"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p41",
+  "name": "Alex",
+  "age": 21,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p41-1-face.jpg",
+   "data/photos/p41-2-side.jpg",
+   "data/photos/p41-3-full.jpg"
+  ],
+  "motto": "Go slow. Bring the dog.",
+  "icebreakerReplies": {
+   "personality": "Hello {name}. My flatmate says I'm slow. It's on purpose, I enjoy taking my time 😅",
+   "coreValues": "Hello {name}. a stranger stopped his car to help me carry an old dog home. felt weirdly safe 😂",
+   "hobbies": "Hello {name}. I'd show you where kingfishers hide by the river, look for that flash of blue on a perch and listen for a tiny splash. 🤓",
+   "tastes": "Hello {name}. river mud and wet dog, takes me right back to those lazy river walks with the old neighbour’s pup 🥹",
+   "lifestyle": "Hello {name}. just a long walk, a simple lunch and then a nap. feeling super chill 😌",
+   "futurePlans": "Hello {name}. by a river with a small garden, i love the slow walks and watching birds 😌"
+  },
+  "journal": {
+   "main": "Around 9:30 and nothing's quick after that. Long breakfast, then a very slow walk by the river with my neighbour's old dog, because she can't do the stairs by herself anymore and someone should take her out. We stop a lot. I look at birds and sit on benches. I once took four hours to buy an onion. Muddy paws at the end of it and I'm happy.",
+   "followUps": [
+    {
+     "question": "During your river walk with the neighbor’s dog, what’s one simple thing you do to make the dog feel safe?",
+     "answer": "I go at her speed and carry her over the stones. She's fourteen and deserves some dignity. That dog's taught me a lot about stopping. Last year I couldn't name three birds, now it's forty."
+    },
+    {
+     "question": "What future activity would you like to add to your weekend walk with the neighbour's dog?",
+     "answer": "I'd like a small place by the river one day, with a dog of my own and room to plant a few things."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#RiverStroll",
+    "#OldDogCare",
+    "#MuddyPaws"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 3,
+      "words": "very slow walk by the river"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 3,
+      "words": "someone should take her out"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Outdoorsy",
+      "score": 2,
+      "words": "slow walk by the river"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "couldn't name three birds, now it's forty"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "Muddy paws at the end of it"
+     },
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "small place by the river"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "SlowPaced",
+      "score": 2,
+      "words": "very slow walk"
+     },
+     {
+      "keyword": "Homebody",
+      "score": 1,
+      "words": "small place by the river"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "small place by the river"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "one day"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p42",
+  "name": "Robin",
+  "age": 25,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p42-1-face.jpg",
+   "data/photos/p42-2-side.jpg",
+   "data/photos/p42-3-seated.jpg",
+   "data/photos/p42-4-full.jpg"
+  ],
+  "motto": "Paint it loud, tell the truth, leave early.",
+  "icebreakerReplies": {
+   "personality": "Heyy {name}! People think I'm loud 'cause of my clothes, but I'm actually pretty chill 😅",
+   "hobbies": "Heyy {name}! I'd spend the ten minutes showing you how to mix that weird orange‑pink shade that somehow clicks, total color hack 😁",
+   "tastes": "Heyy {name}! Turps and burnt toast, my first studio. It hits me every time 🥹",
+   "lifestyle": "Heyy {name}! late coffee, a slow walk, then an hour of painting. feels perfect 😌",
+   "futurePlans": "Heyy {name}! I don't know yet, which is the plan. Maybe somewhere with walls to paint and a cat to judge me 😂",
+   "coreValues": "Heyy {name}! My friend said, \"That painting is lying.\" She was right 😂"
+  },
+  "journal": {
+   "main": "Whenever the cat decides, so around nine. I feed her, then the neighbour's cat, because nobody else remembers. My coffee goes cold while I draw on an envelope, which is my most honest relationship. Then I stroll to the studio and mix orange and pink until they stop being polite. Everything I own is too bright, including the toaster. Give me paint on my hands, nowhere to be, and a friend telling me which bit is bad.",
+   "followUps": [
+    {
+     "question": "When you feed the neighbour's cat, what do you enjoy about that moment?",
+     "answer": "I like that she judges me honestly. Cats don't fake it. I sit with her and tell her what's going on, and she looks at me like my work needs editing. My last show got a bad review and I pinned it up, because it was right."
+    },
+    {
+     "question": "Looking ahead, how do you imagine keeping the feeling of paint on your hands in your daily routine years from now?",
+     "answer": "I leave in spring. Lisbon for a mural, then Mexico City. For the next few years I want to go wherever the walls are."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#CatJudgment",
+    "#MuralJourney",
+    "#BrightToaster"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Expressive",
+      "score": 2,
+      "words": "my most honest relationship"
+     },
+     {
+      "keyword": "Playful",
+      "score": 1,
+      "words": "Cats don't fake it"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 3,
+      "words": "I like that she judges me honestly"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "I want to go wherever the walls are"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "mix orange and pink until they stop being polite"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "Lisbon for a mural, then Mexico City"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "Everything I own is too bright"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "I leave in spring"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "go wherever the walls are"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p43",
+  "name": "Kai",
+  "age": 25,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "sometimes",
+  "photos": [
+   "data/photos/p43-1-face.jpg",
+   "data/photos/p43-2-side.jpg",
+   "data/photos/p43-3-full.jpg"
+  ],
+  "motto": "Listen more. Then say the one thing.",
+  "icebreakerReplies": {
+   "personality": "oh, hi {name}. people think i'm cross but i’m actually just focused, lol 😅",
+   "coreValues": "oh, hi {name}. honestly, an engineer told me my mix was bad and why, in four words. that honesty made me trust them 😌",
+   "hobbies": "oh, hi {name}. how to hear what's wrong with a room. clap once 😆",
+   "tastes": "oh, hi {name}. hot valves and rain take me back to the studio nights 🥹",
+   "lifestyle": "oh, hi {name}. coffee in the morning, headphones on while I mix tracks, then a quick drink at the dark bar. 😏",
+   "futurePlans": "oh, hi {name}. hoping to be near a good studio with thick walls so i can focus on mixing. you? 🤓"
+  },
+  "journal": {
+   "main": "11. don't speak till 2. flat in dalston, one lamp, big headphones, street going past. i go out once to a dark bar where the same six regulars let me sit near them. i leave before anyone asks my name",
+   "followUps": [
+    {
+     "question": "When you keep to yourself at a bar, how do you show kindness to the bartender or staff?",
+     "answer": "tip well, don't lie. if the drink's bad i quietly say so. people there get enough fake friendliness"
+    },
+    {
+     "question": "Looking ahead, what quiet Saturday habit do you hope will still be part of your life in a few years?",
+     "answer": "staying in with good headphones. i'm working on being a full time sound engineer. name on records in very small type"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#BigHeadphones",
+    "#DarkBar",
+    "#SoundEngineer"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Reserved",
+      "score": 3,
+      "words": "don't speak till 2"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 2,
+      "words": "don't lie"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "working on being a full time sound engineer"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Urban",
+      "score": 2,
+      "words": "dalston"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Homebody",
+      "score": 2,
+      "words": "staying in with good headphones"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "full time sound engineer"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p44",
+  "name": "Noor",
+  "age": 22,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p44-1-face.jpg",
+   "data/photos/p44-2-seated.jpg",
+   "data/photos/p44-3-full.jpg"
+  ],
+  "motto": "Pack a book. Take the wrong bus.",
+  "icebreakerReplies": {
+   "personality": "Yo {name}! lol people think I'm a mess but it's just the buses, never know when they'll show up 😅",
+   "coreValues": "Yo {name}! honestly, my friend just held the line during my panic attack and read the shipping forecast the whole time 🤗",
+   "hobbies": "Yo {name}! I'd read you a favorite Urdu couplet, give you the vibe of my grandad’s cupboard. 😆",
+   "tastes": "Yo {name}! honestly, the smell of old paper and rosewater just takes me back 😌",
+   "lifestyle": "Yo {name}! I leave for class, hop on the wrong bus and end up chatting with a stranger who becomes a new friend 😆",
+   "futurePlans": "Yo {name}! i'd love to be in Lahore for a year, soaking up the old bookshops and Urdu vibes 😍"
+  },
+  "journal": {
+   "main": "Whenever my feet feel like it! Today they wanted Whitechapel, where I found an old Urdu poetry book that smelled exactly like my grandad's cupboard. I change plans for anything shiny. Then I rang my friend who's revising and took her samosas, because she needed them, and I read her poems in silly voices till she laughed. I also read to pigeons sometimes. They're great listeners Also I got on the 25 instead of the 15 and met a retired Turkish tailor who told me about his wife for forty minutes, and I'd honestly do that again before I'd do anything on my to-do list, which I have also lost.",
+   "followUps": [
+    {
+     "question": "When you bring samosas to a friend who's revising, how do you show you've got her back?",
+     "answer": "Extra chutney and I sit there while she panics! Then I test her and do all the voices. I'd fight anyone who bothered her before an exam"
+    },
+    {
+     "question": "How do you imagine incorporating your love for old Urdu poetry book into your life over the next few years?",
+     "answer": "I'd love a year in Lahore learning proper Urdu, then wherever the old bookshops are. I might end up somewhere I can't spell yet"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#Whitechapel",
+    "#UrduPoetry",
+    "#TurkishTailor"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "read her poems in silly voices till she laughed"
+     },
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "I rang my friend who's revising and took her samosas, because she needed them"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "I rang my friend who's revising and took her samosas, because she needed them"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "I'd love a year in Lahore learning proper Urdu"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "read her poems in silly voices till she laughed"
+     },
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "I'd love a year in Lahore learning proper Urdu"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "smelled exactly like my grandad's cupboard"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "I change plans for anything shiny"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "I got on the 25 instead of the 15 and met a retired Turkish tailor"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "Explorer",
+      "score": 2,
+      "words": "I'd love a year in Lahore learning proper Urdu"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "somewhere I can't spell yet"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p45",
+  "name": "Jamie",
+  "age": 22,
+  "gender": "woman",
+  "interestedIn": [
+   "man"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "yes",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p45-1-face.jpg",
+   "data/photos/p45-2-side.jpg",
+   "data/photos/p45-3-full.jpg"
+  ],
+  "motto": "Rewind. Watch it again. Take notes.",
+  "icebreakerReplies": {
+   "personality": "Hey {name}. honestly people think i'm strict but i just hate late starts, especially for films 😆",
+   "coreValues": "Hey {name}. a friend returned a DVD after nine years with a note about what it meant. that really earned my trust 😏",
+   "hobbies": "Hey {name}. I'd walk you through the tell-tale edges where backgrounds stay still and the lighting looks off 😏",
+   "tastes": "Hey {name}. the warm dust from a projector always takes me back to the film society nights 😆",
+   "lifestyle": "Hey {name}. a typical tuesday is lectures in the morning, then archive work, catching one film in the afternoon and filing notes later 😊",
+   "futurePlans": "Hey {name}. Honestly, Dublin or London, just need a real projector, lol 😆"
+  },
+  "journal": {
+   "main": "8:30. Saturday is film society, and I have a spreadsheet, a projector booking and a strong view on Hitchcock. I research each film for hours and write the programme notes myself, because I can't watch anything without looking up who lit it. I rewatched one scene fourteen times last week to find out why it works. One old film and one new fact makes a good day. The projector died last week, so I read my notes aloud until it came back.",
+   "followUps": [
+    {
+     "question": "When you write the programme notes yourself, how do you make sure they’re accessible and welcoming to others?",
+     "answer": "I read them to my mum first. If she understands them, they're good. People come back to things they can trust. We've screened on the same night at the same time for three years."
+    },
+    {
+     "question": "What steps are you planning to take this year to turn your film research into a longer‑term project or career?",
+     "answer": "I'm applying for a film archive job. Longer term I'd love a family to take to the pictures, and children who sit through the credits."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#FilmArchive",
+    "#HitchcockStudy",
+    "#ProjectorNight"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Calm",
+      "score": 2,
+      "words": "We've screened on the same night at the same time for three years"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Growth",
+      "score": 3,
+      "words": "I rewatched one scene fourteen times last week to find out why it works"
+     },
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "We've screened on the same night at the same time for three years"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I research each film for hours and write the programme notes myself"
+     },
+     {
+      "keyword": "Curious",
+      "score": 2,
+      "words": "I rewatched one scene fourteen times last week to find out why it works"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "One old film and one new fact makes a good day"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "I have a spreadsheet, a projector booking"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 2,
+      "words": "Longer term I'd love a family to take to the pictures"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "Longer term I'd love a family to take to the pictures"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p46",
+  "name": "Sasha",
+  "age": 23,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p46-1-face.jpg",
+   "data/photos/p46-2-side.jpg",
+   "data/photos/p46-3-full.jpg"
+  ],
+  "motto": "Sharp lines. Soft heart.",
+  "icebreakerReplies": {
+   "personality": "Hello hello, {name}! the black clothes make people think i’m cold, but i actually cry in airports 😂",
+   "coreValues": "Hello hello, {name}! lol that stranger on the Tube handed me a tissue and just got off, felt weirdly safe after that 😅",
+   "hobbies": "Hello hello, {name}! ok i’d show you how to stare at a concrete block and actually feel something, like the Barbican vibe, trust me 🤓",
+   "tastes": "Hello hello, {name}! rain on warm concrete always hits me, like walking the Barbican after a drizzle. what about you? 🥹",
+   "lifestyle": "Hello hello, {name}! studio, gallery, rooftop drinks, then I send an emotional text to mum 😌",
+   "futurePlans": "Hello hello, {name}! Somewhere tall, with my name on the glass. gotta love that city skyline vibe 😎"
+  },
+  "journal": {
+   "main": "Nine, in a black turtleneck, already emotional about concrete. I walk the Barbican like it's a catwalk and I will tell anyone how I feel about it, at length. Glass towers, steel benches, rooftop bars, the smell of a new subway station. My friends get eleven photos of one staircase. I stop to check on anyone who looks lonely in there. Then good coffee at altitude, obviously. I wept in a car park in Rotterdam once, it was that beautiful.",
+   "followUps": [
+    {
+     "question": "When you walk the Barbican like it's a catwalk, how do you interact with strangers you meet there?",
+     "answer": "I tell them I love their coat, then ask if they're okay. Some people look lonely in beautiful buildings. I'd give a stranger my umbrella and a long speech."
+    },
+    {
+     "question": "In a year, how would you plan a perfect Saturday like your “good coffee at altitude” moment?",
+     "answer": "A meeting in a tall glass room in my own firm. I want to be a creative director by thirty. Then I'd call my mum to describe the lighting."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#BarbicanCatwalk",
+    "#RooftopBar",
+    "#UmbrellaSpeech"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Expressive",
+      "score": 3,
+      "words": "I wept in a car park in Rotterdam once"
+     },
+     {
+      "keyword": "Warm",
+      "score": 2,
+      "words": "I stop to check on anyone who looks lonely"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "I'd give a stranger my umbrella and a long speech"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "I want to be a creative director by thirty"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I want to be a creative director by thirty"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Urban",
+      "score": 2,
+      "words": "Glass towers, steel benches, rooftop bars"
+     },
+     {
+      "keyword": "Vibrant",
+      "score": 1,
+      "words": "already emotional about concrete"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Outgoing",
+      "score": 2,
+      "words": "I tell them I love their coat, then ask if they're okay"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 2,
+      "words": "I want to be a creative director by thirty"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p47",
+  "name": "Ash",
+  "age": 22,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "casual",
+  "wantsMarriage": "no",
+  "hasChildren": false,
+  "wantsChildren": "no",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p47-1-face.jpg",
+   "data/photos/p47-2-side.jpg",
+   "data/photos/p47-3-full.jpg"
+  ],
+  "motto": "Dance first. Have the feelings during.",
+  "icebreakerReplies": {
+   "personality": "{name}! hi! lol people think that i never think. i think all the time, loudly 😂",
+   "coreValues": "{name}! hi! a bouncer walked me to the night bus and waited, felt weirdly safe 😆",
+   "hobbies": "{name}! hi! i’d show you how to walk into a room like you own it, confidence boost in 10 mins 😎",
+   "tastes": "{name}! hi! dry ice and cherry vape takes me back to those late night club vibes, like 2am chats with the bin man 😆",
+   "lifestyle": "{name}! hi! day job, fitting, drinks, sudden new best friend, chill, simple 😌",
+   "futurePlans": "{name}! hi! still in london, got a key to every door, so i can pop into any club or brunch whenever 😏"
+  },
+  "journal": {
+   "main": "noon and my diary's already full!! brunch with six people, roller disco, a birthday, then a club, and I've got outfits for each, all from my mum's eighties wardrobe because I miss a decade I never lived through 💅 I can't stay in, I start rearranging furniture. by 2am I'll be telling a bin man about my childhood told a whole nandos I was in love last week, didn't even know his surname!!",
+   "followUps": [
+    {
+     "question": "When you told the bin man about your childhood, what made you feel comfortable sharing that with him?",
+     "answer": "he had kind eyes and it was late! I tell people everything, it's how I work out who I am. learnt more from bin men than uni tbh"
+    },
+    {
+     "question": "What future event are you looking forward to planning?",
+     "answer": "my own club night!! promoting full time by 25, my name on the door, four venues is just practice"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#RollerDisco",
+    "#EightiesWardrobe",
+    "#BinManStories"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 2,
+      "words": "roller disco, a birthday, then a club"
+     },
+     {
+      "keyword": "Expressive",
+      "score": 2,
+      "words": "I tell people everything"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Honest",
+      "score": 2,
+      "words": "I tell people everything"
+     },
+     {
+      "keyword": "Growth",
+      "score": 1,
+      "words": "learnt more from bin men than uni"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 1,
+      "words": "roller disco"
+     },
+     {
+      "keyword": "Sociable",
+      "score": 2,
+      "words": "brunch with six people"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Nostalgic",
+      "score": 2,
+      "words": "miss a decade I never lived through"
+     },
+     {
+      "keyword": "Vibrant",
+      "score": 1,
+      "words": "club"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Outgoing",
+      "score": 2,
+      "words": "brunch with six people, roller disco"
+     },
+     {
+      "keyword": "Spontaneous",
+      "score": 1,
+      "words": "I can't stay in, I start rearranging furniture"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "CareerDriven",
+      "score": 3,
+      "words": "promoting full time by 25"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "my own club night"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p48",
+  "name": "River",
+  "age": 24,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p48-1-face.jpg",
+   "data/photos/p48-2-side.jpg",
+   "data/photos/p48-3-full.jpg"
+  ],
+  "motto": "Cook it twice. Love it louder.",
+  "icebreakerReplies": {
+   "personality": "Hi there, {name}! honestly people say I'm too much, lol but there's way more where that came from 😏",
+   "coreValues": "Hi there, {name}! My best friend's mum fed me for a year and never made it a thing. It showed me love in simple meals 😊",
+   "hobbies": "Hi there, {name}! Seasoning a pot, just a quick rub with salt, oil, heat. It'll make everything you cook taste better 😆",
+   "tastes": "Hi there, {name}! Allspice and burnt sugar at my gran's in Kingston takes me straight back. 😋",
+   "lifestyle": "Hi there, {name}! omg a Tuesday in the cafe, shouting orders, cooking up loud reggae vibes, hanging with friends and feeling all the feels 😆",
+   "futurePlans": "Hi there, {name}! in five years i’m picturing a house with a yellow door, bright kitchen for all the cooking vibes 😍"
+  },
+  "journal": {
+   "main": "Nine and already singing over the frying pan! Saturdays I'm at my friend's cafe shouting orders and kissing babies, basically, because I only cook to have a crowd around me. Red peppers, loud reggae, yellow apron. I'd give you my last plantain and tell you all my feelings while I did it. Then everyone back to mine, thirty people if I'm lucky, and I weep about how much I love them. One day I'll build a home for all of this I cried at a stranger's baby photo on Tuesday and I'd do it again!",
+   "followUps": [
+    {
+     "question": "When you share your last plantain with someone, what do you usually talk about?",
+     "answer": "Usually their mother, then mine! Feeding people is how I say I'm paying attention. If you're sad you'll be holding a plate before you can object"
+    },
+    {
+     "question": "What small step are you planning to take soon toward the home you're going to build one day?",
+     "answer": "I'm saving every month for a deposit! I want a house with a yellow door and a big kitchen. My friends have already picked the curtains"
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#YellowDoor",
+    "#RedPeppers",
+    "#FryingPan"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 3,
+      "words": "I weep about how much I love them."
+     },
+     {
+      "keyword": "Expressive",
+      "score": 2,
+      "words": "I cried at a stranger's baby photo on Tuesday"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "Feeding people is how I say I'm paying attention."
+     },
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "I'm saving every month for a deposit!"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Creative",
+      "score": 2,
+      "words": "I only cook to have a crowd around me."
+     },
+     {
+      "keyword": "Sociable",
+      "score": 2,
+      "words": "Saturdays I'm at my friend's cafe shouting orders and kissing babies"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Vibrant",
+      "score": 2,
+      "words": "Red peppers, loud reggae, yellow apron."
+     },
+     {
+      "keyword": "Cozy",
+      "score": 1,
+      "words": "I want a house with a yellow door and a big kitchen."
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Planned",
+      "score": 2,
+      "words": "I'm saving every month for a deposit!"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 2,
+      "words": "I only cook to have a crowd around me."
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "HomeBuilder",
+      "score": 2,
+      "words": "One day I'll build a home for all of this"
+     },
+     {
+      "keyword": "LongTerm",
+      "score": 1,
+      "words": "I'm saving every month for a deposit!"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p49",
+  "name": "Sky",
+  "age": 28,
+  "gender": "nonbinary",
+  "interestedIn": [
+   "woman",
+   "man",
+   "nonbinary"
+  ],
+  "location": "London",
+  "relationshipGoal": "unsure",
+  "wantsMarriage": "unsure",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p49-1-face.jpg",
+   "data/photos/p49-2-side.jpg",
+   "data/photos/p49-3-full.jpg"
+  ],
+  "motto": "Climb it. Then tell the story badly.",
+  "icebreakerReplies": {
+   "personality": "Heyy {name}! That I'm reckless. I've got a rope. It's mostly fine. 😆",
+   "coreValues": "Heyy {name}! my belay partner just held on for like 20 mins while i was freaking out over a spider, felt like i could trust them 😌",
+   "hobbies": "Heyy {name}! Tying into a harness. I'll do a sheep during the tricky bit. 😆",
+   "tastes": "Heyy {name}! omg the chalk dust and those motorway services coffee smell just teleport me back 😆",
+   "lifestyle": "Heyy {name}! Usually office in the morning, then a quick wall session, chips for lunch, and I end up sending a long voice note about a pigeon 😂",
+   "futurePlans": "Heyy {name}! honestly hoping to be near rocks and good mates, so i can still do sheep impressions on a rope 😂"
+  },
+  "journal": {
+   "main": "Six, and I'm giggling already because I've got a plan to scale a rock face near Sheffield and call my friend from the top. I wore a dinosaur costume up Snowdon once. I do sheep impressions on the belay and tell terrible jokes all the way up. My friends call me a golden retriever with a rope. Back through the city later, tired and thrilled.",
+   "followUps": [
+    {
+     "question": "When you called your friend from the top, what did you tell them that made the moment special?",
+     "answer": "I told him I could see his house, which was a lie, and that I'd brought him a sandwich, also a lie. He told me to get down."
+    },
+    {
+     "question": "What’s the next climbing goal you hope to tackle after scaling a rock face near Sheffield?",
+     "answer": "Same mates, same rocks. I just want to be sixty and still doing sheep impressions on a rope with the same idiots."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#SheepImpression",
+    "#DinosaurCostume",
+    "#RockClimbing"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Playful",
+      "score": 3,
+      "words": "sheep impressions on the belay and tell terrible jokes"
+     },
+     {
+      "keyword": "Expressive",
+      "score": 1,
+      "words": "giggling already"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Stability",
+      "score": 2,
+      "words": "Same mates, same rocks."
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "call my friend from the top"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Active",
+      "score": 2,
+      "words": "scale a rock face"
+     },
+     {
+      "keyword": "Outdoorsy",
+      "score": 1,
+      "words": "Snowdon"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Earthy",
+      "score": 2,
+      "words": "rock face"
+     },
+     {
+      "keyword": "Vibrant",
+      "score": 1,
+      "words": "golden retriever with a rope"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Spontaneous",
+      "score": 2,
+      "words": "got a plan to scale a rock face"
+     },
+     {
+      "keyword": "Outgoing",
+      "score": 1,
+      "words": "Back through the city later"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "LongTerm",
+      "score": 2,
+      "words": "just want to be sixty and still doing sheep impressions"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "p50",
+  "name": "Morgan",
+  "age": 35,
+  "gender": "man",
+  "interestedIn": [
+   "woman"
+  ],
+  "location": "London",
+  "relationshipGoal": "serious",
+  "wantsMarriage": "yes",
+  "hasChildren": false,
+  "wantsChildren": "unsure",
+  "smokes": "no",
+  "photos": [
+   "data/photos/p50-1-face.jpg",
+   "data/photos/p50-2-side.jpg",
+   "data/photos/p50-3-seated.jpg",
+   "data/photos/p50-4-full.jpg"
+  ],
+  "motto": "Show up. Stay for the credits.",
+  "icebreakerReplies": {
+   "personality": "Oh hi {name}! That I'm confident. I just talk until the fear gets bored. 😏",
+   "coreValues": "Oh hi {name}! My old teacher wrote to me every birthday for twenty years, that really earned my trust 😊",
+   "hobbies": "Oh hi {name}! I'd show you how to decode an opening shot, look at framing, color, movement before any dialogue. 😎",
+   "tastes": "Oh hi {name}! honestly, the smell of cinema carpet and rain takes me straight back to Leeds, 1998. weird nostalgia 😅",
+   "lifestyle": "Oh hi {name}! just work, a quick call to my nieces, catch a film, then a chat in the foyer. 😌",
+   "futurePlans": "Oh hi {name}! Right here, close to my nieces and a good cinema. sounds perfect 😍"
+  },
+  "journal": {
+   "main": "Half seven. I walk through the city to the Barbican for a morning screening, having read everything about the director first, because I always need to know why. Then I chair my local film club and make sure the new people aren't sitting alone. I talk with my hands. I'll tell you what a film did to me, in detail, and I'll walk the shy ones to the station afterwards. I once stood and applauded alone in a half-empty screening, tears and all.",
+   "followUps": [
+    {
+     "question": "When you see someone sitting alone at the screening, what do you do to make them feel included?",
+     "answer": "I sit beside them and ask what they thought, and I remember their name next week. I've been lonely in cities. I won't let that happen in my club."
+    },
+    {
+     "question": "When you think about the future, what new role or event would you like to add to your Saturday routine?",
+     "answer": "I'd love to start a Saturday children's film club, with my two nieces first. I want a family life with a big screen and a noisy row of kids."
+    }
+   ]
+  },
+  "analysis": {
+   "schemaVersion": 2,
+   "tags": [
+    "#BarbicanScreening",
+    "#SaturdayFilmClub",
+    "#NoisyKids"
+   ],
+   "categories": {
+    "personality": [
+     {
+      "keyword": "Warm",
+      "score": 3,
+      "words": "make sure the new people aren't sitting alone"
+     },
+     {
+      "keyword": "Expressive",
+      "score": 2,
+      "words": "tears and all"
+     }
+    ],
+    "coreValues": [
+     {
+      "keyword": "Caring",
+      "score": 2,
+      "words": "walk the shy ones to the station"
+     },
+     {
+      "keyword": "Teamwork",
+      "score": 1,
+      "words": "chair my local film club"
+     }
+    ],
+    "hobbies": [
+     {
+      "keyword": "Curious",
+      "score": 1,
+      "words": "having read everything about the director first"
+     },
+     {
+      "keyword": "Creative",
+      "score": 1,
+      "words": "start a Saturday children's film club"
+     }
+    ],
+    "tastes": [
+     {
+      "keyword": "Urban",
+      "score": 1,
+      "words": "walk through the city to the Barbican"
+     },
+     {
+      "keyword": "Vibrant",
+      "score": 1,
+      "words": "big screen and a noisy row of kids"
+     }
+    ],
+    "lifestyle": [
+     {
+      "keyword": "Outgoing",
+      "score": 2,
+      "words": "I sit beside them and ask what they thought"
+     },
+     {
+      "keyword": "Planned",
+      "score": 1,
+      "words": "I'd love to start a Saturday children's film club"
+     }
+    ],
+    "futurePlans": [
+     {
+      "keyword": "FamilyMinded",
+      "score": 2,
+      "words": "I want a family life with a big screen and a noisy row of kids"
+     }
+    ]
+   }
+  }
+ }
+]

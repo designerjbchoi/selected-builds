@@ -1,0 +1,926 @@
+/* Only use the variables from tokens.css for colors. Sizes are kept small but easy to read. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  overflow-wrap: break-word; /* a word too long for its line (a nickname, motto, journal or message with no spaces) goes onto the next line instead of out of its box. Normal words are not changed */
+  background: var(--color-bg-grouped);
+  color: var(--color-label);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+}
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: var(--border-focus) solid var(--color-focus); outline-offset: 2px; }
+
+/* --app-h is the height of the app: the whole screen on a phone, 844px inside the laptop frame */
+:root { --app-h: 100dvh; }
+#phone { position: relative; min-height: var(--app-h); }
+#app { min-height: var(--app-h); display: flex; justify-content: center; }
+
+/* On a laptop, show the app inside a phone frame (390px wide) so it looks like it will on a phone.
+   main.js sets how tall it is (720 to 844px) and makes it smaller only when the window is too small (never bigger than 90% of a real iPhone).
+   A laptop is a wide window, or any screen used with a mouse or trackpad. The second part keeps the frame
+   when the browser page is zoomed in, because then the window counts as narrow. */
+@media (min-width: 700px), (hover: hover) and (pointer: fine) {
+  body { height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #b08858; } /* the warm sand color around the phone frame on a laptop. It is only the space outside the phone, not part of the app */
+  #phone {
+    --app-h: 844px;
+    width: 390px; height: var(--app-h); min-height: 0; flex: none; overflow: hidden;
+    border-radius: 48px; background: var(--color-bg-grouped);
+    box-shadow: 0 0 0 10px #242117, 0 0 0 11px #443d2b, 0 30px 80px rgb(0 0 0 / 0.6);
+    /* zoom makes the phone smaller in a way the browser lays out, so the bottom buttons that stay in place while
+       scrolling sit right at the bottom (with a scale transform, Chrome put them too high while scrolling).
+       translateZ(0) keeps "position: fixed" pop-ups inside the frame */
+    zoom: var(--fit, 1); transform: translateZ(0);
+  }
+  #app { height: 100%; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; align-items: flex-start; } /* a long screen grows and scrolls, so its bottom buttons never cover the words above them */
+  #app::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- screen layout: top bar, scrolling body, bottom actions ---------- */
+.screen {
+  width: 100%; max-width: var(--page-max); min-height: var(--app-h);
+  display: flex; flex-direction: column;
+}
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px 6px; min-height: 64px;
+  flex: none; /* never squeezed by a long page, so the back button is in the same place on every screen */
+}
+.topbar .grow { flex: 1; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 26px; padding: 10px 20px 20px; } /* space between one question and the next */
+.actions {
+  position: sticky; bottom: 0; z-index: 5; flex: none;
+  /* when there are two buttons, they sit one above the other on every screen.
+     The main button is always the last one, at the bottom, closest to the thumb. */
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); /* 20px above the bottom edge on every screen */
+  background: linear-gradient(to top, var(--color-bg-grouped) 75%, rgb(19 17 11 / 0));
+}
+.actions .btn { flex: none; width: 100%; white-space: nowrap; }
+.sheet .row { flex-direction: column; align-items: stretch; gap: 10px; }
+.sheet .row .btn { flex: none; width: 100%; }
+
+/* ---------- text ---------- */
+.display { font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--title-tracking); margin: 0; }
+h1.display { font-size: 28px; line-height: 34px; color: var(--color-title); } /* every screen title is the soft blue brand color */
+.title-block { display: flex; flex-direction: column; gap: 6px; }
+.sub { margin: 0; color: var(--color-label-secondary); font-size: 15px; line-height: 22px; }
+.step { margin: 0; color: var(--color-eyebrow); font-size: 14px; font-weight: var(--weight-semibold); letter-spacing: 0.02em; }
+.muted { color: var(--color-label-secondary); }
+.small { font-size: 13px; line-height: 18px; }
+p { margin: 0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  min-height: 50px; padding: 0 20px; border-radius: var(--radius-pill); border: 0; cursor: pointer;
+  font-size: 16px; font-weight: var(--weight-semibold);
+}
+.btn.primary { background: var(--color-button); color: var(--color-on-tint); }
+/* the outline button is filled with the color under it at 94%, so words scrolling behind it do not show through.
+   On a popup it takes the card color (--under), so it looks the same everywhere */
+.btn.secondary { background: color-mix(in srgb, var(--under, var(--color-bg-grouped)) 94%, transparent); color: var(--color-label); box-shadow: inset 0 0 0 1.5px var(--color-border-input); }
+.sheet { --under: var(--color-surface-raised); }
+.btn.text { background: none; color: var(--color-link); text-decoration: underline; min-height: 44px; padding: 0 8px; font-weight: 500; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+/* every small round icon button is the same 44px circle with the icon in the middle:
+   back ‹, close ×, the chat's download and ⋯ buttons, the save button on your art, and the stop button */
+.back, .overlay-close, .keep-art, .more-btn, .art-save, .motion-toggle {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+}
+.back-space { flex: none; width: 44px; height: 44px; } /* where a back button would be, so a title stays in the same place */
+.back svg, .overlay-close svg, .keep-art svg, .more-btn svg { width: 22px; height: 22px; } /* a little bigger than the old text arrow */
+.back, .overlay-close { background: var(--color-surface); color: var(--color-icon); }
+
+/* ---------- form fields ---------- */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 15px; font-weight: var(--weight-semibold); color: var(--color-field-label); }
+.hint { font-size: 13px; line-height: 18px; color: var(--color-label-secondary); margin-top: -4px; }
+.field-error { font-size: 13px; color: var(--color-danger); min-height: 0; }
+.field-error:empty { display: none; }
+.input {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 0;
+  background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border-input);
+  font-size: 16px;
+}
+.input::placeholder { color: var(--color-label-secondary); }
+/* while typing, the edge of the box turns blue so it is clear where the words go */
+.input:focus, .journal-box:focus { outline: none; box-shadow: inset 0 0 0 2px var(--color-field-focus); }
+.row { display: flex; gap: 12px; align-items: center; }
+.row > * { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 0; cursor: pointer;
+  background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border-input); font-size: 15px; font-weight: 500;
+}
+/* a picked chip only changes its fill: dark to light. The same letters and size, so the row never moves.
+   Picked and not picked differ in brightness (10.60 to 1), not only in hue, so it does not rely on color alone. */
+.chip.on { background: var(--color-tint); color: var(--color-on-tint); box-shadow: inset 0 0 0 1px var(--color-tint); }
+.check { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; min-height: 44px; padding-right: 6px; font-size: 14px; cursor: pointer; } /* only the box and its words can be tapped, not the empty space to the right. Still 44px tall */
+.check input { width: 22px; height: 22px; accent-color: var(--color-tint); }
+/* a dealbreaker box with nothing chosen above it: grayed out and can't be checked */
+.check.off { color: var(--color-label-secondary); cursor: default; }
+.check.off input { opacity: .45; cursor: default; }
+.group { display: flex; flex-direction: column; gap: 26px; padding: 18px 16px; border-radius: var(--radius-card); background: var(--color-surface); }
+.group .chip { background: var(--color-surface-raised); }
+.group .chip.on { background: var(--color-tint); }
+.group-title { font-size: 13px; font-weight: var(--weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-section); }
+
+/* ---------- welcome ---------- */
+.logo { font-family: var(--font-display); font-style: var(--logo-style); letter-spacing: var(--logo-tracking); font-size: 64px; line-height: 1; margin: 0; }
+.logo.end-logo { font-size: 36px; } /* the smaller logo on the last screen */
+/* the welcome screen has little text, so it uses bigger letters and more space to fill the screen */
+.welcome-screen .body { gap: 0; padding-top: 32px; }
+.welcome-screen .sub { margin-top: 18px; font-size: 21px; line-height: 30px; }
+.welcome-note { color: var(--color-label-secondary); padding-bottom: 12px; }
+.how { display: flex; flex-direction: column; gap: 34px; list-style: none; margin: auto 0; padding: 24px 0; } /* the steps sit in the middle of the free space */
+.how li { display: flex; gap: 18px; align-items: flex-start; }
+.how .num {
+  flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand-accent); color: var(--color-on-tint); font-weight: var(--weight-bold, 700); font-size: 20px;
+}
+/* each step number gets its own brand color: coral, aqua, blue (the same three as the waiting dots).
+   The number is always dark on these colors (11.18, 12.43 and 13.32 to 1) */
+.how li:nth-child(2) .num { background: var(--brand-secondary); }
+.how li:nth-child(3) .num { background: var(--brand-primary); }
+.how li:nth-child(4) .num { background: var(--brand-text); } /* the fourth step: the brand cream, so all four brand colors are used */
+.how b { display: block; font-size: 24px; line-height: 30px; }
+.how span { display: block; margin-top: 6px; color: var(--color-label-secondary); font-size: 19px; line-height: 27px; }
+
+/* ---------- photos ---------- */
+/* an empty box: a big coral + with "Add your photo" under it, both in the middle. The + is 9.53 on surface */
+.photo-slot:not(.filled) { align-content: center; gap: 6px; }
+.photo-slot .plus { color: var(--brand-accent); font-size: 32px; line-height: 1; font-weight: 300; }
+.photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+/* on the photo screen the four boxes grow taller to fill the space down to the buttons */
+.photo-screen .photo-grid { flex: 1; grid-template-rows: 1fr 1fr; min-height: 0; }
+.photo-screen .photo-slot { aspect-ratio: auto; height: 100%; min-height: 150px; }
+.photo-slot {
+  aspect-ratio: 4 / 5; border-radius: 14px; border: 0; cursor: pointer; overflow: hidden; position: relative;
+  background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border-input);
+  display: grid; place-items: center; color: var(--color-label-secondary); font-size: 14px;
+}
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+.photo-slot .remove {
+  /* the tap area is still 44px so it is easy to tap, but the circle you see is only 28px */
+  position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; border: 0; padding: 0;
+  display: grid; place-items: center; background: none; color: var(--color-on-scrim); font-size: 13px; cursor: pointer;
+  isolation: isolate; /* keeps the circle behind the ✕ but above the photo */
+}
+.photo-slot .remove::before {
+  content: ''; position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; z-index: -1;
+  background: rgb(254 249 219 / 0.72); /* cream, a little see-through. The dark ✕ is 8.9:1 or more even on a black photo */
+  box-shadow: var(--ring-soft); /* a soft see-through white ring, like the heart button */
+}
+/* a box with a photo is one big button: tap it to take the photo again */
+.photo-slot .retake { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* ---------- selfie camera ---------- */
+.camera {
+  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; gap: 16px;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); background: var(--color-bg-grouped);
+}
+.camera-title { margin: 0; text-align: center; font-weight: var(--weight-semibold); font-size: 17px; }
+.camera-frame {
+  flex: 1; min-height: 0; border-radius: 20px; overflow: hidden; background: var(--color-surface);
+  display: grid; place-items: center;
+}
+.camera-frame video, .camera-frame img { width: 100%; height: 100%; object-fit: cover; }
+.camera-frame video { transform: scaleX(-1); } /* a selfie preview works like a mirror */
+.camera-message { margin: 0; padding: 0 24px; text-align: center; color: var(--color-label-secondary); font-size: 16px; line-height: 23px; }
+.camera-controls { display: flex; flex-direction: column; gap: 10px; }
+.camera-controls .btn { width: 100%; }
+.camera-shoot { display: flex; justify-content: center; padding: 18px 0; } /* more empty space above and below the take-photo button */
+/* the round take-photo button: a light circle inside a ring */
+.shutter {
+  width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; /* still bigger than the 44px touch minimum */
+  background: var(--brand-text); box-shadow: 0 0 0 3px var(--color-bg-grouped), 0 0 0 5px var(--brand-text);
+}
+.shutter:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- journal ---------- */
+.progress { display: flex; gap: 6px; flex: 1; }
+.progress span { flex: 1; height: 4px; border-radius: 2px; background: var(--color-separator); }
+.progress span.done { background: var(--color-tint); }
+.question { font-family: var(--font-display); letter-spacing: 0.02em; /* a little more space between letters than other titles (0.01em), so the long question is easy to read */ font-size: 22px; line-height: 29px; margin: 0; color: var(--color-label); } /* the journal question stays cream. The label above it is blue */
+.journal-box {
+  flex: 1; min-height: calc(var(--app-h) * 0.36); width: 100%; resize: none; padding: 16px; border-radius: 16px; border: 0;
+  background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border-input);
+  font-size: 17px; line-height: 26px;
+}
+.journal-box.short { min-height: calc(var(--app-h) * 0.3); }
+.save-note { font-size: 13px; color: var(--color-label-secondary); }
+.save-note.warn { color: var(--color-danger); }
+.save-note:empty { display: none; }
+.journal-answer { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.journal-answer .save-note { margin: 0; scroll-margin-bottom: 120px; } /* when scrolled to, it stops above the Next button area */
+/* the line above the journal box that asks for a longer answer */
+.journal-head { display: flex; flex-direction: column; gap: 18px; } /* closer than the 26px between questions */
+.write-more { margin: 0; font-size: 14px; line-height: 21px; color: var(--color-hint); } /* 14px so the hint fits in three lines on a 390px wide phone */
+.thinking { display: flex; align-items: center; gap: 10px; color: var(--color-label-secondary); font-size: 15px; }
+.thinking .dots span { background: var(--color-emphasis); opacity: 0.8; }
+.dots span { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: currentColor; opacity: 0.4; }
+/* the wait screen between journal questions: the page goes a little dark and a message shows in the middle */
+.waiting {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 24px 32px; text-align: center;
+  /* the background color at 90%, with a blur, so the words behind it can't be read */
+  background: rgb(19 17 11 / 0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease-out forwards; opacity: 0;
+}
+.waiting .dots { display: flex; gap: 8px; margin-bottom: 8px; }
+.waiting .dots span { width: 10px; height: 10px; margin: 0; background: var(--brand-accent); animation: dotPulse 0.9s ease-in-out infinite; }
+/* the three dots are coral, aqua and blue, like the three numbers on the start screen */
+.waiting .dots span:nth-child(2) { background: var(--brand-secondary); animation-delay: 0.2s; }
+.waiting .dots span:nth-child(3) { background: var(--brand-primary); animation-delay: 0.4s; }
+.waiting-title { margin: 0; font-family: var(--font-display); letter-spacing: var(--title-tracking); font-size: 24px; line-height: 30px; color: var(--color-title); }
+.waiting-sub { margin: 0; font-size: 16px; line-height: 22px; color: var(--color-label-secondary); }
+@keyframes dotPulse { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+/* people who ask for less motion get still dots and no fade */
+@media (prefers-reduced-motion: reduce) {
+  .waiting { animation: none; opacity: 1; }
+  .waiting .dots span { animation: none; opacity: 0.8; }
+}
+
+/* ---------- making your art ---------- */
+.center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 24px; }
+/* the two colorful wait screens: a motion in the middle and a big title under it */
+.loading-screen {
+  position: relative; min-height: var(--app-h); overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+  padding: 24px 28px calc(24px + var(--app-h) * 0.12); text-align: center; /* more room below than above, so the motion and words sit higher than the exact middle */
+}
+.loading-words {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  min-height: 111px; /* room for three lines, so nothing jumps when the words appear */
+}
+.loading-sub { margin: 0; max-width: 330px; font-size: 17px; line-height: 24px; color: var(--color-label-secondary); text-wrap: balance; } /* lines of about the same length, like the title */
+.loading-title {
+  margin: 0; max-width: 330px;
+  font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--title-tracking);
+  font-size: 30px; line-height: 37px; color: var(--color-title);
+  text-wrap: balance; /* lines of about the same length, so one word is never left alone on the last line */
+}
+.loading-stage { position: relative; width: 240px; height: 220px; flex: none; }
+
+/* wait screen 1, "words become color": three lines of writing grow like typing,
+   turn into coral, aqua and blue, become round drops of paint and melt together.
+   Each line has three parts (the line, a round drop, a soft drop). Only transform and opacity move, so phones
+   draw it smoothly. A soft drop is a circle that fades at its edge, instead of a moving blur filter */
+.ink { position: absolute; inset: 0; }
+.ink.i1 { --y: 60px;  --w: 192px; --s: .396; --c: var(--brand-accent);    --x2: 62px;  --y2: 52px; --d: 0s; }
+.ink.i2 { --y: 100px; --w: 150px; --s: .507; --c: var(--brand-secondary); --x2: 102px; --y2: 52px; --d: .1s; }
+.ink.i3 { --y: 140px; --w: 172px; --s: .442; --c: var(--brand-primary);   --x2: 82px;  --y2: 88px; --d: .2s; }
+/* --s is 76px divided by the line's width, so the line shrinks to the size of the drop */
+.ink-line, .ink-drop, .ink-soft { position: absolute; display: block; opacity: 0; will-change: transform, opacity;
+  animation: 2.5s cubic-bezier(.5, .1, .3, 1) var(--d) infinite both; }
+.ink-line { left: 24px; top: var(--y); width: var(--w); height: 8px; border-radius: 4px; overflow: hidden; transform-origin: left center; animation-name: inkLine; }
+/* inside the line: the writing slides in from the left behind the rounded edge (like typing), and the cream
+   writing fades into the color. Only move and fade, which a phone draws smoothly even while it is busy making the art */
+.ink-fill, .ink-cream, .ink-color { position: absolute; inset: 0; display: block; will-change: transform, opacity;
+  animation: 2.5s cubic-bezier(.5, .1, .3, 1) var(--d) infinite both; }
+.ink-fill { animation-name: inkFill; }
+.ink-cream { background: var(--brand-text); animation-name: inkCream; }
+.ink-color { background: var(--c); animation-name: inkColor; }
+.ink-drop { left: var(--x2); top: var(--y2); width: 76px; height: 76px; border-radius: 50%; background: var(--c); animation-name: inkDrop; }
+/* the soft drop: 124px wide, centered on the drop, solid in the middle and fading out at its edge */
+.ink-soft { left: calc(var(--x2) - 24px); top: calc(var(--y2) - 24px); width: 124px; height: 124px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c) 58%, transparent 100%); animation-name: inkSoft; }
+@keyframes inkLine {
+  0%, 36% { opacity: 1; transform: none; }
+  58%     { opacity: 0; transform: translate(calc(var(--x2) - 24px), calc(var(--y2) + 34px - var(--y))) scaleX(var(--s)); }
+  100%    { opacity: 0; transform: translate(calc(var(--x2) - 24px), calc(var(--y2) + 34px - var(--y))) scaleX(var(--s)); }
+}
+@keyframes inkFill { 0% { transform: translateX(-100%); } 22%, 100% { transform: translateX(0); } }
+@keyframes inkCream { 0%, 22% { opacity: 1; } 36%, 100% { opacity: 0; } }
+@keyframes inkColor { 0%, 22% { opacity: 0; } 36%, 100% { opacity: 1; } }
+@keyframes inkDrop {
+  0%, 40% { opacity: 0; transform: scale(.3); }
+  62%     { opacity: 1; transform: scale(1); }
+  86%     { opacity: 0; transform: scale(1.26); }
+  100%    { opacity: 0; transform: scale(1.26); }
+}
+@keyframes inkSoft {
+  0%, 60% { opacity: 0; transform: scale(.8); }
+  86%     { opacity: .9; transform: scale(1); }
+  100%    { opacity: 0; transform: scale(1.08); }
+}
+
+/* wait screen 3, "finding your kind": your palette (the turning color wheel in the middle) sends out soft rings,
+   and small drops of other people's palettes drift in from around it and melt into it */
+.kin-stage { height: 240px; }
+.kin-stage .me, .kin-stage .ring, .kin-stage .drop { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+.kin-stage .me {
+  width: 72px; height: 72px; margin: -36px 0 0 -36px; z-index: 2;
+  background: conic-gradient(var(--brand-accent), var(--brand-secondary), var(--brand-primary), var(--splash-mid), var(--brand-accent));
+  box-shadow: 0 0 34px rgb(252 184 151 / 0.35);
+  animation: kinSpin 4.2s linear infinite, kinBreathe 1.7s ease-in-out infinite;
+}
+.kin-stage .ring {
+  width: 72px; height: 72px; margin: -36px 0 0 -36px; box-shadow: inset 0 0 0 2px var(--brand-secondary);
+  opacity: 0; animation: kinRipple 2.1s ease-out var(--d) infinite;
+}
+.kin-stage .r1 { --d: 0s; } .kin-stage .r2 { --d: .7s; } .kin-stage .r3 { --d: 1.4s; }
+.kin-stage .drop {
+  width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--c);
+  opacity: 0; animation: kinDrift 2.1s cubic-bezier(.45, .05, .35, 1) var(--d) infinite both;
+}
+.kin-stage .d1 { --a: 20deg;  --c: var(--brand-accent);    --d: 0s; }
+.kin-stage .d2 { --a: 65deg;  --c: var(--brand-primary);   --d: -.2625s; }
+.kin-stage .d3 { --a: 110deg; --c: var(--brand-text);      --d: -.525s; }
+.kin-stage .d4 { --a: 155deg; --c: var(--brand-secondary); --d: -.7875s; }
+.kin-stage .d5 { --a: 200deg; --c: var(--splash-mid);      --d: -1.05s; }
+.kin-stage .d6 { --a: 245deg; --c: var(--brand-accent);    --d: -1.3125s; }
+.kin-stage .d7 { --a: 290deg; --c: var(--brand-secondary); --d: -1.575s; }
+.kin-stage .d8 { --a: 335deg; --c: var(--brand-primary);   --d: -1.8375s; } /* minus delays: every drop is already on its way when the screen opens */
+@keyframes kinSpin { to { rotate: 360deg; } }
+@keyframes kinBreathe { 50% { scale: 1.08; } }
+@keyframes kinRipple { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes kinDrift {
+  0%   { transform: rotate(var(--a)) translateX(118px) scale(.6); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { transform: rotate(calc(var(--a) + 70deg)) translateX(44px) scale(1); opacity: 1; }
+  100% { transform: rotate(calc(var(--a) + 80deg)) translateX(30px) scale(.3); opacity: 0; }
+}
+
+/* wait screen 4, "a slow dance" (before They chose you too): your palette (warm) and their palette (cool)
+   turn around one middle point and come closer, each leaving a soft see-through trail that fades.
+   When they touch, each color spreads out around them, see-through: near the touch the two colors mix,
+   further out each side keeps only its own color. Plays once, about 3.3 seconds */
+.meet-stage .orbit { position: absolute; inset: 0; animation: meetSpin 2.4s cubic-bezier(.4,0,.2,1) calc(.2s + var(--lag, 0s)) forwards; }
+.meet-stage .pal { position: absolute; top: 84px; width: 52px; height: 52px; border-radius: 50%; }
+.meet-stage .pal.mine { left: 24px; background: conic-gradient(var(--brand-accent), var(--splash-mid), var(--brand-accent)); }     /* your side is warm */
+.meet-stage .pal.theirs { right: 24px; background: conic-gradient(var(--brand-primary), var(--brand-secondary), var(--brand-primary)); } /* their side is cool */
+.meet-stage .orbit > .mine { animation: meetInLeft .4s ease-out both, meetCloseLeft 2.4s cubic-bezier(.4,0,.2,1) calc(.2s + var(--lag, 0s)) forwards; }
+.meet-stage .orbit > .theirs { animation: meetInRight .4s ease-out both, meetCloseRight 2.4s cubic-bezier(.4,0,.2,1) calc(.2s + var(--lag, 0s)) forwards; }
+/* the trail: copies that follow a little late, each one fainter and smaller, so they look like a fading gradient */
+.meet-stage .orbit.ghost { --lag: calc(var(--k) * 24ms); animation: meetSpin 2.4s cubic-bezier(.4,0,.2,1) calc(.2s + var(--lag)) forwards, trailShow 2.65s linear both; }
+.meet-stage .ghost .pal { opacity: calc(0.2 - var(--k) * 0.016); scale: calc(1 - var(--k) * 0.045); filter: blur(3px); } /* faint and soft, so the trail reads as one see-through gradient, not beads */
+/* the see-through color that spreads out from each palette when they touch */
+.meet-stage .bloom { position: absolute; top: 20px; width: 180px; height: 180px; border-radius: 50%; scale: 0; opacity: 0; } /* no blend mode: on an iPhone a blended glow inside the turning circle disappeared when the turn ended. The two see-through glows simply overlap and mix */
+.meet-stage .bloom.mine { left: -40px; background: radial-gradient(circle, rgb(252 184 151 / 0.75) 16%, rgb(252 184 151 / 0.3) 42%, rgb(252 184 151 / 0) 68%);
+  animation: meetCloseLeft 2.4s cubic-bezier(.4,0,.2,1) .2s forwards, bloomOut .8s cubic-bezier(.2,.7,.3,1) 2.4s forwards; }
+.meet-stage .bloom.theirs { right: -40px; background: radial-gradient(circle, rgb(204 216 254 / 0.75) 16%, rgb(162 219 232 / 0.3) 42%, rgb(162 219 232 / 0) 68%);
+  animation: meetCloseRight 2.4s cubic-bezier(.4,0,.2,1) .2s forwards, bloomOut .8s cubic-bezier(.2,.7,.3,1) 2.4s forwards; }
+@keyframes meetSpin { to { rotate: 540deg; } }
+@keyframes meetInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes meetInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes meetCloseLeft { to { transform: translateX(44px); } }  /* 44px each way, so the two edges just touch */
+@keyframes meetCloseRight { to { transform: translateX(-44px); } }
+@keyframes trailShow { 0%, 8% { opacity: 0; } 20%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bloomOut { to { scale: 1; opacity: 1; } }
+
+/* people who ask for less motion see the same pictures, standing still */
+@media (prefers-reduced-motion: reduce) {
+  .ink-line { animation: none; opacity: 1; }
+  .ink-fill, .ink-cream, .ink-color { animation: none; }
+  .ink-cream { opacity: 0; }
+  .ink-drop, .ink-soft { animation: none; }
+  .kin-stage .me, .kin-stage .ring, .kin-stage .drop { animation: none; }
+  .kin-stage .ring.r1 { opacity: .4; transform: scale(1.8); }
+  .kin-stage .drop { opacity: 1; transform: rotate(var(--a)) translateX(80px); }
+  .meet-stage .orbit { animation: none; rotate: 540deg; }
+  .meet-stage .orbit.ghost { display: none; }
+  .meet-stage .orbit > .mine, .meet-stage .bloom.mine { animation: none; transform: translateX(44px); }
+  .meet-stage .orbit > .theirs, .meet-stage .bloom.theirs { animation: none; transform: translateX(-44px); }
+  .meet-stage .bloom { scale: 1; opacity: 1; }
+}
+
+/* step 2: the user's own art in a big rounded box. The words are above it and the buttons below it,
+   so nothing sits on top of the art except the small stop button */
+.art-reveal { height: var(--app-h); min-height: 0; }
+.art-reveal .body { min-height: 0; gap: 18px; }
+.art-tags { margin-top: 2px; font-size: 17px; line-height: 23px; }
+.my-art-card { position: relative; flex: 1; min-height: 220px; border-radius: 20px; overflow: hidden; background: var(--color-surface); }
+.my-art-box { position: absolute; inset: 0; }
+.my-art-box canvas { display: block; }
+
+/* ---------- first match ---------- */
+.match-screen h1.display { letter-spacing: 0.015em; } /* the title "Today's Palet" has a little more space between its letters */
+.match-screen { position: relative; overflow: hidden; height: var(--app-h); min-height: 0; }
+.match-screen .body { gap: 16px; padding: 12px 20px 16px; overflow: hidden; justify-content: flex-start; } /* the label and art start right under the title, with 16px at the bottom (the same as the gap above the Your art box) */
+.person-label { font-size: 15px; } /* one size bigger than the other small labels, so it reads easily above the art */
+.card {
+  position: relative; width: 100%; aspect-ratio: 358 / 495;
+  border-radius: 20px; overflow: hidden; background: var(--color-surface); touch-action: none;
+}
+.card .art { position: absolute; inset: 0; }
+.card .art canvas { display: block; }
+.card .art canvas:not(.still-art) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; } /* the art made ahead at the largest card size fits a smaller card too */
+/* the art pictures lie on top of each other, never one under the other. When Today's Palet is opened right away
+   (for example after a refresh), a still picture can be drawn just after the moving art. When they were stacked one under the
+   other, the moving art was pushed out of the box, so the art looked stopped. The newest picture is on top */
+.card .art .still-art { z-index: 1; } /* the ready-made still picture stays on top until the moving art has drawn (then it is taken away) */
+/* the small stop / start button for moving art, at the top right of the art.
+   Soft blue (brand primary) backing with a dark icon, always the same. The icon is 13.32:1 on it */
+/* On an iPhone, the moving art's canvas got its own drawing layer when it arrived and was painted over the
+   stop button, inside a box with round corners. So the button showed for a moment and then was gone.
+   The button now gets its own layer too (translateZ), and the canvas next to it is kept on the bottom */
+.motion-toggle {
+  position: absolute; top: 10px; right: 10px; z-index: 3; background: var(--brand-primary); pointer-events: auto;
+  box-shadow: var(--ring-soft); /* a soft see-through white ring, like the heart button */
+  transform: translateZ(0);
+}
+.motion-toggle svg { width: 18px; height: 18px; }
+:has(> .motion-toggle) > canvas { position: relative; z-index: 0; display: block; }
+.my-art-btn {
+  display: flex; align-items: center; gap: 16px; align-self: center; padding: 9px 22px 9px 9px;
+  margin-top: auto; margin-bottom: auto; /* sits in the middle of the space under it, so the gap above and below it look the same */
+  border: 0; border-radius: 18px; background: var(--color-surface); cursor: pointer; text-align: left;
+}
+.my-art-btn .thumb { width: 96px; height: 120px; border-radius: 13px; overflow: hidden; flex: none; }
+.my-art-btn b { display: block; font-size: 18px; }
+.my-art-btn span { font-size: 15px; color: var(--color-label-secondary); }
+
+.sim b { font-weight: 700; } /* the number is the boldest part */
+.tag-text { color: var(--color-hashtag); font-weight: var(--weight-semibold); word-spacing: 0.3em; } /* hashtags: coral, semibold, a wider gap between tags, always on their own line */
+.small.tag-text, .small .tag-text, .tag-line.small { font-size: 15px; } /* small hashtags are 2px bigger than other small text */
+.sheet .tag-line { margin-top: -8px; }
+.sim { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 500; color: var(--brand-secondary); } /* "83% similar" is the main part: aqua, 15px. 12.43:1 on the background */
+.sim .btn.text { min-height: 32px; padding: 0 6px; font-size: 13px; font-weight: 400; color: var(--color-label-secondary); } /* "What does this mean?" is the extra part: smaller, quiet color, still underlined so it looks tappable */
+
+/* ---------- second match ---------- */
+.people { display: flex; flex-direction: column; gap: 18px; margin: 0 -8px; } /* the cards are a little wider than the page text: 12px of background at each side */
+.person-row {
+  display: flex; align-items: center; gap: 0; padding: 14px 16px 14px 13px; border: 0; border-radius: 16px; cursor: pointer; /* the photo sits 13px from the left edge */
+  background: var(--color-surface); text-align: left;
+}
+.person-row img { width: 88px; height: 110px; margin-right: 26px; object-fit: cover; border-radius: 11px; } /* 4:5, a little bigger so the face is easier to see. The words start 26px after it */
+.person-row b { font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--title-tracking); font-size: 23px; line-height: 28px; } /* name and age in the serif brand font, bigger, so it leads the row */
+.person-row .small { display: block; }
+.person-row .next-icon { width: 24px; height: 24px; color: var(--brand-secondary); } /* the same round-cornered arrow as the back button, in aqua */
+.person-info { padding-right: 12px; flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.person-info .row-motto { margin-top: 5px; font-size: 13px; line-height: 18px; } /* the life motto in the list: smaller than on the profile, with a little room under the name */
+.person-info .tag-text { font-size: 12px; line-height: 17px; } /* hashtags in the list a little smaller, so the name leads */
+.person-row .state {
+  /* a column of the same width on every row, so "Chat ready" and › always sit at the same spot from the right edge.
+     A very thin, faint coral line separates it from the person's details */
+  flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center;
+  width: 64px; margin-left: auto; padding-left: 10px; border-left: 1px solid rgb(252 184 151 / 0.3);
+  font-size: 12px; line-height: 17px; text-align: center; color: var(--brand-accent); font-weight: var(--weight-semibold); /* "Chat ready" in coral, like other short labels. 9.53:1 on surface */
+}
+.gallery { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--color-surface); }
+.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery.empty { display: grid; place-items: center; } /* "No photos yet" in the middle */
+.gallery .bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
+.gallery .bars span { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.45); }
+.gallery .bars span.on { background: #fff; }
+.gallery button { position: absolute; top: 0; bottom: 0; width: 50%; border: 0; background: none; cursor: pointer; }
+.gallery .prev { left: 0; } .gallery .next { right: 0; }
+.profile-head { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; } /* a little more room above the name and below the similarity line (35px), so the name block can breathe */
+.profile-head .motto { margin-top: 12px; } /* a little more room between the name and the motto */
+.profile-head .tag-line { margin-top: 5px; } /* motto to hashtags = hashtags to similarity */
+.profile-head h2 { font-family: var(--font-display); letter-spacing: var(--title-tracking); font-weight: 400; font-size: 28px; line-height: 32px; margin: 0; }
+.motto { font-size: 16px; color: var(--color-tag); font-style: italic; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; border-radius: 14px; overflow: hidden; background: var(--color-separator); } /* no extra space above or below, so every gap on the profile is the same 27px (the gap between the photos and the name) */
+.facts div { padding: 10px 12px; background: var(--color-surface); }
+.facts div:last-child:nth-child(odd) { grid-column: 1 / -1; } /* a lone box at the end fills the whole row, so no empty box is left */
+.facts div.wide, .facts div:has(+ div.wide):nth-child(odd) { grid-column: 1 / -1; } /* a wide box fills its row, and a lone box before it does too */
+.facts dt { font-size: 12px; color: var(--color-label-secondary); }
+.facts dd { margin: 2px 0 0; font-size: 15px; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa h3 { margin: 0; letter-spacing: 0.02em; /* the same letter space as the journal questions */ font-size: 15px; font-weight: var(--weight-semibold); line-height: 21px; color: var(--color-label-secondary); } /* the question in the same quiet color as the small note on the points card, so the cream answer stands out. 8.76:1 */
+.qa p { padding: 12px 14px; border-radius: 12px; background: var(--color-surface); font-size: 15px; line-height: 22px; white-space: pre-wrap; }
+
+/* ---------- chat ---------- */
+.chat-screen { position: relative; height: var(--app-h); min-height: 0; color: var(--color-on-scrim); }
+.chat-bg { position: absolute; inset: 0; z-index: 0; display: flex; justify-content: center; }
+.chat-bg .art { width: 100%; max-width: var(--page-max); height: var(--app-h); }
+.chat-screen .topbar, .chat-screen .body, .chat-screen .actions { position: relative; z-index: 1; }
+.chat-screen .topbar { gap: 8px; background: var(--chat-top-bg); } /* the brand coral, a little softer with cream, not see-through */
+.chat-screen .back { background: rgb(19 17 11 / 0.08); color: var(--color-on-scrim); }
+/* the last message under a name in the list of conversations: one line, cut with … when it is long */
+.room-info { min-width: 0; flex: 1; padding-right: 10px; }
+/* up to two lines of the last message, cut with … after that */
+.room-list .person-row .room-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-size: 14px; line-height: 20px; max-height: 40px; /* never more than two lines, in every browser */ margin-top: 6px; /* a little space under the name */ }
+/* in the list of conversations the arrow needs less room than "Matched" on The feeling is mutual, so its column is
+   narrower and the thin line sits further right, leaving more room for the message */
+.room-list .person-row { padding-right: 8px; }
+.room-list .person-row .state { width: 40px; padding-left: 6px; }
+
+/* their photo and name in the chat's top bar: one button that opens their profile */
+.chat-screen .chat-who { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--color-on-scrim); font: inherit; text-align: left; }
+.chat-screen .chat-who img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: none; }
+.chat-screen .chat-who b { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the profile opened from the chat: the whole screen, on top of the chat */
+.profile-overlay { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: var(--color-bg-grouped); }
+.profile-overlay .screen { min-height: 100%; }
+/* the × at the top right is the same round button as ‹ (it is not called "back", so it only closes the profile).
+   The download and ⋯ buttons at the top right of the chat are the same round shape, see-through on the coral bar */
+.chat-screen .keep-art, .chat-screen .more-btn { background: rgb(19 17 11 / 0.08); color: var(--color-on-scrim); }
+.chat-screen .body { overflow-y: auto; overflow-x: hidden; gap: 12px; } /* the messages only scroll up and down, never sideways */
+.chat-screen .actions { background: none; padding-top: 6px; } /* less space above the reply box, so the messages get more room */
+.bubble { max-width: 82%; padding: 11px 14px; border-radius: 18px; font-size: 16px; line-height: 22px; white-space: pre-wrap;
+  overflow-wrap: anywhere; } /* a very long word with no spaces (fast typing) breaks onto the next line instead of going out of the bubble */
+.bubble.them { align-self: flex-start; background: var(--chat-them-bg); color: var(--chat-them-text); border-bottom-left-radius: 6px; }
+.bubble.me { align-self: flex-end; background: var(--chat-me-bg); color: var(--chat-me-text); border-bottom-right-radius: 6px; }
+.bubble.host { align-self: center; max-width: 92%; background: var(--chat-host-bg); color: var(--chat-host-text); text-align: center;
+  font-family: var(--chat-host-font); font-size: 16px; /* a serif, so Palet's voice looks different from the two people. The same size as their messages */
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* the small line under Palet's first message: Palet only starts the chat */
+.host-note { align-self: center; max-width: 100%; margin: -4px 0 16px; padding: 4px 12px; border-radius: 999px; background: rgb(246 245 240 / 0.92); /* an almost white, very light gray with a touch of cream, so the line reads well on any art */ text-align: center; text-wrap: balance; /* one line on phones 375px and wider. If it must wrap, two even lines. More space below, so Palet's part and the chat between the two people look apart */ font-size: 12px; line-height: 18px; color: var(--color-on-scrim);
+  animation: noteIn .6s ease both; }
+@keyframes noteIn { from { opacity: 0; } to { opacity: 1; } }
+/* "Zoe is typing…" with three round dots in the brand colors that grow and shrink one after another */
+.typing { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 18px; background: var(--chat-host-bg); color: var(--chat-host-text);
+  font-size: 13px; line-height: 18px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.typing.them { align-self: flex-start; border-bottom-left-radius: 6px; background: var(--chat-them-bg); color: var(--chat-them-text);
+  -webkit-backdrop-filter: none; backdrop-filter: none; } /* the same color as the other person's messages */
+.typing.host { align-self: center; }
+.typing .dots { display: flex; gap: 5px; }
+.typing .dots i { width: 9px; height: 9px; border-radius: 50%; animation: typingDot 1s ease-in-out infinite; }
+.typing .dots i:nth-child(1) { background: var(--typing-dot-1); }
+.typing .dots i:nth-child(2) { background: var(--typing-dot-2); animation-delay: .16s; }
+.typing .dots i:nth-child(3) { background: var(--typing-dot-3); animation-delay: .32s; }
+@keyframes typingDot { 0%, 100% { transform: scale(.55); } 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .typing .dots i { animation: none; } .host-note { animation: none; } }
+/* Palet's message being typed: the unwritten part keeps its place but cannot be seen,
+   and the box shows only the lines written so far */
+.typed-lines { display: block; overflow: hidden; transition: height .15s ease; }
+.typed-lines .letter { visibility: hidden; } /* each letter keeps its place and shows when it is typed */
+.typed-lines .letter.on { visibility: visible; }
+/* text only screen readers read (the typed-out message is read once, whole) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.bubble .who { display: block; font-size: 12px; opacity: 0.75; margin-bottom: 5px; } /* a little space between the name and the message */
+.bubble.host .who { font-family: var(--font-ui); } /* the name "Palet" stays in the normal font */
+.composer { display: flex; gap: 8px; align-items: flex-end; width: 100%; }
+.composer textarea {
+  flex: 1; min-height: 44px; max-height: 160px; /* starts as one line, the same height as Send, and grows with the words */ resize: none; padding: 11px 15px; border: 0; border-radius: 24px;
+  background: var(--color-surface-raised); color: var(--color-label); font-size: 16px; line-height: 22px;
+}
+.composer .btn { flex: none; width: auto; min-height: 44px; padding: 0 15px; } /* Send stays small next to the text box, 44px high like one line of it */
+
+/* ---------- sheets ---------- */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet {
+  width: 100%; max-width: var(--page-max); padding: 22px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0; background: var(--color-surface-raised); display: flex; flex-direction: column; gap: 14px;
+}
+.sheet h2.similar-title { color: var(--brand-secondary); } /* only this popup title is soft aqua. 8.91:1 on the popup */
+.sheet h2 { color: var(--color-title); font-family: var(--font-display); letter-spacing: var(--title-tracking); font-weight: 400; font-size: 24px; line-height: 30px; margin: 0; }
+.sheet .big-art canvas:not(.still-art) { display: block; width: 100% !important; height: 100% !important; } /* the kept art is made at the largest view size */
+.sheet .big-art { position: relative; width: 100%; max-width: 330px; aspect-ratio: 330 / 412; align-self: center; border-radius: 18px; overflow: hidden;
+  margin: 14px 0; } /* more room around a big art in a sheet: 28px above it (after the hashtags) and below it (before the buttons) */
+
+/* the words of the last screen come in gently, one after another (finalScreen.js) */
+@keyframes thanksIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- splash ---------- */
+.splash { position: fixed; inset: 0; z-index: 100; background: var(--splash-bg); overflow: hidden; cursor: pointer; }
+.splash .wash { position: absolute; width: 1500px; height: 1500px; left: calc(50% - 750px); top: calc(50% - 750px); border-radius: 50%; background: var(--splash-wash); opacity: 0; transform: scale(.03); }
+.splash .blob { position: absolute; border-radius: 50%; opacity: 0; }
+.splash .b1 { width: 280px; height: 280px; background: var(--brand-accent); right: -90px; top: -40px; }
+.splash .b2 { width: 240px; height: 240px; background: var(--brand-text); left: -80px; bottom: -30px; }
+.splash .dot { position: absolute; width: var(--splash-dot); height: var(--splash-dot); border-radius: 50%; left: calc(50% - 22px); top: calc(50% - 22px); opacity: 0; }
+.splash .d1 { background: var(--brand-accent); }
+.splash .d2 { background: var(--brand-text); }
+.splash .mark { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(-50% - 24px)); text-align: center; color: var(--brand-background); }
+.splash .word { font-family: var(--font-display); font-style: italic; letter-spacing: -0.025em; font-size: 104px; line-height: 1; opacity: 0; display: inline-block;
+  padding: 0.08em 0.18em; margin: -0.08em -0.18em; } /* room for the slanted letters: the end of the t's cross stroke sticks out past
+  the box. While the word pops in, an iPhone only paints what is inside the box, so the end of the t showed up last.
+  The negative margin takes the room back, so the logo and the tagline stay exactly where they were */
+.splash .tag { margin-top: 6px; font-size: var(--text-splash-tagline); letter-spacing: 0.01em; line-height: 1.35; opacity: 0; }
+.splash .d1 { animation: dotLeft 1.25s cubic-bezier(.45,0,.3,1) both; }
+.splash .d2 { animation: dotRight 1.25s cubic-bezier(.45,0,.3,1) both; }
+.splash .wash { animation: soak 1.9s cubic-bezier(.25,.55,.3,1) 1.05s both; }
+.splash .b1 { animation: seepCoral 1.7s cubic-bezier(.22,.61,.36,1) 1.15s both; }
+.splash .b2 { animation: seepCream 1.7s cubic-bezier(.22,.61,.36,1) 1.15s both; }
+.splash .word { animation: popIn 0.7s ease 1.25s both; }
+.splash .tag { animation: fadeIn 0.5s ease 1.9s both; }
+.splash { animation: splashOut 0.5s ease 3.6s both; }
+@keyframes dotLeft { 0% { opacity: 1; transform: translateX(-160px); } 84% { opacity: 1; transform: translateX(-10px); } 100% { opacity: 0; transform: translateX(-2px) scale(1.4); filter: blur(6px); } }
+@keyframes dotRight { 0% { opacity: 1; transform: translateX(160px); } 84% { opacity: 1; transform: translateX(10px); } 100% { opacity: 0; transform: translateX(2px) scale(1.4); filter: blur(6px); } }
+@keyframes seepCoral { 0% { opacity: 0; transform: translate(-145px, 322px) scale(.3); filter: blur(40px); } 45% { opacity: .7; filter: blur(36px); } 100% { opacity: .85; transform: none; filter: blur(30px); } }
+@keyframes seepCream { 0% { opacity: 0; transform: translate(155px, -332px) scale(.3); filter: blur(40px); } 45% { opacity: .7; filter: blur(36px); } 100% { opacity: .85; transform: none; filter: blur(30px); } }
+@keyframes soak { 0% { opacity: 0; transform: scale(.03); filter: blur(30px); } 25% { opacity: 1; } 100% { opacity: 1; transform: scale(1); filter: blur(60px); } }
+@keyframes popIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- privacy on other people's profiles ----------
+   photos, profile and journal can't be selected, copied or saved, and they blur when the app goes to the background */
+.private-view { -webkit-user-select: none; user-select: none; }
+.private-view img { -webkit-touch-callout: none; -webkit-user-drag: none; }
+.covered .private-view .body { filter: blur(24px); }
+@media print { #app .private-view { visibility: hidden; } }
+
+/* their art on the profile: the same box as "Your art", but as wide as the page */
+.their-art-btn { align-self: stretch; margin: 0; }
+
+/* ---------- "Where you two might click": three friendly points from both journals ---------- */
+.points-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px 16px; border-radius: 18px; background: var(--color-surface); }
+.points-title { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--title-tracking); font-size: 22px; line-height: 28px; color: var(--color-title); }
+.points-sub { margin: 0 0 6px; font-size: 14px; line-height: 20px; color: var(--color-label-secondary); }
+.points-list { display: flex; flex-direction: column; gap: 24px; padding: 4px 0; } /* more room between the three points, so each one reads on its own */
+.point { display: flex; flex-direction: column; gap: 3px; padding-left: 12px; border-left: 3px solid var(--brand-accent); }
+.point.different { border-left-color: var(--brand-secondary); }
+.point.ask { border-left-color: var(--brand-primary); } /* coral, aqua and blue, like the other sets of three */
+.point-label { margin: 0; font-size: 13px; font-weight: var(--weight-semibold); color: var(--color-section); }
+.point-text { margin: 0; font-size: 16px; line-height: 23px; color: var(--color-label); }
+.points-note { margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--color-separator); font-size: 13px; line-height: 19px; color: var(--color-label-secondary); }
+
+/* the full journal is folded until the user opens it */
+.journal-fold { display: flex; flex-direction: column; gap: 14px; }
+.journal-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 0 16px;
+  border: 0; border-radius: 14px; background: var(--color-surface); color: var(--brand-secondary); /* soft aqua. 10.60:1 on surface */
+  font: inherit; font-size: 16px; font-weight: var(--weight-semibold); text-align: left; cursor: pointer;
+}
+.journal-toggle .chevron { width: 20px; height: 20px; color: var(--brand-secondary); transition: rotate .2s ease; }
+.journal-toggle .chevron svg { display: block; width: 100%; height: 100%; }
+.journal-toggle[aria-expanded="true"] .chevron { rotate: 180deg; }
+.journal-inside { display: flex; flex-direction: column; gap: 34px; } /* more room between an answer and the next question, so each question and its answer read as one group */
+.journal-inside[hidden] { display: none; }
+
+/* ---------- "You and {name} matched!" celebration ----------
+   round drops burst out like confetti from above the title and from the two bottom corners, fill the screen,
+   fall a little, then spread and soften like watercolor and fade away */
+.celebrate { position: relative; overflow: hidden; }
+.celebrate .body, .celebrate .actions { position: relative; z-index: 1; }
+.celebrate .center { padding-top: 56px; } /* the words sit a little lower than the exact middle */
+.celebrate h1 { color: var(--brand-secondary); } /* a special moment, so the title is soft aqua instead of soft blue, like the similarity popup title. 12.43:1 */
+.celebrate-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.celebrate-fx i {
+  position: absolute; left: var(--ox); top: var(--oy); width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 60%, transparent 72%); opacity: 0;
+  animation: dropBurst 3.6s cubic-bezier(.2,.7,.3,1) var(--d) both;
+}
+@keyframes dropBurst {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(.3); filter: blur(0); }
+  22%  { opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1); filter: blur(0); }
+  58%  { opacity: .95; transform: translate(calc(-50% + var(--x) * 1.05), calc(-50% + var(--y) + 70px)) scale(1); filter: blur(0); }
+  84%  { opacity: .55; transform: translate(calc(-50% + var(--x) * 1.08), calc(-50% + var(--y) + 85px)) scale(calc(var(--bloom) * .8)); filter: blur(6px); } /* spreading like wet paint */
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x) * 1.1), calc(-50% + var(--y) + 92px)) scale(var(--bloom)); filter: blur(12px); }
+}
+@media (prefers-reduced-motion: reduce) { .celebrate-fx { display: none; } }
+
+/* ---------- "Your request is with {name}": the bird and the brush ---------- */
+.request-sent { position: relative; overflow: hidden; }
+.request-sent .center h1 { text-wrap: balance; }
+.sent-bird, .sent-brush { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; will-change: transform; }
+.sent-bird { width: 72px; height: 54px; }
+.sent-brush { width: 44px; height: 12px; opacity: 0; }
+.sent-bird svg, .sent-brush svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sent-bird svg { transform: scaleX(-1); } /* the drawing faces left. Turned around so the bird faces right, toward the brush */
+.sent-bird .wing { transform-origin: 30px 25px; }
+.sent-bird.flying .wing { animation: flap .22s ease-in-out infinite alternate; }
+.sent-bird.perched .wing { transform: rotate(8deg); }
+@keyframes flap { from { transform: scaleY(1) rotate(0deg); } to { transform: scaleY(-.7) rotate(-6deg); } }
+
+/* the reveal-only link (?reveal=Name): after the surprise, a small box to play it again */
+.reveal-only-box { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; display: flex; flex-direction: column; gap: 10px;
+  padding: 16px; border-radius: 18px; background: rgb(19 17 11 / 0.82); color: var(--brand-text); text-align: center; }
+.reveal-only-box p { margin: 0; font-size: 15px; }
+
+/* ---------- the merged art surprise (together.js) ----------
+   "Your palette and {name}'s palette become one", then a blank paper where the art spreads in part by part with a caption for each part,
+   then "Save to Photos" / "Start Chatting", then the paper veil comes over the art as it becomes the chat background */
+.together { position: fixed; inset: 0; z-index: 30; background: var(--brand-background); overflow: hidden; transition: opacity 1.2s ease; /* fades at the same time as the paper veil, so the chat shows while the colors change */ }
+.together.leaving { opacity: 0; }
+.together-art, .together-veil { position: absolute; inset: 0; width: 100%; height: 100%; }
+.together-art { z-index: 1; }
+.together-art canvas { position: absolute; inset: 0; display: block; }
+.together-art canvas.together-work { visibility: hidden; } /* each step is drawn here first, out of sight */
+.together-show { width: 100%; height: 100%; opacity: 0; transition: opacity .8s ease; } /* the blank paper fades in */
+.together-show.on { opacity: 1; }
+.together-moving { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .8s ease; }
+.together-moving.on { opacity: 1; }
+.together-moving canvas { display: block; }
+.together-moving .motion-toggle { top: 14px; right: 16px; z-index: 4; }
+.together-veil { z-index: 3; opacity: 0; transition: opacity 1.2s ease; }
+.together-veil.on { opacity: 1; }
+.together-intro {
+  position: absolute; left: 32px; right: 32px; top: 50%; transform: translateY(-50%); z-index: 4; margin: 0; text-align: center;
+  font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--title-tracking);
+  font-size: 30px; line-height: 37px; color: var(--color-title); text-wrap: balance; opacity: 0; transition: opacity .6s ease;
+}
+.together-intro.on { opacity: 1; }
+.together-caption {
+  position: absolute; left: 20px; right: 20px; bottom: 34px; z-index: 4; padding: 16px 18px; border-radius: 18px;
+  background: rgb(19 17 11 / 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease;
+}
+.together-caption.on { opacity: 1; transform: none; }
+.together-title { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--title-tracking);
+  font-size: 24px; line-height: 30px; color: var(--brand-text); }
+.together-sub { margin: 4px 0 0; font-size: 15px; line-height: 21px; color: var(--color-label-secondary); }
+.together-actions { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 4; display: flex; flex-direction: column; gap: 10px;
+  opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+.together-actions.on { opacity: 1; transform: none; pointer-events: auto; }
+.together-actions .btn.secondary { background: rgb(19 17 11 / 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* a lavender button on top of light art can melt into it, so it gets a thin brand cream line around it
+   (here and on the chat's Send button) */
+.together-actions .btn.primary, .chat-screen .composer .btn.primary { box-shadow: inset 0 0 0 1.5px var(--brand-text), 0 2px 8px rgb(19 17 11 / 0.12); } /* the line sits inside the edge, like the outlined buttons, so both buttons are exactly the same height */
+.together-skip { position: absolute; top: 14px; right: 16px; z-index: 5; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: rgb(19 17 11 / 0.6); color: var(--brand-secondary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+/* the short message after saving the art ("Download complete"), above the bottom buttons, on top of everything */
+.toast { position: absolute; left: 50%; bottom: 150px; z-index: 200; transform: translateX(-50%); padding: 11px 20px; border-radius: 999px;
+  background: rgb(19 17 11 / 0.9); color: var(--brand-text); font-size: 15px; font-weight: 600; white-space: nowrap;
+  animation: toastIn .25s ease both; transition: opacity .5s ease; }
+.toast.away { opacity: 0; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+
+/* ---------- your picks (after Today's Palet) ----------
+   Two artworks in a row. A picked card gets a soft aqua edge and a check mark. Tap again to unpick */
+.pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+.pick-card {
+  display: flex; flex-direction: column; gap: 3px; padding: 0; border: 0; background: none; color: var(--color-label);
+  text-align: left; cursor: pointer; font: inherit;
+}
+.pick-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--color-surface); margin-bottom: 7px; }
+.pick-art { position: absolute; inset: 0; }
+/* the still picture is left out: it is a square, placed and cut to the box by measuring (fitStill in art.js).
+   Squeezing it to 100% here moved it to the left and showed the dark card on the right */
+.pick-art canvas:not(.still-art) { display: block; width: 100% !important; height: 100% !important; }
+/* (the picked edge is set at the end of this file) */
+.pick-check {
+  position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
+  display: none; place-items: center; background: var(--brand-secondary); color: var(--color-on-tint); box-shadow: var(--ring-soft); /* dark check on soft aqua, 12.43:1 */
+}
+.pick-check svg { width: 18px; height: 18px; }
+.pick-card.on .pick-check { display: grid; }
+.pick-name { font-size: 16px; }
+.pick-sim { font-size: 13px; color: var(--color-label-secondary); }
+.pick-tags { font-size: 14px; line-height: 19px; }
+.pick-count { margin: 0 0 2px; text-align: center; font-size: 14px; color: var(--brand-text); } /* cream, so it reads clearly over the cards above it. 17.78:1 on the background */
+
+/* ---------- Me: my profile, a preview of it, and my preferences ---------- */
+/* my photo in a small circle at the top right of Today's Palet, The feeling is mutual and Your conversations: opens Me */
+.me-btn { flex: none; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: none; display: grid; place-items: center; }
+.me-btn img, .me-btn .me-initial { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--brand-secondary); } /* aqua ring */
+.me-btn .me-initial { display: grid; place-items: center; background: var(--color-surface-raised); color: var(--color-label); font-weight: var(--weight-semibold); }
+/* Me: more room around everything, so the screen does not crowd at the top */
+.me-screen .body { gap: 44px; padding-top: 28px; }
+.me-head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.me-head .motto { margin-top: 2px; }
+.me-head img, .me-head .me-initial { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; box-shadow: 0 0 0 3px var(--brand-secondary); } /* aqua ring, like the small photo button */
+.me-head .me-initial { display: grid; place-items: center; background: var(--color-surface-raised); font-size: 40px; }
+.me-head h1 { font-size: 30px; line-height: 36px; color: var(--color-label); } /* the name in cream, the same as on every profile and list. The motto stays soft blue */
+/* rows you can open, in one card, like a settings list */
+.menu-card { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--color-surface); }
+.menu-row { display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 16px 14px 16px 18px; border: 0; background: none; color: var(--color-label); font: inherit; text-align: left; cursor: pointer; }
+.menu-row + .menu-row { border-top: 1px solid var(--color-separator); }
+.menu-row .menu-icon { flex: none; width: 24px; height: 24px; color: var(--brand-secondary); }
+.menu-row .menu-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.menu-row .menu-text b { font-size: 16px; font-weight: var(--weight-semibold); }
+.menu-row .menu-text span { font-size: 13px; line-height: 18px; color: var(--color-label-secondary); }
+.menu-row .next-icon { flex: none; width: 22px; height: 22px; color: var(--brand-secondary); }
+/* the small title in the middle of the top bar ("My Profile") */
+.topbar-title { flex: 1; margin: 0; font-size: 17px; text-align: center; }
+.topbar-space { flex: none; width: 44px; }
+/* Edit | Preview: two halves of one pill, like Hinge and Tinder */
+.segmented { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--color-surface); }
+.segmented button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--color-label-secondary); font: inherit; font-size: 15px; font-weight: var(--weight-semibold); cursor: pointer;
+  transition: background-color .18s ease, color .18s ease; } /* the switches change color smoothly instead of jumping */
+.segmented button[aria-selected="true"] { background: var(--color-tint); color: var(--color-on-tint); }
+.segmented.small button { min-height: 40px; font-size: 14px; }
+/* the step switch under Edit | Preview is coral, so the two switches don't look the same (dark text 11.18:1) */
+.segmented.small button[aria-selected="true"] { background: var(--brand-accent); color: var(--color-on-tint); }
+.preview-note { font-size: 14px; line-height: 20px; color: var(--color-label-secondary); }
+.preview-note b { color: var(--color-label); font-weight: var(--weight-semibold); }
+/* a line and the thing it explains: close together (12px).
+   Above each pair and above the hidden list: the same, wider space (26px + 22px = 48px) */
+.preview-pair { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.preview-pair + .hidden-box { margin-top: 22px; }
+/* the Today's Palet preview: only your art, the way others see it first */
+.stage1-card { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: var(--color-surface); }
+.stage1-card .art { position: absolute; inset: 0; }
+/* the download button on your art: the same size and ring as the pause button, in cream so the two look different (icon 17.78:1) */
+.art-save { position: absolute; top: 10px; right: 62px; z-index: 3; background: var(--brand-text); color: var(--color-on-tint); box-shadow: var(--ring-soft); }
+.art-save svg { width: 20px; height: 20px; }
+/* your nickname and hashtags under the art. The space you see above the name and below the hashtags is about 20px each */
+.stage1-info { display: flex; flex-direction: column; gap: 10px; padding: 13px 18px 19px; border-radius: 18px; background: var(--color-surface); }
+.stage1-name { font-family: var(--font-display); letter-spacing: var(--title-tracking); font-size: 26px; line-height: 30px; }
+/* what stays hidden until you both pick each other, named one by one */
+.hidden-box { display: flex; flex-direction: column; gap: 6px; }
+.hidden-line { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--color-label-secondary); }
+.hidden-line svg { flex: none; width: 16px; height: 16px; } /* the small lock icon */
+.hidden-line b { color: var(--color-label); font-weight: var(--weight-semibold); font-size: 14px; }
+.hidden-list { padding-left: 24px; font-size: 14px; line-height: 20px; color: var(--color-label-secondary); } /* lines up with the words after the lock */
+
+/* ---------- Unmatch ---------- */
+/* Unmatch at the end of a matched person's profile, quiet, like Hinge. About 32px above and below the words */
+.safety-links { display: flex; justify-content: center; padding-top: 18px; margin-bottom: -14px; border-top: 1px solid var(--color-separator); }
+.safety-links .btn.text { color: var(--color-danger); font-size: 14px; } /* coral, because it ends the match (11.18:1) */
+/* a conversation row that slides left to show Unmatch behind it, like Hinge and Bumble */
+.swipe-row { position: relative; border-radius: 16px; overflow: hidden; background: var(--brand-accent); }
+.swipe-row .person-row { position: relative; z-index: 1; width: 100%; touch-action: pan-y; } /* up and down still scroll the list */
+.swipe-action { position: absolute; top: 0; right: 0; bottom: 0; width: 96px; border: 0; padding: 0; cursor: pointer;
+  background: var(--brand-accent); color: var(--color-on-tint); font: inherit; font-size: 15px; font-weight: var(--weight-semibold); } /* dark words on coral, 11.18:1 */
+.empty-note { padding: 28px 16px; border-radius: 16px; background: var(--color-surface); text-align: center; color: var(--color-label-secondary); font-size: 15px; }
+
+/* the short messages after an action (saved, unmatched): bigger words, cream like every other short message (17.78:1),
+   on an almost solid backing so rows behind it don't show through */
+.toast.big-toast { font-size: 18px; padding: 14px 26px; background: rgb(19 17 11 / 0.97); box-shadow: 0 4px 16px rgb(0 0 0 / 0.35); }
+
+/* ---------- phones ---------- */
+/* no rubber-band bounce or pull of the whole page on a phone, so a swipe on the art only moves the art */
+html, body, #app { overscroll-behavior: none; }
+/* holding a finger on the art or the swipe line must not select it or open the phone's copy menu */
+.card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* the parts of My Profile (Edit, Preview and its two steps): each one is a column with the usual 26px gaps.
+   Only the chosen one shows */
+.tab-part { display: flex; flex-direction: column; gap: 26px; }
+.tab-part[hidden] { display: none; }
+/* on a phone, a tapped button flashes a gray box first. Without it, a tap shows only the app's own change */
+button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* a ready-made still picture of an artwork: fills its box the same way the moving art does (cover, centered) */
+.still-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the last screen of the prototype (finalScreen.js): warm paper like the art's paper, the three brand colors washing in
+   from the corners, the logo, a thank-you and Reset. Colors as on the splash's last moment: 6:1 or more for the words */
+.final-end { position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 96px 28px 40px; text-align: center; overflow: hidden; background: var(--brand-text); }
+.final-end > * { position: relative; z-index: 1; }
+/* each wash is a soft round color that fades out at its edge. It is drawn with a fading circle, not with a blur
+   filter: on an iPhone a big blur behind words that are moving in showed light boxes around the words */
+.final-end .wash { position: absolute; z-index: 0; opacity: .7; pointer-events: none;
+  background: radial-gradient(closest-side, var(--c) var(--s1), color-mix(in srgb, var(--c) 84%, transparent) var(--s2),
+    color-mix(in srgb, var(--c) 50%, transparent) var(--s3), color-mix(in srgb, var(--c) 16%, transparent) var(--s4), transparent); }
+.final-end .w1 { --c: var(--brand-accent); --s1: 21%; --s2: 39%; --s3: 57%; --s4: 75%; width: 560px; height: 560px; left: -240px; top: -220px; }
+.final-end .w2 { --c: var(--brand-secondary); --s1: 19%; --s2: 37%; --s3: 56%; --s4: 74%; width: 540px; height: 540px; right: -250px; bottom: 0; }
+.final-end .w3 { --c: var(--brand-primary); --s1: 8%; --s2: 29%; --s3: 50%; --s4: 71%; width: 480px; height: 480px; left: -180px; bottom: -200px; }
+.final-word { font-family: var(--font-display); font-style: italic; letter-spacing: -0.025em; font-size: 56px; line-height: 1; color: #7a3a1f; } /* the brand coral made deep */
+.final-tag { margin-top: 6px; font-size: 14px; letter-spacing: 0.01em; line-height: 1.35; color: #4a3226; }
+.final-body { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 40px; }
+.final-end h1 { margin: 0; font-family: var(--font-display); font-weight: 400; letter-spacing: var(--title-tracking); font-size: 42px; line-height: 48px; text-wrap: balance; color: #3f4ca0; } /* the brand lavender made deep */
+.final-body p { margin: 0; font-size: 18px; line-height: 26px; max-width: 300px; text-wrap: balance; color: #4a3226; } /* a warm deep brown */
+.final-end .btn { align-self: stretch; background: var(--brand-accent); color: var(--brand-background); } /* the brand coral, with the dark brand color for the word (11:1) */
+.final-logo, .final-body, .final-end .btn { animation: thanksIn .8s cubic-bezier(.22,.61,.36,1) both; }
+.final-body { animation-delay: .25s; }
+.final-end .btn { animation-delay: .6s; }
+@media (prefers-reduced-motion: reduce) { .final-logo, .final-body, .final-end .btn { animation: none; } }
+
+
+/* ================= selection and picked-art edge ================= */
+/* a long press on a button or chip never selects its words or opens the phone's Copy menu */
+.btn, .chip, button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* a picked art: a thin brand-brown line (1.5px) at the art's edge, then the soft aqua line (3px) outside it,
+   so the pick shows even on light blue and green art */
+.pick-card.on .pick-frame { box-shadow: 0 0 0 1.5px var(--brand-background), 0 0 0 4.5px var(--brand-secondary); }
+
+
+/* what shapes your art */
+.btn.text.art-meaning-link { align-self: flex-start; margin-top: 4px; padding: 0; min-height: 36px; } /* no side padding, so it starts at the same line as the words above */
+.meaning-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.meaning-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--color-separator); font-size: 15px; line-height: 21px; }
+.meaning-list li:first-child { border-top: 0; }
+.meaning-list li span { color: var(--color-label-secondary); text-align: right; }
+
+/* the AI line under the journal hint */
+.ai-note { margin: -4px 0 0; font-size: 13px; line-height: 18px; color: var(--color-label-secondary); white-space: nowrap; } /* one line, close under the hint */
+
+/* Today's Palet: their art large, the words under it, the choices at the bottom */
+.first-look .body { overflow-y: auto; gap: 0; padding: 8px 20px 24px; }
+.first-look .person-label { margin: 0 0 10px; }
+.first-look .card.big { position: relative; width: 100%; aspect-ratio: 4 / 5; height: auto; border-radius: 20px; overflow: hidden; flex: none; touch-action: auto; }
+.first-look .card.big .art { position: absolute; inset: 0; }
+.art-zoom { position: absolute; top: 10px; right: 62px; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: var(--brand-primary); box-shadow: var(--ring-soft); }
+.art-zoom svg { width: 20px; height: 20px; }
+.art-caption { margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--color-label-secondary); }
+.first-look-info { margin: 18px 0 36px; display: flex; flex-direction: column; gap: 6px; }
+.first-look-info .name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 36px; color: var(--color-label); }
+.first-look-info .tags { margin: 0; color: var(--color-hashtag); font-weight: 600; font-size: 15px; line-height: 21px; }
+.first-look-info .sim { margin: 0; }
+.found-both { margin: 4px 0 0; display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; border-radius: 14px; background: var(--color-surface); }
+.found-both span { font-size: 12px; line-height: 16px; color: var(--color-label-secondary); }
+.found-both b { font-size: 15px; line-height: 21px; font-weight: 600; color: var(--color-label); }
+.first-look .my-art-btn { align-self: center; } /* your own art sits in the middle, with the same space above and below, so it does not look like part of their details */
+.first-look .actions { display: flex; flex-direction: column; gap: 10px; }
+/* their art on the whole screen */
+.full-art { position: absolute; inset: 0; z-index: 80; background: var(--brand-background); opacity: 0; transition: opacity .25s ease; }
+.full-art.in { opacity: 1; }
+.full-art-box { position: absolute; inset: 0; }
+.full-art-close { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: var(--brand-primary); box-shadow: var(--ring-soft); cursor: pointer; }
+.full-art-close svg { width: 20px; height: 20px; }
+/* the stop button on the whole-screen art: just left of the X, on the same line, with the same 8px gap as the buttons on the art */
+.full-art .motion-toggle { top: calc(14px + env(safe-area-inset-top)); right: 66px; }
+
+/* the Close button at the bottom of the full-screen art */
+.full-art-actions { position: absolute; left: 20px; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 2; }
+.full-art-actions .btn { width: 100%; background: rgb(19 17 11 / 0.72); }
+
+/* tapping the art opens it on the whole screen */
+.tap-to-enlarge { cursor: zoom-in; }
+/* the round X at the top right of a sheet */
+/* small and quiet: a 30px see-through circle with a thin cream X, inside a 44px tap area */
+.sheet-x { position: absolute; top: 12px; right: 10px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: none; color: var(--color-label); }
+.sheet-x::before { content: ''; position: absolute; width: 30px; height: 30px; border-radius: 50%; background: rgb(254 249 219 / 0.1); }
+.sheet-x svg { position: relative; width: 14px; height: 14px; }
+.sheet-x svg path { stroke: currentColor; stroke-width: 2.2; }
+.sheet:has(> .sheet-x) { position: relative; }
+.sheet:has(> .sheet-x) h2 { padding-right: 40px; } /* the title never runs under the X */
+
+/* the chat screen never scrolls as a whole: only its list of messages does, so there is never empty space under the reply box */
+html:has(.chat-screen), body:has(.chat-screen), #app:has(> .chat-screen) { overflow: hidden; overscroll-behavior: none; }
