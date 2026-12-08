@@ -97,7 +97,7 @@ Text fields are 16 px or larger, because iOS zooms into any input below 16 px.
 
 ## Motion and pause rules
 
-- **One-shot motion lasts 5 seconds or less.** The splash runs 4.1 seconds and can be skipped with a tap. The wait screen before "The feeling is mutual" runs 3.4 seconds. The chat background, the merged artwork, moves for one 5-second loop each time the chat opens, then rests on the still image. It first moved for two loops, which needed a pause button under SC 2.2.2, so I cut it to one.
+- **Short one-shot motion.** The splash runs 4.1 seconds and can be skipped with a tap. The wait screen before "The feeling is mutual" runs 3.4 seconds.
 - **Anything that loops gets a pause button.** One tap pauses every moving artwork on the screen.
 - **Reduced motion is respected.** With the phone's reduce-motion setting on, art starts paused, the chat background stays still and wait screens show their final state. The request-sent bird is removed, leaving plain text, and the match celebration effects are skipped. Chat text appears at once instead of typing out.
 - **Light on the phone:** interface animations mostly use transform and opacity, which a phone can run smoothly.
