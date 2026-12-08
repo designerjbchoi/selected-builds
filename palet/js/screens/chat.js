@@ -21,7 +21,10 @@ const TIME_UP_MS = 20000;
 // after the user unmatches the last person there is no chat left, so the last screen comes this long after
 const ALL_UNMATCHED_END_MS = 3000;
 
-const CHAT_MOTION_SECONDS = 10; // the chat background moves for two 5-second loops, so it ends on the still picture
+// the chat background moves for one 5-second loop, so it ends on the still picture. Motion that lasts
+// no longer than 5 seconds needs no pause button (WCAG 2.2.2). With reduce motion on, it does not move at all.
+const CHAT_MOTION_SECONDS = 5;
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const NO_SHARED_LINE = 'Here’s a question to start with.';
 // the sheet from the download button at the top right of the chat
@@ -118,12 +121,12 @@ export async function render(root, { go, isCurrent }) {
         // ⋯ : more options for this person (Unmatch)
         el('button', { class: 'more-btn', 'aria-label': `More options for ${p.name}`, onclick: () => chatMenu() }, lineIcon('more'))),
       thread, actions));
-    // the chat background moves for 10 seconds (two loops) each time the room opens, then stops on the still picture
+    // the chat background moves for 5 seconds (one loop) each time the room opens, then stops on the still picture
     // the chat shows first, then its background art is drawn. Right after the surprise, the art turns into the
     // background only once that background is painted under it
     afterPaint(() => {
       if (!isCurrent()) { finishTogether?.(); return; }
-      drawMerged(bg, state.analysis, state.seed, p.analysis, personaSeed(p.id), 'background', { seconds: CHAT_MOTION_SECONDS });
+      drawMerged(bg, state.analysis, state.seed, p.analysis, personaSeed(p.id), 'background', { move: !reduceMotion(), seconds: CHAT_MOTION_SECONDS });
       if (finishTogether) requestAnimationFrame(() => requestAnimationFrame(() => finishTogether()));
     });
 

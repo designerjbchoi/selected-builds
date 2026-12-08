@@ -98,7 +98,6 @@ Most of this work came from testing on a real iPhone.
 ## Accessibility
 
 - **Pause control:** art that keeps looping (Today's Palet, your own art, the large art view and the end of the merged-art reveal) has a round pause button. One tap pauses all moving art on the screen (SC 2.2.2).
-- **Reduced motion:** if the phone asks for less motion, looping art starts paused and the merged-art reveal jumps to the finished picture.
-- **Short by default:** most artworks move once for 5 seconds and then rest on the still image. The Nostalgic grain fades in and out instead of flickering.
+- **Reduced motion:** if the phone asks for less motion, looping art starts paused, the merged-art reveal jumps to the finished picture and the chat background stays still.
+- **Short by default:** most artworks, the chat background included, move once for 5 seconds and then rest on the still image. The Nostalgic grain fades in and out instead of flickering.
 - **Words for the picture:** the Today's Palet card and the large art view have `role="img"` and a name such as "Maya's artwork". A "What shapes my art?" sheet explains each part in plain words. It reads the keyword the art actually used, so it stays correct when scores tie.
-- **One declared exception:** the chat background moves for 10 seconds with no pause button. See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#the-one-declared-exception).

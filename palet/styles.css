@@ -443,7 +443,7 @@ p { margin: 0; }
 .sim .btn.text { min-height: 32px; padding: 0 6px; font-size: 13px; font-weight: 400; color: var(--color-label-secondary); } /* "What does this mean?" is the extra part: smaller, quiet color, still underlined so it looks tappable */
 
 /* ---------- second match ---------- */
-.people { display: flex; flex-direction: column; gap: 18px; margin: 0 -8px; } /* the cards are a little wider than the page text: 12px of background at each side */
+.people { display: flex; flex-direction: column; gap: 18px; } /* the cards line up with the page text, 20px from each side */
 .person-row {
   display: flex; align-items: center; gap: 0; padding: 14px 16px 14px 13px; border: 0; border-radius: 16px; cursor: pointer; /* the photo sits 13px from the left edge */
   background: var(--color-surface); text-align: left;
@@ -809,10 +809,12 @@ p { margin: 0; }
 .safety-links { display: flex; justify-content: center; padding-top: 18px; margin-bottom: -14px; border-top: 1px solid var(--color-separator); }
 .safety-links .btn.text { color: var(--color-danger); font-size: 14px; } /* coral, because it ends the match (11.18:1) */
 /* a conversation row that slides left to show Unmatch behind it, like Hinge and Bumble */
-.swipe-row { position: relative; border-radius: 16px; overflow: hidden; background: var(--brand-accent); }
+.swipe-row { position: relative; border-radius: 16px; overflow: hidden; }
+/* the coral behind the row sits 1px inside it, so no thin coral line shows at the soft edge of a closed row */
+.swipe-row::before { content: ""; position: absolute; inset: 1px; border-radius: 15px; background: var(--brand-accent); }
 .swipe-row .person-row { position: relative; z-index: 1; width: 100%; touch-action: pan-y; } /* up and down still scroll the list */
 .swipe-action { position: absolute; top: 0; right: 0; bottom: 0; width: 96px; border: 0; padding: 0; cursor: pointer;
-  background: var(--brand-accent); color: var(--color-on-tint); font: inherit; font-size: 15px; font-weight: var(--weight-semibold); } /* dark words on coral, 11.18:1 */
+  background: none; color: var(--color-on-tint); font: inherit; font-size: 15px; font-weight: var(--weight-semibold); } /* dark words on the coral behind the row, 11.18:1 */
 .empty-note { padding: 28px 16px; border-radius: 16px; background: var(--color-surface); text-align: center; color: var(--color-label-secondary); font-size: 15px; }
 
 /* the short messages after an action (saved, unmatched): bigger words, cream like every other short message (17.78:1),
