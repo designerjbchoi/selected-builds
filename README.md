@@ -1,6 +1,6 @@
 # Selected builds
 
-Working products I designed and built. I'm JB Choi, a designer in London working across digital product design, UX/UI and brand.
+Working products I designed and built. I'm Junbae (JB) Choi, a designer in London working across digital product design, UX/UI and brand.
 
 I design the product, the interface and the rules, then build a working version so real people can test it.
 
