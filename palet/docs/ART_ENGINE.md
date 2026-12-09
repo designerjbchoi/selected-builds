@@ -31,7 +31,7 @@ One rule came from looking at all 50 personas side by side. 28 of them had no wa
 
 ## The layers, in painting order
 
-![The layers of one artwork: paper, wash, brush, particles, lines and the finished piece](images/art-layers.jpg)
+![The layers of one artwork: paper, wash, brush, particles, lines and grain, and the finished piece](images/art-layers.jpg)
 
 | Order | Layer | How it is made |
 | :--- | :--- | :--- |
@@ -97,7 +97,7 @@ Most of this work came from testing on a real iPhone.
 
 ## Accessibility
 
-- **Pause control:** art that keeps looping (Today's Palet, your own art, the large art view and the end of the merged-art reveal) has a round pause button. One tap pauses all moving art on the screen (SC 2.2.2).
-- **Reduced motion:** if the phone asks for less motion, looping art starts paused, the merged-art reveal jumps to the finished picture and the chat background stays still.
+- **Pause control:** art that keeps looping (Today's Palet, your own art, the large art view and the end of the merged-art reveal) has a round pause button. One tap pauses all moving art on the screen (WCAG success criterion 2.2.2).
+- **Reduced motion:** if the phone asks for less motion, looping art starts paused and the merged-art reveal jumps to the finished picture.
 - **Short by default:** most artworks move once for 5 seconds and then rest on the still image. The Nostalgic grain fades in and out instead of flickering.
 - **Words for the picture:** the Today's Palet card and the large art view have `role="img"` and a name such as "Maya's artwork". A "What shapes my art?" sheet explains each part in plain words. It reads the keyword the art actually used, so it stays correct when scores tie.

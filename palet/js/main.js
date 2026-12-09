@@ -1,5 +1,5 @@
 // Moves between screens. The current step is saved, so a refresh brings you back to the same screen.
-import { state, save, startOver, EDIT_LINK } from './state.js';
+import { state, save, startOver } from './state.js';
 import { clearArt } from './art.js';
 import { el, phone } from './ui.js';
 import * as welcome from './screens/welcome.js';
@@ -14,9 +14,7 @@ import * as secondMatch from './screens/secondMatch.js';
 import * as chat from './screens/chat.js';
 import * as end from './screens/end.js';
 import { me, myProfile, preferences } from './screens/me.js';
-import { editStart } from './dev/editStart.js';
 import { showFinalScreen } from './finalScreen.js';
-import { REVEAL_LINK, revealOnly } from './dev/revealOnly.js';
 
 // when the app goes into the background (the app switcher picture), other people's photos, profile and journal
 // are blurred (styles.css .covered), so they can't be seen there
@@ -119,35 +117,6 @@ function testEndedCheck() {
   if (state.testEnded) showFinalScreen();
 }
 
-if (REVEAL_LINK !== null) {
-  // ?reveal=Name only plays the merged art surprise (revealOnly.js)
-  revealOnly(root);
-} else if (EDIT_LINK) {
-  // the edit link skips the splash, and always starts before "Ask {name} to Chat"
-  sessionStorage.setItem('palet.splash', '1');
-  document.title = 'Palet (edit: from Ask to Chat)';
-  // every back button goes back to the start instead of the screen before
-  document.addEventListener('click', (event) => {
-    // (the back buttons inside Me keep working as usual, so Me can be checked here too)
-    if (!event.target.closest('.back:not([data-own-back])')) return;
-    event.preventDefault();
-    event.stopPropagation();
-    editStart().then(show);
-  }, true);
-  // a refresh stays on the screen it was on. Only the very first visit (nothing saved yet) starts fresh
-  if (!state.mutual?.length) await editStart();
-  // a refresh in a chat room starts it again from just after it opened: Palet types its message again and the
-  // other person is typing again. The art surprise and Palet's first line are kept, so they are not made again
-  else if (state.step === 'chat') {
-    const rooms = Object.fromEntries(Object.entries(state.rooms ?? {}).map(([id, room]) =>
-      [id, { revealed: room.revealed, opening: room.opening, question: room.question, category: room.category }]));
-    save({ rooms });
-  }
-  // on the edit link the last screen can be seen again: a refresh goes back into the chat instead
-  if (state.testEnded) save({ testEnded: false });
-  show();
-} else {
-  startScreen();
-  show();
-  testEndedCheck();
-}
+startScreen();
+show();
+testEndedCheck();

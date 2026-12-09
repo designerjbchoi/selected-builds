@@ -29,12 +29,8 @@ export function meButton(go) {
   }, myPhoto());
 }
 
-// a back button for these screens. In the edit link, other back buttons go back to its start. These do not
-const backTo = (label, onclick) => {
-  const node = el('button', { class: 'back', 'aria-label': label, onclick }, backIcon());
-  node.setAttribute('data-own-back', '');
-  return node;
-};
+// a back button for these screens
+const backTo = (label, onclick) => el('button', { class: 'back', 'aria-label': label, onclick }, backIcon());
 
 // leaving with changes that are not saved yet: save them and go back (the main button), or throw them away
 function askToSave(text, saveAndLeave, discard) {

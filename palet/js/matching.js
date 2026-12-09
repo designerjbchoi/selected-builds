@@ -60,7 +60,7 @@ function preferenceFit(filters, persona) {
   return fit;
 }
 
-// Only the public fields go to the first match screen: no photos, age, motto or journal text.
+// Only the public fields go to the first match screen: no photos, age, motto or journal answers. Only the short quote behind each keyword comes along, for the art.
 function publicCard(persona, myAnalysis) {
   return {
     id: persona.id,

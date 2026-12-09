@@ -79,7 +79,7 @@ export function render(root, { go, isCurrent }) {
     if (parked.length && sameAnswers(parked[0].basedOn, answersNow(state.journal))) {
       return go('journal', { journal: { ...state.journal, followUps: [...state.journal.followUps, parked[0]], parked: parked.slice(1) } });
     }
-    // the screen under the dark layer can't be tapped or typed in while we wait
+    // the screen under the dark layer can't be tapped or typed in while the next question is made
     const waiting = showWaiting();
     root.inert = true;
     const stopWaiting = () => { waiting.remove(); root.inert = false; };

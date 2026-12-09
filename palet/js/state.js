@@ -2,9 +2,7 @@
 // There is no server database, so after a refresh everything comes back from here.
 
 // Raise this number when the saved format changes. Old saved data is then ignored and the app starts again.
-// The edit link (?start=ask) keeps its own copy, so working on screens never touches a user's progress.
-export const EDIT_LINK = new URLSearchParams(location.search).get('start') === 'ask';
-const STORAGE_KEY = EDIT_LINK ? 'palet.edit.v3' : 'palet.state.v3';
+const STORAGE_KEY = 'palet.state.v3';
 
 export function freshState() {
   return {

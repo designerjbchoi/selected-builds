@@ -91,7 +91,7 @@ p { margin: 0; }
   display: grid; place-items: center; cursor: pointer;
 }
 .back-space { flex: none; width: 44px; height: 44px; } /* where a back button would be, so a title stays in the same place */
-.back svg, .overlay-close svg, .keep-art svg, .more-btn svg { width: 22px; height: 22px; } /* a little bigger than the old text arrow */
+.back svg, .overlay-close svg, .keep-art svg, .more-btn svg { width: 22px; height: 22px; } /* a little bigger than a text arrow */
 .back, .overlay-close { background: var(--color-surface); color: var(--color-icon); }
 
 /* ---------- form fields ---------- */
@@ -671,11 +671,6 @@ p { margin: 0; }
 .sent-bird.flying .wing { animation: flap .22s ease-in-out infinite alternate; }
 .sent-bird.perched .wing { transform: rotate(8deg); }
 @keyframes flap { from { transform: scaleY(1) rotate(0deg); } to { transform: scaleY(-.7) rotate(-6deg); } }
-
-/* the reveal-only link (?reveal=Name): after the surprise, a small box to play it again */
-.reveal-only-box { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 1; display: flex; flex-direction: column; gap: 10px;
-  padding: 16px; border-radius: 18px; background: rgb(19 17 11 / 0.82); color: var(--brand-text); text-align: center; }
-.reveal-only-box p { margin: 0; font-size: 15px; }
 
 /* ---------- the merged art surprise (together.js) ----------
    "Your palette and {name}'s palette become one", then a blank paper where the art spreads in part by part with a caption for each part,

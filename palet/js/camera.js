@@ -77,7 +77,7 @@ export function takeSelfie(onUse) {
     controls.replaceChildren(el('div', { class: 'camera-shoot' }, shutter), cancelButton());
     try {
       if (!stream) stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1920 } }, audio: false }); // only a size wish, no shape, so the phone gives its normal selfie view
-      // if the phone tells us its zoom range, use the widest view, like the phone's own selfie camera
+      // if the phone gives its zoom range, use the widest view, like the phone's own selfie camera
       const track = stream.getVideoTracks()[0];
       const zoom = track?.getCapabilities?.().zoom;
       if (zoom && typeof zoom.min === 'number') await track.applyConstraints({ advanced: [{ zoom: zoom.min }] }).catch(() => {});

@@ -1,21 +1,25 @@
 # Selected builds
 
-Working products I designed and built. I'm Junbae(JB) Choi, a designer in London working across digital product design, UX/UI and brand.
+Working prototypes I designed and built. I'm Junbae(JB) Choi, a London designer working across digital product design, UX/UI and brand.
 
-I design the product, the interface and the rules, then build a working version so real people can test it.
+My work covers the product, the interface and the rules, then a working version that real people can test.
 
 - **Portfolio:** [designerjbchoi.github.io/portfolio](https://designerjbchoi.github.io/portfolio/)
 - **LinkedIn:** [linkedin.com/in/jb-choi](https://www.linkedin.com/in/jb-choi/)
 
 ## Palet
 
-![Palet screens](palet/docs/images/flow.jpg)
+![Six Palet screens: the journal, your art, Today's Palet, a profile, the merged art and the first chat](palet/docs/images/flow.jpg)
 
-A dating app prototype where people meet through what they write, and through art made from it, before they see any photos. An AI reads a daily journal, and code paints a watercolor artwork from it.
+A dating app prototype where **people meet through what they write**, and through art made from it, before they see any photos. An AI reads a daily journal, and code paints a watercolor artwork from it.
 
-- **Result:** all five testers reached the first chat, and ease of use scored 4.6 out of 5
-- **Role:** solo project. Product, UX, UI, visual design, AI and art rules, user testing
+- **Result:** all five testers reached the first chat, and ease of use averaged 4.6 out of 5
+- **Role:** solo project. Research, product strategy, UX/UI design, brand, design system, AI and art rules, front-end and server, user testing
 - **Stack:** HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq
-- **Live prototype:** [palet-omega.vercel.app](https://palet-omega.vercel.app) (best on a phone)
+- **Case study:** [designerjbchoi.github.io/portfolio/projects_html/palet.html](https://designerjbchoi.github.io/portfolio/projects_html/palet.html)
 - **Code and docs:** [palet/](palet/)
 - **Run it locally:** one Python command, no installs. See [palet/README.md](palet/README.md#run-it-locally)
+
+## License
+
+The code is MIT licensed. Images, persona photos, persona writing and artwork in this repository are not licensed for reuse.

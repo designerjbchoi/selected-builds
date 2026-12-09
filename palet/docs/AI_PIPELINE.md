@@ -1,6 +1,6 @@
 # AI pipeline: AI reads, code paints
 
-The rule behind Palet's AI is short. The language model reads text and labels it. My code makes every decision after that: the art, the similarity score, the matching and the choice of chat topic. The model never draws, never ranks people and never sees a photo.
+The rule behind Palet's AI is short. The language model reads text and labels it. My code makes every decision after that: the art, the similarity percentage, the matching and the choice of chat topic. The model never draws, never ranks people and never sees a photo.
 
 Code gives the same result for the same input, so every picture and every match can be explained and repeated. A fixed boundary also makes the AI's part easy to describe to users.
 
@@ -28,7 +28,7 @@ The model may only use these keywords, five in each of six categories.
 | Lifestyle | SlowPaced, Spontaneous, Planned, Homebody, Outgoing |
 | Future plans | LongTerm, FamilyMinded, CareerDriven, Explorer, HomeBuilder |
 
-One set of labels drives the art, the similarity score and the shared keywords on each card, so any two people are compared in the same terms. Each keyword has a one-line meaning in the prompt, which the opening-line job also reuses.
+One set of labels drives the art, the similarity percentage and the shared keywords on each card, so any two people are compared in the same terms. Each keyword has a one-line meaning in the prompt, which the opening-line job also reuses.
 
 - **Scores:** 1 is a faint sign, 2 is clearly shown, and 3 is the center of the writing. Only one or two keywords in total may get a 3.
 - **Voice over single acts:** most people mention one kind act, so that alone scores Warm or Caring at 1. For personality, the model reads how people write as well as what they say.
@@ -56,7 +56,7 @@ Code checks every reply before it reaches a screen. If a check fails, the server
 
 | Job | Checks | Tries | Fallback |
 | :--- | :--- | :--- | :--- |
-| Follow-up | Must need sentences: a pattern rejects "Which...", "What's your favorite..." and similar. `refersTo` must be in the answers and share no main word with an earlier follow-up's phrase. Category must be one of the six | 3 | A prepared question for the first category not yet asked |
+| Follow-up | Must need a few sentences to answer: a pattern rejects "Which...", "What's your favorite..." and similar. `refersTo` must be in the answers and share no main word with an earlier follow-up's phrase. Category must be one of the six | 3 | A prepared question for the first category not yet asked |
 | Analysis | Only listed keywords, scores 1 to 3, quote found in the text, at most 2 per category | 1 per reading, 3 readings | A category left empty in one reading gets the first keyword on its list at score 1. If the whole call fails, the error screen below |
 | Points | Kinds in order (shared, different, ask). Word limits 32, 32 and 14. A pattern bans verdicts ("good match", "perfect", scores) and topics like family, health, religion, money and looks. The "ask" point may not say "you" or ask a question. No run of 5 words copied from either journal | 3 | The browser writes three simple points from a shared keyword, both lifestyle keywords and a hashtag |
 | Opening line | Starts with "You both", 15 words or fewer, no "?" or "#". Overclaiming words are banned, such as "always", "never" and "together" (they have only just matched) | 2 | "You both have something in common here." With no shared keyword, the AI is not called and a plain lead-in introduces the prepared question |
@@ -77,14 +77,16 @@ With no key on the server, `/api/config` reports `ai: false` and the app switche
 - **Rate limit:** 120 AI calls per hour, counted per server instance. One analysis counts as three calls.
 - **Zero Data Retention:** turned on in the Groq account before user testing, so it is not in this code.
 - **Text only:** photos never go to the AI.
-- **Banned topics:** the prompts tell the model to avoid looks, income, health, religion, politics and sexual orientation. Code enforces part of this for the points card and the opening line.
+- **Banned topics:** the prompts tell the model to avoid looks, income, health, religion, politics and sexual orientation. Code also checks the points card for these topics. The opening line gets only the shared keyword and its meaning, so it has little chance to bring them up.
 - **Palet's voice:** the opening line sits in Palet's own chat bubble, followed by "Palet only starts the chat. From here, it's all yours." The AI never writes as the other person. Under the journal box, a note says "Palet's AI reads it for your art and doesn't keep it."
 
 ## One example, start to finish
 
-Maya is one of the 50 fictional personas. Her analysis was made ahead of time with the same prompt and is stored in `data/personas.json`. From her main answer:
+Maya is one of the 50 fictional personas. Her analysis was made ahead of time with the same prompt and is stored in `data/personas.json`. Her main answer:
 
-> I usually make toast and tea for my flatmate before her shift since she forgets to eat otherwise, and I check in on Mr Lewis next door. After that I read my mushroom book on the floor (it started as a joke, I'm now very invested) and walk the long way through the park. It's a slow day, and I like it muddy.
+> I wake up around nine because my curtains don't really close. I usually make toast and tea for my flatmate before her shift since she forgets to eat otherwise, and I check in on Mr Lewis next door. After that I read my mushroom book on the floor (it started as a joke, I'm now very invested) and walk the long way through the park. It's a slow day, and I like it muddy.
+
+Some quotes in the table come from her two follow-up answers.
 
 | Category | Keywords (score) | Quoted evidence | What the art does |
 | :--- | :--- | :--- | :--- |
@@ -99,11 +101,11 @@ Her hashtags are `#MuddyWalk`, `#SewingJourney` and `#NeighbourCheck`. How each 
 
 ## Where it fails
 
-- **Quoted evidence only proves the words are there.** The check cannot confirm the words support the keyword. In Maya's case, one sentence is the evidence for both Warm and Caring.
-- **The model leaned Warm.** In early runs, Warm was the top personality keyword for 37 of 50 personas. After the prompt changes above, the count fell to 12. Agreement with the keywords I had planned for each persona rose from 235 of 300 to 263 of 300. The bias is smaller, but it is still there.
+- **Quoted evidence only proves the words are there.** The check cannot confirm the words support the keyword. In Maya's case, one sentence about two kind acts is the evidence for both Warm and Caring, at score 2 each.
+- **The model leaned Warm.** In early runs, Warm was the top personality keyword for 37 of 50 personas. After the prompt changes above, the count fell to 12. Agreement with the keywords I had planned for each persona rose from 235 of 300 to 263 of 300 (50 personas, six categories each). The bias is smaller, but it is still there.
 - **The empty-category fallback is biased.** If a reading finds nothing valid for a category, the server uses the first keyword on that list. The art keeps working, but that keyword gets a small unfair push.
 - **Fallbacks can hide bugs.** For a while, a missing definition in the server made every points request fail. The fallback points covered it so well that I did not notice. Fallbacks should be visible during testing.
 - **The rate limit is soft on Vercel.** Each function keeps its counter in memory, and the counter resets when a new instance starts. The cap keeps costs down. It is not a strict global limit.
 - **Banned topics are pattern-based and English only.** A paraphrase may not be caught. The prompt is the first defense, and the code is a weaker second one.
 - **It is slower than I wanted.** Analysis to finished art takes about 5 to 6 seconds against a goal of 3. A low-reasoning mode was faster but found fewer keywords, so I kept the slower mode and designed a wait screen around it.
-- **Some users stay uneasy.** 3 of the 4 testers who answered felt uneasy about an AI reading private writing, though all of them still wrote. The note under the journal box helps explain, but it does not remove the concern.
+- **Some testers stayed uneasy.** 3 of the 4 testers who answered felt uneasy about an AI reading private writing, though all of them still wrote. The note under the journal box helps explain, but it does not remove the concern.

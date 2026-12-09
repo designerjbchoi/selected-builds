@@ -426,7 +426,7 @@ function videoFile(makeSketch, name) {
     const lastFrame = LOOP * VIDEO_LOOPS;
     let frame = 0, videoTrack = null;
     const done = () => { sketch.remove(); box.remove(); };
-    // the art is drawn only when we ask (it starts paused), always the picture for "frame"
+    // the art is drawn only when asked (it starts paused), always the picture for "frame"
     const sketch = makeSketch(box, () => videoTrack?.requestFrame?.(), () => frame);
     const start = (tries) => {
       const canvas = box.querySelector('canvas');

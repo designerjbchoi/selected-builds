@@ -4,11 +4,11 @@ On 19 November 2026, I tested the working prototype with five people. This was a
 
 ## Method
 
-- **Participants:** five people aged 20 to 26 who use, have used or might use dating apps. I recruited them in the cafeteria of the UAL Peckham campus. I aimed for six with a gender balance, but most men I asked declined. In the app, four chose Woman and one chose Man.
+- **Participants:** five people aged 20 to 26 who use, have used or might use dating apps. I recruited them on the spot in the cafeteria of the UAL Peckham campus. My aim was six with a gender balance, but most men I asked declined. In the app, four chose Woman and one chose Man.
 - **Setting:** one session each, in a quiet, empty room on the same campus. Each tester used Palet on my iPhone, opened from its home screen icon so it felt like a real app. Testers knew that the 50 people in the app are fictional.
 - **Pilot:** the first session was planned as a pilot. Nothing needed to change, so it counts like the others.
 - **Instruction:** I did not read out tasks, so I could see whether people found their own way. They got one instruction, spoken and printed: "Use this app like your own dating app. Keep going until you send a message to someone you matched with. Pick as many people as you like. If you get stuck, try first, then ask me."
-- **Tasks:** for my notes, I tracked five tasks in the order of a real first day. I scored each one as done alone, done after a hint or not done. A session counted as finished when the chat opened.
+- **Tasks:** for my notes, I tracked five tasks in the order of a real first day, each scored as done alone, done after a hint or not done. A session counted as finished when the chat opened.
 - **Interview:** five ratings from 1 to 5, then five open questions: words before photos, what helped people decide, AI reading their writing, the AI opener, and anything confusing or slow.
 
 ### Evidence and analysis
@@ -20,23 +20,23 @@ I combined several sources, so I could check what people said against what they 
 - **App records:** each tester's journal, keywords, choices and chat.
 - **Ratings and interview:** a printed rating sheet and a recorded interview.
 
-I analyzed the interviews with six-phase reflexive thematic analysis (Braun and Clarke, 2021) and checked every theme against the recordings and app records. With five people, ratings are not statistics, so I read them next to what each person said. I rated each usability problem as high if it stopped someone, medium if it slowed them down and low if it was minor.
+I analyzed the interviews with six-phase reflexive thematic analysis (Braun and Clarke, 2021) and checked every theme against the recordings and app records. With five people, ratings are not statistics, so I read them next to what each person said. My severity scale for usability problems was high if it stopped someone, medium if it slowed them down and low if it was minor.
 
 **Privacy.** Testers used a nickname, and photos never left my phone. Only journal text and keywords went to the AI, with Groq's Zero Data Retention setting on. All recordings were deleted within three days, and only the anonymized analysis was kept.
 
 ## Results
 
-All five testers reached the chat.
+All five testers reached the first chat.
 
 | Task | Done alone | Done after a hint | Time it took |
 | :--- | :---: | :---: | :--- |
 | 1. Set up a profile and filters | 5 | 0 | 34 s to 3 min 1 s |
 | 2. Write the journal and two follow-up answers | 5 | 0 | 2 min 44 s to 6 min 5 s |
 | 3. Choose people on Today's Palet | 2 | 3 | 59 s to 1 min 33 s |
-| 4. Open someone who chose them too, and ask to chat | 5 | 0 | 5 s to 57 s |
+| 4. Open a mutual profile and ask to chat | 5 | 0 | 5 s to 57 s |
 | 5. Open the chat | 5 | 0 | 16 s to 29 s |
 
-Writing took 41% to 57% of sessions that lasted 5 min 26 s to 12 min 38 s. Palet asks people to slow down here. They did, and nobody gave up on the writing.
+Writing took 41% to 57% of the time in the app, which ran from 5 min 26 s to 12 min 38 s. Palet asks people to slow down here. They did, and nobody gave up on the writing.
 
 | Statement (1 = strongly disagree, 5 = strongly agree) | Mean |
 | :--- | :---: |
@@ -68,7 +68,7 @@ Choosing people on Today's Palet was the only task where anyone needed help. It 
 - Three of five testers stopped at the first artwork and asked me what to do.
 - Two of five tapped Not Now for all six people, then made their real choices on the final picks screen.
 - People glanced at the mix and moved on.
-- The mix gave away part of the merged-art surprise that comes later, at the match.
+- The mix gave away part of the merged-art surprise that comes later, when the chat opens.
 
 **Why.** On other apps, a swipe means choosing someone. One tester put it this way: "Maybe because we already know that the code of swipe right and left. So it's a different meaning in this app."
 
@@ -78,9 +78,9 @@ Choosing people on Today's Palet was the only task where anyone needed help. It 
 - Below it are the name, hashtags and similarity percentage.
 - A new box, "Found in your journal and {name}'s", shows up to two keywords the two people share.
 - Not Now and Ask to Match sit at the bottom, in the same place as on profiles.
-- There is no heart, swipe or mix. The two artworks never meet before the match.
+- There is no heart, swipe or mix. The two artworks never meet before the chat.
 
-The swipe looked harmless in my designs, but for people who swipe every day it meant "choose". Now I check what a gesture means to people, not only whether they can use it.
+The swipe looked harmless in my designs, but for people who swipe every day it meant "choose." Now I check what a gesture means to people, not only whether they can use it.
 
 ## Smaller fixes
 
@@ -98,7 +98,7 @@ The unease about AI reading private words led to one more line, under the journa
 - **The AI opener:** it stays clearly labeled as Palet's own message. The harm comes when AI text passes as a person's.
 - **The similarity number:** people already used it as a hint, which is its job.
 - **The writing time:** slowing down is the point of Palet.
-- **Instant replies:** one tester noticed that personas replied at once. That came from the test setup, not the design.
+- **Instant replies:** one tester noticed that personas replied at once. That comes from the test setup, so a real app would not have it.
 
 ## Limits
 

@@ -1,13 +1,13 @@
 # Key decisions
 
-I kept a log of 292 decisions while building Palet. These shaped the product most. For each one, I note what I chose it over and what it cost.
+I kept a log of 292 decisions while building Palet, and these shaped the product most. Most entries below note what each one was chosen over, why, and what the test showed or what it cost.
 
 ## Words and art before photos
 
 On Today's Palet, people see only a person's art, nickname, three hashtags, a similarity percentage and up to two keywords they share. Photos, profile details and the full journal open only after both people pick each other.
 
 - **Why a nickname:** it helps people remember someone, and it reveals far less than a photo.
-- **Evidence:** four of five testers said words first felt like less pressure. Photos still mattered once they appeared. The order changed when looks came in.
+- **Evidence:** four of five testers said words first felt like less pressure. Photos still mattered once they appeared. Putting words first did not remove looks. It changed when they came in.
 
 ## Six people a day
 
@@ -23,11 +23,11 @@ People see a similarity percentage, but cards come shuffled, with a note that be
 
 - **Evidence:** no tester mentioned the percentage when explaining a choice. Two chose people below the top, one of them the lowest. That is the role I wanted it to have, so I kept it after the test.
 
-## The AI reads. Code decides.
+## The AI reads. Code paints and matches.
 
 The model only labels writing with keywords. My code draws the art, scores similarity and finds the six people.
 
-- **Instead of:** letting the AI return the similarity percentage, or using an image model for the art.
+- **Instead of:** my first plan, where the AI chose the colors, shapes and speed of the art directly. I also turned down letting the AI return the similarity percentage, or using an image model for the art.
 - **Why:** the same input always gives the same result. Every picture and every match can be explained, and the art stays true to the person's words.
 
 ## A fixed list of 30 keywords, each backed by the user's words
@@ -35,27 +35,27 @@ The model only labels writing with keywords. My code draws the art, scores simil
 The model can use only 30 keywords, five in each of six categories. Each keyword must quote the user's own writing, and the server drops any keyword whose quote is not in the text. The journal is read three times at once, and only keywords that at least two readings agree on are kept.
 
 - **Instead of:** six value scales combined with a weighted formula.
-- **Why:** one list drives the hashtags, the matching and the art, so any two people are compared the same way. The quotes let a user, or me, check every label.
+- **Why:** one list drives the art, the matching and the shared keywords on each card, so any two people are compared the same way. The quotes let a user, or me, check every label.
 - **More:** [AI_PIPELINE.md](AI_PIPELINE.md)
 
 ## The AI speaks as Palet, never as a person
 
-When a chat opens, code picks the topic the two people share. The AI writes only the first question, in Palet's own bubble and font, and then steps aside.
+When a chat opens, code picks the topic the two people share and a prepared question for it. The AI writes one short line about what they share, in Palet's own bubble and font. After that, the AI never writes again.
 
 - **Instead of:** an AI playing the persona in the chat, or an AI that rewrote the whole opener. The rewrites sometimes claimed things the two people did not share.
 - **Trade-off:** one tester said the opener read as AI-written. I kept the label on purpose, because the harm comes when AI text passes as a person's.
 
 ## The merged art stays a surprise
 
-Two people's art merges only after they match, as the background of their chat. It is never shown before.
+Two people's art merges only after both agree to chat, and it becomes the background of their chat. It is never shown before.
 
 - **Instead of:** my first plan, which showed the merged art before the chat request.
-- **Why:** shown early, it would be one more thing to compare people by. Kept for the match, it is a one-time reward, not a repeated one.
-- **Evidence:** every tester who matched watched it paint to the end, and nobody used Skip.
+- **Why:** shown early, it could become one more thing to compare people by. Kept for the chat, it is a one-time reward, not a repeated one.
+- **Evidence:** all five testers watched it paint to the end, and nobody used Skip.
 
 ## Fields I left out
 
-Palet does not ask for height, job, income, education, religion or sexual orientation. Show Me works both ways instead, and every gender gets the same profile layout.
+Palet does not ask for height, job, income, education, drinking, religion or sexual orientation. Show Me works both ways instead, and every gender gets the same profile layout.
 
 - **Why:** each removed field is one less way to judge someone before reading them. Leaving out sexual orientation also protects people who are not open about it.
 
@@ -75,6 +75,6 @@ On test day, a swipe up or a heart on Today's Palet only previewed the two artwo
 
 ## Everyone's art shows their future plans
 
-Checking all 50 persona artworks, I found that for 28 of them the main brush covered the layer that shows future plans. Every artwork now gets a light watercolor base, so that part of the art works for everyone.
+Future plans set the depth of the watercolor layers. Checking all 50 persona artworks side by side, I found that 28 had no watercolor brush, because their core values chose a different one. Their future plans never showed. Now every artwork without a watercolor brush gets a light watercolor base under its main brush, so that part of the art works for everyone.
 
 Decisions about accessibility, motion and the build setup are in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [ARCHITECTURE.md](ARCHITECTURE.md).

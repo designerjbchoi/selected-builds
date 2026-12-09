@@ -19,7 +19,7 @@ Five principles guided every screen. Each one shows up as a concrete rule:
 Every brand color, font, size, space and radius is defined as a CSS variable in [`tokens.css`](../tokens.css). Its first rule reads: "Do not type values directly. Only use the variables in this file." Each color comes with its measured contrast ratios, so a reviewer can check a pair without a tool.
 
 - **Colors, fonts and weights:** `styles.css` takes them from the variables. Raw color values remain mostly for see-through overlays (rgb with alpha), the laptop phone frame and the light end screen.
-- **Sizes and spacing:** these are still typed in px in `styles.css`, so the type and layout values below are the ones the screens use. Moving them onto the token scale is the next cleanup.
+- **Sizes and spacing:** the type and layout values below are the px values the screens use in `styles.css`. Moving them onto the token scale is the next step.
 
 ## Colors
 
@@ -33,7 +33,7 @@ Each brand color has one job. Contrast is measured on the background `#13110b` u
 | `--brand-secondary` | Soft Aqua | `#a2dbe8` | Selected marks, links, progress, back arrow | 12.43:1 |
 | `--brand-accent` | Soft Coral | `#fcb897` | Hashtags, small labels, section titles, errors | 11.18:1 |
 | `--color-surface` | | `#242117` | Cards | Edge against background is decoration only (1.17:1) |
-| `--color-surface-raised` | | `#332e21` | Sheets, received messages | |
+| `--color-surface-raised` | | `#332e21` | Sheets and the chat reply box | |
 | `--color-label-secondary` | | `#bab098` | Secondary text, placeholders | 8.76:1 |
 | `--color-border-input` | | `#797e91` | Edges of inputs, chips and checkboxes | 4.68:1 (3.35:1 on raised, above the 3:1 minimum for UI) |
 
@@ -74,6 +74,7 @@ Three fonts, three voices:
 | Buttons, inputs, chat messages | 16 | System font, buttons in semibold |
 | Secondary text, chips | 15 | System font |
 | Hints, captions, field errors | 13 / 18 | System font |
+| Small notes, such as the line under Palet's first chat message | 12 / 18 | System font |
 
 Text fields are 16 px or larger, because iOS zooms into any input below 16 px.
 
@@ -81,11 +82,13 @@ Text fields are 16 px or larger, because iOS zooms into any input below 16 px.
 
 - **Width:** designed at 390 px, supported up to 430 px. On a laptop the app sits inside a 390 px wide phone frame.
 - **Side margin:** 20 px on every screen.
-- **Radius:** 999 px pills for buttons and chips. Cards and art use 16 to 20 px corners, and bottom sheets 22 px.
+- **Radius:** 999 px pills for buttons and chips. Cards and large art use 16 to 22 px corners, small art thumbnails 11 to 14 px, and bottom sheets 22 px.
 - **Art:** 4:5 on cards and profiles.
 - **One column:** the main button sits at the bottom in the thumb zone, with the secondary button above it. The back button is always top left. On the main screens, the user's own photo sits top right and opens Me.
 
 ## Accessibility: WCAG 2.2 AA as the minimum
+
+SC numbers are WCAG success criteria.
 
 - **Contrast:** text needs 4.5:1, and large text and UI parts need 3:1. All brand text pairs are between 11.18:1 and 17.78:1.
 - **Touch targets:** main buttons are 50 px tall. Chips, checkboxes and every round icon button have a 44 px hit area, even where the visible circle is smaller, such as the 28 px photo remove button. WCAG 2.2 AA asks for 24 px, and 44 px is the AAA level.
@@ -99,7 +102,7 @@ Text fields are 16 px or larger, because iOS zooms into any input below 16 px.
 
 - **Short one-shot motion.** The splash runs 4.1 seconds and can be skipped with a tap. The wait screen before "The feeling is mutual" runs 3.4 seconds.
 - **Anything that loops gets a pause button.** One tap pauses every moving artwork on the screen.
-- **Reduced motion is respected.** With the phone's reduce-motion setting on, art starts paused, the chat background stays still and wait screens show their final state. The request-sent bird is removed, leaving plain text, and the match celebration effects are skipped. Chat text appears at once instead of typing out.
+- **Reduced motion is respected.** With the phone's reduce-motion setting on, art starts paused and wait screens show their final state. The request-sent bird is removed, leaving plain text, and the match celebration effects are skipped. Chat text appears at once instead of typing out.
 - **Light on the phone:** interface animations mostly use transform and opacity, which a phone can run smoothly.
 - **No flashing:** texture effects fade or shimmer gently, never flash (SC 2.3.1).
 
