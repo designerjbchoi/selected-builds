@@ -26,6 +26,18 @@ Swipe apps ask people to judge a face in a second or two. More choice does not h
 
 ![The layers of one artwork: paper, wash, brush, particles, lines and grain, and the finished piece](docs/images/art-layers.jpg)
 
+## Where to look
+
+Five files show how the design decisions became working code.
+
+| File | What it shows |
+|---|---|
+| [prompts/analysis.md](prompts/analysis.md) | What the AI may do: pick from 30 fixed keywords, score each 1 to 3, and copy the user's exact words as proof. |
+| [art/v9/rules.js](art/v9/rules.js) | The art's design rules as plain tables. Each keyword picks a palette, a brush or a motion, so a design change is a one-line change. |
+| [js/matching.js](js/matching.js) | My own similarity rule, not the AI's. The closer two people's keyword scores, the higher the percentage, so every match can be explained. |
+| [api/_palet.py](api/_palet.py) | The server between the app and the AI. It checks every AI answer and asks again if a follow-up can be answered in one word or a points card uses a banned topic. Hourly limits and size caps keep the public demo safe. |
+| [tokens.css](tokens.css) | The design system in code: brand colors with measured WCAG 2.2 AA contrast, and rules for which colors may sit together. |
+
 ## What testing changed
 
 On test day, each person on Today's Palet had a heart and a swipe up. Either one played a preview of your art mixed with theirs, without choosing anyone. Three of five testers stopped there and asked what to do, because on other apps a swipe means choosing someone. I replaced it with **one calm screen per person and two clear buttons**, Not Now and Ask to Match.
@@ -69,4 +81,4 @@ Then open http://localhost:8000. You only need Python 3.9 or newer. Without a Gr
 
 ## License
 
-My code is MIT licensed (see [LICENSE](../LICENSE)). p5.js in `vendor/` keeps its own LGPL-2.1 license. Images, persona photos, persona writing and artwork in this repository are not licensed for reuse.
+© 2026 Junbae(JB) Choi. All rights reserved. The code, images, persona photos, persona writing and artwork may not be copied or reused without my written permission. p5.js in `vendor/` keeps its own LGPL-2.1 license.

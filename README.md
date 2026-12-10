@@ -18,9 +18,9 @@ A dating app prototype where **people meet through what they write**, and throug
 - **Tools:** Figma, HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq, FLUX.2 Klein on Cloudflare Workers AI for sample profile photos, AI coding assistance
 - **Live prototype:** [palet-omega.vercel.app](https://palet-omega.vercel.app), best on a phone
 - **Case study:** [designerjbchoi.github.io/portfolio/projects_html/palet.html](https://designerjbchoi.github.io/portfolio/projects_html/palet.html)
-- **Code and docs:** [palet/](palet/)
+- **Code and docs:** [palet/](palet/). Start with [Where to look](palet/README.md#where-to-look)
 - **Run it locally:** one Python command, no installs. See [palet/README.md](palet/README.md#run-it-locally)
 
 ## License
 
-My code is MIT licensed. p5.js in `palet/vendor/` keeps its own LGPL-2.1 license. Images, persona photos, persona writing and artwork in this repository are not licensed for reuse.
+© 2026 Junbae(JB) Choi. All rights reserved. The code, images, persona photos, persona writing and artwork may not be copied or reused without my written permission. p5.js in `palet/vendor/` keeps its own LGPL-2.1 license.
