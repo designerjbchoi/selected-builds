@@ -239,9 +239,12 @@ export async function render(root, { go, isCurrent }) {
       const input = el('textarea', { rows: 1, placeholder: `Reply to ${p.name}…`, 'aria-label': `Reply to ${p.name}` });
       const fitHeight = () => { input.style.height = 'auto'; input.style.height = `${Math.min(160, input.scrollHeight)}px`; };
       input.addEventListener('input', fitHeight);
-      const send = button('Send', async () => {
+      // pressing Send keeps the focus in the text box until Send has run (onmousedown). On an iPhone the tap first
+      // closed the keyboard, Send moved down with the screen, and the tap missed it
+      const send = button('Send', () => {
         const text = input.value.trim();
-        if (!text) return input.focus();
+        if (!text) return;
+        input.blur(); // the keyboard goes away, so the whole chat with the new message shows
         const sent = [...(state.rooms[p.id]?.replies ?? sentBefore), text];
         keep({ reply: text, replies: sent }); // reply: the last one, shown in the list of conversations
         add(bubble(null, text, 'me'));
@@ -249,8 +252,7 @@ export async function render(root, { go, isCurrent }) {
         if (theyAreTyping?.isConnected) { thread.append(theyAreTyping); toEnd(); }
         input.value = '';
         fitHeight();
-        input.focus(); // keep writing: the last screen comes 20 seconds after the other person's message
-      });
+      }, 'primary', { onmousedown: (event) => event.preventDefault() });
       composer.append(input, send);
     }
 

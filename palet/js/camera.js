@@ -12,18 +12,22 @@ const MAX_SIDE = 900;   // pixels on the long side. LocalStorage is small, so ph
 const QUALITY = 0.8;    // JPEG quality
 const RATIO = 4 / 5;    // photo shape: width / height, the same as the photo boxes and the camera box (styles.css)
 
-// draws a picture (video or image) into a 4:5 photo, cut from the middle like "cover"
-function toPhoto(source, width, height, mirror) {
+// draws the middle 4:5 part of a picture (video or image, width x height) over the whole 4:5 canvas, like "cover".
+// The live camera picture and the saved photo are both drawn here, so the photo is exactly what the user saw.
+// (On an iPhone, the video's own "cover" cut showed less than the photo, so the photo looked zoomed out)
+function drawCut(canvas, source, width, height, mirror) {
   const cutW = Math.min(width, height * RATIO);
   const cutH = cutW / RATIO;
-  const outH = Math.min(MAX_SIDE, Math.round(cutH));
-  const outW = Math.round(outH * RATIO);
-  const canvas = document.createElement('canvas');
-  canvas.width = outW;
-  canvas.height = outH;
   const ctx = canvas.getContext('2d');
-  if (mirror) { ctx.translate(outW, 0); ctx.scale(-1, 1); } // a selfie is saved the way the user saw it
-  ctx.drawImage(source, (width - cutW) / 2, (height - cutH) / 2, cutW, cutH, 0, 0, outW, outH);
+  ctx.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? canvas.width : 0, 0); // a selfie works like a mirror
+  ctx.drawImage(source, (width - cutW) / 2, (height - cutH) / 2, cutW, cutH, 0, 0, canvas.width, canvas.height);
+}
+
+function toPhoto(source, width, height, mirror) {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(Math.min(width, height * RATIO, MAX_SIDE * RATIO));
+  canvas.height = Math.round(canvas.width / RATIO);
+  drawCut(canvas, source, width, height, mirror);
   return canvas.toDataURL('image/jpeg', QUALITY);
 }
 
@@ -68,11 +72,20 @@ export function takeSelfie(onUse) {
     controls.replaceChildren(cancelButton(), button('Try Again', tryAgain));
   };
 
-  // way 1: the camera picture shows inside the app
+  // way 1: the camera picture shows inside the app. The video plays hidden, and each picture of it is drawn
+  // on the screen the same way the photo will be cut (drawCut)
   const live = async () => {
-    const video = el('video', { autoplay: true, muted: true, playsInline: true, 'aria-label': 'Camera' });
+    const video = el('video', { autoplay: true, muted: true, playsInline: true });
     video.setAttribute('playsinline', ''); // needed on iPhone so the video stays inside the page
-    frame.replaceChildren(video);
+    const view = el('canvas', { role: 'img', 'aria-label': 'Camera' });
+    const show = () => {
+      if (!view.isConnected) return; // the photo was taken or the camera closed
+      const width = Math.round(frame.clientWidth * (window.devicePixelRatio || 1));
+      if (view.width !== width) Object.assign(view, { width, height: Math.round(width / RATIO) });
+      if (video.videoWidth) drawCut(view, video, video.videoWidth, video.videoHeight, true);
+      requestAnimationFrame(show);
+    };
+    frame.replaceChildren(video, view);
     const shutter = el('button', { type: 'button', class: 'shutter', 'aria-label': 'Take photo', disabled: true });
     controls.replaceChildren(el('div', { class: 'camera-shoot' }, shutter), cancelButton());
     try {
@@ -83,6 +96,7 @@ export function takeSelfie(onUse) {
       if (zoom && typeof zoom.min === 'number') await track.applyConstraints({ advanced: [{ zoom: zoom.min }] }).catch(() => {});
       video.srcObject = stream;
       await video.play();
+      show();
       shutter.disabled = false;
       shutter.onclick = () => review(toPhoto(video, video.videoWidth, video.videoHeight, true), live);
     } catch {

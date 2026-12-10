@@ -188,14 +188,15 @@ p { margin: 0; }
 }
 .camera-title { margin: 0; text-align: center; font-weight: var(--weight-semibold); font-size: 17px; }
 /* the camera picture is a 4:5 box, the shape of the saved photo (RATIO in camera.js), as big as the space allows.
-   So the user sees exactly what will be saved, before and after taking it */
+   So the user sees exactly what will be saved, before and after taking it. The video itself is hidden: camera.js
+   draws it on a canvas, cut the same way as the photo */
 .camera-stage { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
 .camera-frame {
   width: min(100cqw, 100cqh * 4 / 5); aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--color-surface);
-  display: grid; place-items: center;
+  display: grid; place-items: center; position: relative;
 }
-.camera-frame video, .camera-frame img { width: 100%; height: 100%; object-fit: cover; }
-.camera-frame video { transform: scaleX(-1); } /* a selfie preview works like a mirror */
+.camera-frame canvas, .camera-frame img { width: 100%; height: 100%; object-fit: cover; }
+.camera-frame video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; } /* it must stay in the page to keep playing on an iPhone */
 .camera-message { margin: 0; padding: 0 24px; text-align: center; color: var(--color-label-secondary); font-size: 16px; line-height: 23px; }
 .camera-controls { display: flex; flex-direction: column; gap: 10px; }
 .camera-controls .btn { width: 100%; }
