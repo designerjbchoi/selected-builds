@@ -188,7 +188,7 @@ export const myProfile = {
           // (made while hidden, its box has no size, so the art would stay empty)
           afterPaint(() => {
             if (!isCurrent() || art.sketch || stage1.hidden || previewPart.hidden) return;
-            art.sketch = drawArt(art, state.analysis, state.seed, { loop: true });
+            art.sketch = drawArt(art, state.analysis, state.seed);
             cardBox.append(saveIcon, toggle);
           });
         } else if (!isMotionPaused()) art.sketch.loop();

@@ -1,5 +1,6 @@
 // Reads the same journal three times and keeps what most of the runs agree on. Each run can be a little different.
-const CATEGORIES = ['personality', 'coreValues', 'hobbies', 'tastes', 'lifestyle', 'futurePlans'];
+import { KEYWORDS } from '../../art/v9/rules.js';
+
 const MAX_KEYWORDS = 2;
 
 function middleScore(rows) {
@@ -25,6 +26,6 @@ function settleCategory(runs, category) {
 
 export function settleRuns(runs) {
   const categories = {};
-  for (const category of CATEGORIES) categories[category] = settleCategory(runs, category);
+  for (const category of Object.keys(KEYWORDS)) categories[category] = settleCategory(runs, category);
   return { ...runs[0], categories };
 }

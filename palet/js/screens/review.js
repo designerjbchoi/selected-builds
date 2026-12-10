@@ -115,7 +115,7 @@ export function render(root, { go, isCurrent }) {
       firsts.then(() => preloadPhotos(people.flatMap((p) => p.photos.slice(1)))); // the rest, for the profiles
       return firsts;
     }).catch(() => {});
-    await Promise.all([wait(REVEAL_MS - FADE_MS), Promise.race([photos, wait(REVEAL_MS + 2000)])]);
+    await Promise.all([wait(REVEAL_MS - FADE_MS), Promise.race([photos, wait(REVEAL_MS - FADE_MS + 2000)])]);
     waitScreen.classList.add('leaving');
     await wait(FADE_MS);
     if (isCurrent()) go('secondMatch', { mutual: matches.filter((m) => picked.includes(m.id)).map((m) => m.id), viewing: null });

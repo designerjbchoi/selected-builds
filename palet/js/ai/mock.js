@@ -2,16 +2,9 @@
 // It picks things in a fixed way from the text, so the same answers always give the same result.
 import { hashString } from '../util.js';
 import { BACKUP_QUESTIONS, FIXED_OPENING } from '../content.js';
+import { KEYWORDS } from '../../art/v9/rules.js';
 
 const DELAY_MS = 700;
-const KEYWORDS = {
-  personality: ['Warm', 'Playful', 'Calm', 'Expressive', 'Reserved'],
-  coreValues: ['Caring', 'Honest', 'Teamwork', 'Growth', 'Stability'],
-  hobbies: ['Creative', 'Curious', 'Active', 'Outdoorsy', 'Sociable'],
-  tastes: ['Cozy', 'Vibrant', 'Nostalgic', 'Earthy', 'Urban'],
-  lifestyle: ['SlowPaced', 'Spontaneous', 'Planned', 'Homebody', 'Outgoing'],
-  futurePlans: ['LongTerm', 'FamilyMinded', 'CareerDriven', 'Explorer', 'HomeBuilder'],
-};
 const TAGS = ['#SlowMornings', '#LongWalks', '#HomeCooking', '#LiveMusic', '#QuietWeekends', '#OldFilms', '#SundayMarket', '#BookshopDates', '#CanalRuns', '#BakingBadly'];
 const LINES = {
   personality: 'You both bring a similar kind of energy to a room.',

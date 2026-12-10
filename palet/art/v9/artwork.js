@@ -1,18 +1,16 @@
 // The two functions the app uses. Call .remove() on the result when the screen closes.
 //
-//   createArtwork(container, analysis, seed, { width, height, animate, playOnce })
-//   createMergedArtwork(container, analysisA, analysisB, seed, { width, height, animate, playOnce, mode })
+//   createArtwork(container, analysis, seed, { width, height, animate })
+//   createMergedArtwork(container, analysisA, analysisB, seed, { width, height, animate, playOnce, seconds, mode })
 //
 // The art is always drawn at 600 x 600 and then made bigger or smaller to fill the canvas.
-// playOnce plays the motion one time (5 seconds) and then stops on the still picture.
-// seconds (with playOnce) plays for that long instead of one loop, then stops right where it is, so it never jumps.
+// playOnce with seconds plays the motion for that long, then stops right where it is, so it never jumps.
 // paused (only when it keeps moving) starts on the still picture. Call .loop() on the result to start it.
 // from (only when it keeps moving) starts the motion at this picture, so a bigger view can go on where a smaller
 // one was. The picture shown now is in .artFrame.
 // density sets how sharp the canvas is (leave it out to follow the screen). onFrame(frame) runs after each
 // picture is drawn, so a video recorder knows when a new picture is ready. timeline() (optional) says which
 // picture of the motion to draw, so a video recorder can keep to the clock even on a slow phone.
-// The same 5-second rule is used for everyone, whatever the phone's motion setting is.
 // The loop ends where it starts, so the stop is smooth.
 import { SIZE, LOOP, FPS, MERGE } from './rules.js';
 import { compose } from './picture.js';
@@ -40,7 +38,7 @@ export function createMergedArtwork(container, analysisA, analysisB, seed, optio
 }
 
 function run(container, pic, { width, height, animate = false, playOnce = false, seconds = 0, paused = false, from = 0, mode, density, onFrame, timeline }) {
-  const lastFrame = seconds ? Math.round(seconds * FPS) : 0; // 0 means one loop
+  const lastFrame = Math.round(seconds * FPS);
   const scale = Math.max(width, height) / SIZE;
   return new window.p5((p) => {
     let scene = null;
@@ -71,11 +69,8 @@ function run(container, pic, { width, height, animate = false, playOnce = false,
       const frame = timeline ? timeline() : p.frameCount - 1;
       const shown = !timeline && !playOnce ? from + easeIn(frame) : frame; // only art that keeps moving speeds up slowly
       p.artFrame = shown;
-      if (scene && playOnce && lastFrame && frame >= lastFrame) {
+      if (scene && playOnce && frame >= lastFrame) {
         renderFrame(scene, lastFrame % LOOP); // stop on the picture it is showing now
-        p.noLoop();
-      } else if (scene && playOnce && !lastFrame && frame >= LOOP) {
-        renderFrame(scene, 0); // back where it started, the same as the still picture
         p.noLoop();
       } else if (scene) renderFrame(scene, shown % LOOP);
       else drawStill(p, pic);

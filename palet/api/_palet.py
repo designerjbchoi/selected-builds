@@ -30,6 +30,7 @@ POINTS_TRIES = 3
 ANALYSIS_SEEDS = (11, 12, 13)  # three readings of the same journal, each one repeatable
 POINT_WORDS = {"shared": 32, "different": 32, "ask": 14}  # the prompt asks for 30, 30 and 14. Two words of slack on the first two
 
+# the keywords the art knows, the same lists as KEYWORDS in art/v9/rules.js
 KEYWORDS = {
     "personality": ["Warm", "Playful", "Calm", "Expressive", "Reserved"],
     "coreValues": ["Caring", "Honest", "Teamwork", "Growth", "Stability"],
@@ -241,7 +242,7 @@ def analyse_once(answers, seed):
     for category, allowed in KEYWORDS.items():
         rows = (result.get("categories") or {}).get(category) or []
         clean[category] = [r for r in rows if isinstance(r, dict) and r.get("keyword") in allowed
-                           and r.get("score") in (1, 2, 3) and r.get("words") and r["words"] in text][:2]
+                           and r.get("score") in (1, 2, 3) and isinstance(r.get("words"), str) and r["words"] and r["words"] in text][:2]
         if not clean[category]:
             clean[category] = [{"keyword": allowed[0], "score": 1, "words": text[:40]}]
     tags = [t for t in result.get("tags", []) if isinstance(t, str) and t.startswith("#")][:3]
@@ -284,7 +285,7 @@ def copies_journal(text, journals):
 
 
 def points_ok(points, journals):
-    if not isinstance(points, list) or [p.get("kind") for p in points if isinstance(p, dict)] != ["shared", "different", "ask"]:
+    if not isinstance(points, list) or not all(isinstance(p, dict) for p in points) or [p.get("kind") for p in points] != ["shared", "different", "ask"]:
         return False
     for point in points:
         text = (point.get("text") or "").strip()

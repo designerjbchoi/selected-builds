@@ -33,7 +33,7 @@ Five files show how the design decisions became working code.
 | File | What it shows |
 |---|---|
 | [prompts/analysis.md](prompts/analysis.md) | What the AI may do: pick from 30 fixed keywords, score each 1 to 3, and copy the user's exact words as proof. |
-| [art/v9/rules.js](art/v9/rules.js) | The art's design rules as plain tables. Each keyword picks a palette, a brush or a motion, so a design change is a one-line change. |
+| [art/v9/rules.js](art/v9/rules.js) | The art's design rules as plain tables. Each keyword picks one part of the picture, such as the palette, the brush, the particles or the paper grain, so a design change is a one-line change. |
 | [js/matching.js](js/matching.js) | My own similarity rule, not the AI's. The closer two people's keyword scores, the higher the percentage, so every match can be explained. |
 | [api/_palet.py](api/_palet.py) | The server between the app and the AI. It checks every AI answer and asks again if a follow-up can be answered in one word or a points card uses a banned topic. Hourly limits and size caps keep the public demo safe. |
 | [tokens.css](tokens.css) | The design system in code: brand colors with measured WCAG 2.2 AA contrast, and rules for which colors may sit together. |

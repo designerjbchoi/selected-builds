@@ -112,7 +112,7 @@ export async function render(root, { go, isCurrent }) {
   const { width, height } = layoutSize(art);
   const made = ready && ready.width === Math.round(width) && ready.height === Math.round(height) && takeMovingArt(art, ready.name);
   ready = null;
-  if (!made) afterPaint(() => { if (isCurrent()) drawArt(art, state.analysis, state.seed, { loop: true }); });
+  if (!made) afterPaint(() => { if (isCurrent()) drawArt(art, state.analysis, state.seed); });
 
   // the "Your art today" screen
   function artScreen() {
@@ -139,7 +139,7 @@ export async function render(root, { go, isCurrent }) {
   // and on the hashtags, so the screen is built out of sight for a moment to measure the box
   function prepareArtScreen() {
     const { screen, art } = artScreen();
-    const holder = el('div', { 'aria-hidden': 'true', style: 'position:absolute;inset:0;visibility:hidden;pointer-events:none;z-index:-1' }, screen);
+    const holder = el('div', { class: 'measure-holder', 'aria-hidden': 'true' }, screen);
     phone().append(holder);
     const { width, height } = layoutSize(art);
     holder.remove();

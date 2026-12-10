@@ -73,7 +73,7 @@ export function render(root, { go, isCurrent }) {
     madeAhead = null;
     if (!sketch) {
       keepArtReady(state.analysis, state.seed);
-      sketch = drawArt(artBox, person.analysis, person.id, { loop: true });
+      sketch = drawArt(artBox, person.analysis, person.id);
     }
     // the next person's still picture is drawn only after this art has started to move. It is still moving
     // slowly then (it speeds up over 0.6 seconds), so the short pause it makes on a phone is hard to see.

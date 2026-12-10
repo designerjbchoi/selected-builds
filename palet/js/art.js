@@ -58,6 +58,15 @@ function track(sketch) {
   return sketch;
 }
 
+// a box out of sight, where art is drawn before it is shown, kept or saved (CSS .offscreen)
+function hiddenBox(width, height) {
+  const box = document.createElement('div');
+  box.className = 'offscreen';
+  if (width) Object.assign(box.style, { width: `${width}px`, height: `${height}px` });
+  document.body.append(box);
+  return box;
+}
+
 // an art made ahead for the next screen: it is set aside, so the screen change does not remove it (clearArt)
 function setAside(sketch) {
   live = live.filter((s) => s !== sketch);
@@ -72,12 +81,11 @@ function bringBack(sketch) {
 
 export const personaSeed = (id) => hashString(id);
 
-// one person's artwork in a box. move = play the motion once, then rest on the still picture.
-// loop = keep moving (it can be stopped with motionToggle)
+// one person's artwork in a box. It keeps moving (it can be stopped with motionToggle). move: false = the still picture.
 // held = make a moving art now but keep it still (and away from the stop button) until releaseArt(sketch).
 // density = how sharp the canvas is (leave it out to follow the screen).
 // from = the picture of the motion to start at (pauseArtIn gives it), so a bigger view goes on where a smaller one was
-export function drawArt(box, analysis, seed, { move = true, loop = false, held = false, density, from } = {}) {
+export function drawArt(box, analysis, seed, { move = true, held = false, density, from } = {}) {
   const { width, height } = layoutSize(box);
   // what is in the box now (usually the still picture) stays on top until the new art has drawn its first
   // picture. Taking it away first left the box empty for a moment, and on an iPhone that showed as a black flash
@@ -91,12 +99,11 @@ export function drawArt(box, analysis, seed, { move = true, loop = false, held =
     first = false;
     requestAnimationFrame(() => old.forEach((node) => node.remove()));
   };
-  const keepsMoving = move && loop;
   const sketch = track(createArtwork(box, analysis, seed, {
-    width: Math.round(width), height: Math.round(height), animate: move, playOnce: !keepsMoving,
-    paused: keepsMoving && (motionPaused || held), from, density, onFrame,
+    width: Math.round(width), height: Math.round(height), animate: move,
+    paused: move && (motionPaused || held), from, density, onFrame,
   }));
-  if (keepsMoving && !held) looping.add(sketch);
+  if (move && !held) looping.add(sketch);
   return sketch;
 }
 
@@ -143,9 +150,7 @@ function copyCanvas(source) {
 function makeStill(analysis, seed) {
   const key = String(seed);
   if (stills.has(key)) return stills.get(key);
-  const holder = document.createElement('div');
-  holder.style.cssText = `position:fixed;left:-20000px;top:0;width:${STILL_SIDE}px;height:${STILL_SIDE}px`;
-  document.body.append(holder);
+  const holder = hiddenBox(STILL_SIDE, STILL_SIDE);
   const sketch = createArtwork(holder, analysis, seed, { width: STILL_SIDE, height: STILL_SIDE, animate: false, density: STILL_DENSITY });
   const drawn = holder.querySelector('canvas');
   if (!drawn) { sketch.remove(); holder.remove(); return null; } // not drawn yet: the screen draws it the usual way
@@ -197,10 +202,8 @@ const readyMoving = new Map(); // seed -> { sketch, holder }
 export function prepareMovingArt(analysis, seed, width, height, name = seed) {
   const key = String(name);
   if (readyMoving.has(key)) return;
-  const holder = document.createElement('div');
-  holder.style.cssText = `position:fixed;left:-20000px;top:0;width:${width}px;height:${height}px`;
-  document.body.append(holder);
-  readyMoving.set(key, { sketch: setAside(drawArt(holder, analysis, seed, { move: true, loop: true, held: true })), holder });
+  const holder = hiddenBox(width, height);
+  readyMoving.set(key, { sketch: setAside(drawArt(holder, analysis, seed, { held: true })), holder });
 }
 
 // the size a moving art made ahead of time was made at (or null if there is none)
@@ -257,10 +260,8 @@ export function keepArtReady(analysis, seed, width = VIEW_W, height = VIEW_H) {
     if (keptArt.size < KEEP_AT_MOST) break;
     if (!art.lent) { art.sketch.remove(); art.holder.remove(); keptArt.delete(k); }
   }
-  const holder = document.createElement('div');
-  holder.style.cssText = `position:fixed;left:-20000px;top:0;width:${width}px;height:${height}px`;
-  document.body.append(holder);
-  keptArt.set(key, { sketch: setAside(drawArt(holder, analysis, seed, { move: true, loop: true, held: true })), holder });
+  const holder = hiddenBox(width, height);
+  keptArt.set(key, { sketch: setAside(drawArt(holder, analysis, seed, { held: true })), holder });
 }
 
 // lends the kept moving art to the box and starts it (making it first if needed).
@@ -314,8 +315,8 @@ export function pauseArtIn(box) {
 }
 
 // the merged artwork of two people. mode: 'reveal' for the surprise, 'background' for the chat.
-// seconds = how long it moves before it stops (0 = one 5-second loop)
-export function drawMerged(box, analysisA, seedA, analysisB, seedB, mode, { move = true, seconds = 0 } = {}) {
+// seconds = how long it moves before it stops
+export function drawMerged(box, analysisA, seedA, analysisB, seedB, mode, { move = true, seconds } = {}) {
   return mergedInBox(box, analysisA, seedA, analysisB, seedB, { animate: move, playOnce: true, seconds, mode });
 }
 
@@ -356,9 +357,7 @@ function mergedImageFile(analysisA, seedA, analysisB, seedB, { width = 1080, hei
 
 function pictureFile(makeSketch, name, width, height) {
   return new Promise((resolve, reject) => {
-    const box = document.createElement('div');
-    box.style.cssText = `position:fixed;left:-20000px;top:0;width:${width}px;height:${height}px;`;
-    document.body.append(box);
+    const box = hiddenBox(width, height);
     const sketch = makeSketch(box);
     const day = new Date().toISOString().slice(0, 10);
     let framesWithCanvas = 0;
@@ -436,9 +435,7 @@ function videoFile(makeSketch, name) {
   const kind = window.MediaRecorder && kinds.find((k) => MediaRecorder.isTypeSupported(k));
   if (!kind || !HTMLCanvasElement.prototype.captureStream) return Promise.reject(new Error('this browser cannot make videos'));
   return new Promise((resolve, reject) => {
-    const box = document.createElement('div');
-    box.style.cssText = 'position:fixed;left:-20000px;top:0;';
-    document.body.append(box);
+    const box = hiddenBox();
     const day = new Date().toISOString().slice(0, 10);
     const chunks = [];
     const lastFrame = LOOP * VIDEO_LOOPS;

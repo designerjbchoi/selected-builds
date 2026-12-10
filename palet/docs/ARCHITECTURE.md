@@ -62,7 +62,7 @@ vendor/        p5.js and its license
 icons/, manifest.webmanifest   home screen icons and app settings
 docs/          these design docs
 vercel.json, robots.txt   no-index and security headers, search rules
-.vercelignore  keeps the local .env out of a Vercel upload
+.vercelignore  keeps the local .env, the local server and the docs out of the Vercel upload
 .env.example   the empty key file to copy
 ```
 

@@ -82,7 +82,7 @@ Choosing people on Today's Palet was the only task where anyone needed help. It 
 - Not Now and Ask to Match sit at the bottom, in the same place as on profiles.
 - There is no heart, swipe or mix. The two artworks never meet before the chat.
 
-The swipe looked harmless in my designs, but for people who swipe every day it meant "choose." Now I check what a gesture means to people, not only whether they can use it.
+The swipe looked harmless in my designs, but for people who swipe every day it meant "choose." Now I check what a gesture means to people, as well as whether they can use it.
 
 ## Smaller fixes
 

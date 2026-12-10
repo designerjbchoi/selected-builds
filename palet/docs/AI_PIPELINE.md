@@ -47,8 +47,8 @@ The same model can read the same journal a little differently each time. So the 
 - **Majority:** a keyword is kept if more than half of the runs found it (`rows.length * 2 > runs.length`, so two of three).
 - **Score:** the middle score of the runs that found it. When only two runs found it, the lower score wins.
 - **Limit:** at most two keywords per category, ranked by how many runs found them.
-- **Never empty:** if no keyword reaches a majority, the most common one is kept.
-- **Hashtags:** taken from the first run that returned exactly three.
+- **Never empty:** if no keyword reaches a majority, the one with the top score is kept.
+- **Hashtags:** taken from the first run that returned exactly three (js/ai/index.js).
 
 ## Output checks, retries and fallbacks
 

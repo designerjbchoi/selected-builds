@@ -1,7 +1,7 @@
 // The final match: chat rooms. The first time a room opens, the merged artwork appears as a surprise
 // and then becomes the background. The chat in the prototype is one exchange: Palet's opening (typed out
 // letter by letter, with a small line saying Palet only starts the chat), the persona's prepared reply
-// (after "{name} is typing…"), and the user's reply. Palet says nothing after that.
+// (after "{name} is typing…"), and the user's replies. Palet says nothing after that.
 import { state, save } from '../state.js';
 import { prefersLessMotion } from '../util.js';
 import { el, page, button, wait, phone, phoneBox, backIcon, nextIcon, sheet, confirmSheet, downloadIcon, closeIcon, lineIcon, bigNote, afterPaint } from '../ui.js';

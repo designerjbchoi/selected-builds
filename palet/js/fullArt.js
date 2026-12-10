@@ -15,7 +15,7 @@ export function zoomButton(label, analysis, seed) {
 
 // card: where the art is now. Its art stops behind the view, and the view goes on from the same picture
 // (making it start again from its first picture looked like a stop and a rush)
-export function openFullArt(label, analysis, seed, card) {
+function openFullArt(label, analysis, seed, card) {
   const opener = document.activeElement; // the keyboard goes back here when the view closes
   const small = card ? pauseArtIn(card) : null;
   const box = el('div', { class: 'full-art-box', role: 'img', 'aria-label': label });
@@ -48,7 +48,7 @@ export function openFullArt(label, analysis, seed, card) {
   afterPaint(() => {
     if (small) small.showIn(box);
     else showStill(box, analysis, seed);
-    sketch = drawArt(box, analysis, seed, { loop: true, from: small?.frame });
+    sketch = drawArt(box, analysis, seed, { from: small?.frame });
   });
   cross.focus();
 }

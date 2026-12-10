@@ -136,7 +136,7 @@ export function photoGrid(getPhotos, setPhotos, { retake = false } = {}) {
 // ---------- boxes for "About you" and "Who you want to meet" ----------
 
 // "Location  London only for now"
-const locationNote = () => el('p', { class: 'small muted' }, el('b', { style: 'color:var(--color-label)' }, 'Location  '), 'London only for now');
+const locationNote = () => el('p', { class: 'small muted' }, el('b', { class: 'note-label' }, 'Location  '), 'London only for now');
 
 // keeps only numbers in a box, at most 2 of them (the boxes for ages)
 const twoDigits = (input) => { input.value = input.value.replace(/\D/g, '').slice(0, 2); return input.value; };
@@ -234,7 +234,7 @@ export function preferenceFields(get, set) {
   const ageTitle = title('Age range');
   const ageBox = dealbreaker(f.ageDealbreaker, (v) => set({ ageDealbreaker: v }), f.ageMin != null || f.ageMax != null);
   const ageField = el('div', { class: 'field' }, ageTitle,
-    el('div', { class: 'row', role: 'group', 'aria-labelledby': ageTitle.id }, ageInput('ageMin', '18'), el('span', { class: 'muted', style: 'flex:none' }, 'to'), ageInput('ageMax', 'Any')),
+    el('div', { class: 'row', role: 'group', 'aria-labelledby': ageTitle.id }, ageInput('ageMin', '18'), el('span', { class: 'muted fixed' }, 'to'), ageInput('ageMax', 'Any')),
     ageBox, ageError);
   // one answer only. Tap it again to have no preference. It is still kept as a list ([] or [one value]) for the matching code.
   const group = (rule) => {

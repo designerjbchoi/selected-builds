@@ -43,7 +43,7 @@ The model can use only 30 keywords, five in each of six categories. Each keyword
 When a chat opens, code picks the topic the two people share and a prepared question for it. The AI writes one short line about what they share, in Palet's own bubble and font. After that, the AI never writes again.
 
 - **Instead of:** an AI playing the persona in the chat, or an AI that rewrote the whole opener. The rewrites sometimes claimed things the two people did not share.
-- **Trade-off:** one tester said the opener read as AI-written. I kept the label on purpose, because the harm comes when AI text passes as a person's.
+- **Trade-off:** most testers found the opener less genuine, and one said it read as AI-written. I kept the label on purpose, because the harm comes when AI text passes as a person's.
 
 ## The merged art stays a surprise
 

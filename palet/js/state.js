@@ -4,7 +4,7 @@
 // Raise this number when the saved format changes. Old saved data is then ignored and the app starts again.
 const STORAGE_KEY = 'palet.state.v3';
 
-export function freshState() {
+function freshState() {
   return {
     step: 'welcome',
     accessCode: '',
@@ -34,7 +34,7 @@ export function freshState() {
     mutual: [],
     chatRequests: [],
     unmatched: [], // ids the user unmatched: they leave the list of conversations and The feeling is mutual
-    rooms: {}, // id -> { revealed, opening, question, category, played, reply }
+    rooms: {}, // id -> { revealed, opening, question, category, played, reply (the last one), replies }
     points: {}, // id -> the three points on that person's profile card
   };
 }
