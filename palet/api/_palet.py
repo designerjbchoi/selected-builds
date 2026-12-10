@@ -13,7 +13,6 @@ import traceback
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -402,14 +401,6 @@ def send_json(handler, status, payload):
     handler.wfile.write(body)
 
 
-def make(name):
-    """Gives Vercel the request handler for one address, such as make("analyse") for /api/analyse."""
-
-    class Handler(BaseHTTPRequestHandler):
-        def do_GET(self):
-            send_json(self, *answer(name, "GET", self.headers, lambda: read_json(self)))
-
-        def do_POST(self):
-            send_json(self, *answer(name, "POST", self.headers, lambda: read_json(self)))
-
-    return Handler
+def respond(request, name):
+    """Answers one GET or POST to /api/<name>. Each file in api/ calls this from its handler class."""
+    send_json(request, *answer(name, request.command, request.headers, lambda: read_json(request)))
