@@ -20,6 +20,13 @@ import { showFinalScreen } from './finalScreen.js';
 // are blurred (styles.css .covered), so they can't be seen there
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('covered', document.hidden));
 
+// on a phone, a tap on a bottom button (Continue, Next, Send) while typing first closed the keyboard. The button moved
+// down with the screen, the tap missed it, and it had to be tapped again. So the text box keeps the focus until the
+// button has run
+document.addEventListener('mousedown', (event) => {
+  if (event.target.closest('.actions button') && document.activeElement?.matches('input, textarea')) event.preventDefault();
+});
+
 const SCREENS = { welcome, profile, filters, photos, journal, making, firstMatch, review, secondMatch, chat, end, me, myProfile, preferences };
 const root = document.getElementById('app');
 let renderCount = 0;
