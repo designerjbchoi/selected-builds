@@ -239,10 +239,18 @@ export async function render(root, { go, isCurrent }) {
       const input = el('textarea', { rows: 1, placeholder: `Reply to ${p.name}…`, 'aria-label': `Reply to ${p.name}` });
       const fitHeight = () => { input.style.height = 'auto'; input.style.height = `${Math.min(160, input.scrollHeight)}px`; };
       input.addEventListener('input', fitHeight);
+      // on a computer, Enter sends and Shift+Enter starts a new line, like WhatsApp and iMessage there, and the text box
+      // stays ready for the next message. On a phone, return starts a new line, Send sends, and the keyboard goes away,
+      // so the whole chat with the new message shows
+      const realKeyboard = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      input.addEventListener('keydown', (event) => {
+        // isComposing: Enter that finishes a Korean or Japanese word only finishes the word
+        if (realKeyboard && event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); send.click(); }
+      });
       const send = button('Send', () => {
         const text = input.value.trim();
         if (!text) return;
-        input.blur(); // the keyboard goes away, so the whole chat with the new message shows
+        if (!realKeyboard) input.blur();
         const sent = [...(state.rooms[p.id]?.replies ?? sentBefore), text];
         keep({ reply: text, replies: sent }); // reply: the last one, shown in the list of conversations
         add(bubble(null, text, 'me'));
