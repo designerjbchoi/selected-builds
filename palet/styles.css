@@ -357,7 +357,7 @@ p { margin: 0; }
 /* wait screen 4, "a slow dance" (before They chose you too): your palette (warm) and their palette (cool)
    turn around one middle point and come closer, each leaving a soft see-through trail that fades.
    When they touch, each color spreads out around them, see-through: near the touch the two colors mix,
-   further out each side keeps only its own color. Plays once, about 3.3 seconds */
+   further out each side keeps only its own color. Then the whole screen fades out (review.js). Plays once, 3.4 seconds */
 .meet-stage .orbit { position: absolute; inset: 0; animation: meetSpin 2.4s cubic-bezier(.4,0,.2,1) calc(.2s + var(--lag, 0s)) forwards; }
 .meet-stage .pal { position: absolute; top: 84px; width: 52px; height: 52px; border-radius: 50%; }
 .meet-stage .pal.mine { left: 24px; background: conic-gradient(var(--brand-accent), var(--splash-mid), var(--brand-accent)); }     /* your side is warm */
@@ -370,9 +370,12 @@ p { margin: 0; }
 /* the see-through color that spreads out from each palette when they touch */
 .meet-stage .bloom { position: absolute; top: 20px; width: 180px; height: 180px; border-radius: 50%; scale: 0; opacity: 0; } /* no blend mode: on an iPhone a blended glow inside the turning circle disappeared when the turn ended. The two see-through glows simply overlap and mix */
 .meet-stage .bloom.mine { left: -40px; background: radial-gradient(circle, rgb(252 184 151 / 0.75) 16%, rgb(252 184 151 / 0.3) 42%, rgb(252 184 151 / 0) 68%);
-  animation: meetCloseLeft 2.4s cubic-bezier(.4,0,.2,1) .2s forwards, bloomOut .8s cubic-bezier(.2,.7,.3,1) 2.4s forwards; }
+  animation: meetCloseLeft 2.4s cubic-bezier(.4,0,.2,1) .2s forwards, bloomOut .6s cubic-bezier(.2,.7,.3,1) 2.4s forwards; }
 .meet-stage .bloom.theirs { right: -40px; background: radial-gradient(circle, rgb(204 216 254 / 0.75) 16%, rgb(162 219 232 / 0.3) 42%, rgb(162 219 232 / 0) 68%);
-  animation: meetCloseRight 2.4s cubic-bezier(.4,0,.2,1) .2s forwards, bloomOut .8s cubic-bezier(.2,.7,.3,1) 2.4s forwards; }
+  animation: meetCloseRight 2.4s cubic-bezier(.4,0,.2,1) .2s forwards, bloomOut .6s cubic-bezier(.2,.7,.3,1) 2.4s forwards; }
+/* the glow is full at 3 seconds, then everything fades out together. Cutting to the next screen while the glow
+   was at its brightest looked like a flash */
+.loading-screen.leaving { opacity: 0; transition: opacity .4s ease; }
 @keyframes meetSpin { to { rotate: 540deg; } }
 @keyframes meetInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
 @keyframes meetInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }

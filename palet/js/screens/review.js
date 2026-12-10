@@ -12,13 +12,14 @@ import { loadPersonas, preloadPhotos } from '../personas.js';
 // how long the wait screen before "The feeling is mutual" stays. The motion plays once in this time
 // (under 5 seconds, so it does not need a stop button)
 const REVEAL_MS = 3400;
+const FADE_MS = 400; // the last part of it, when the wait screen fades out (styles.css .loading-screen.leaving)
 const REVEAL_TITLE = 'Two palettes, one feeling.';
 const REVEAL_SUB = 'Let’s see whose art reached out to yours too.';
 const TRAIL = 10; // how many faint copies make the trail behind each palette
 
 // the wait screen before "The feeling is mutual": a slow dance.
 // Your palette (warm) and their palette (cool) turn around one middle point and come closer,
-// each with a fading trail. When they touch, each color spreads out softly around them.
+// each with a fading trail. When they touch, each color spreads out softly around them, and then it all fades out.
 function likedBack() {
   const title = el('h1', { class: 'loading-title' });
   const sub = el('p', { class: 'loading-sub' });
@@ -102,7 +103,8 @@ export function render(root, { go, isCurrent }) {
     // chat requests to people who are no longer picked are dropped, so the next screen shows only the new picks
     save({ asked: picked, chatRequests: state.chatRequests.filter((id) => picked.includes(id)) });
     // In the prototype, every persona the user asks always asks back.
-    root.replaceChildren(likedBack());
+    const waitScreen = likedBack();
+    root.replaceChildren(waitScreen);
     // the AI writes each person's profile points while the wait screen plays
     preparePoints(matches.filter((m) => picked.includes(m.id)).map((m) => m.id));
     // their first photos are loaded while the wait screen plays, so the next list shows them at once.
@@ -113,7 +115,9 @@ export function render(root, { go, isCurrent }) {
       firsts.then(() => preloadPhotos(people.flatMap((p) => p.photos.slice(1)))); // the rest, for the profiles
       return firsts;
     }).catch(() => {});
-    await Promise.all([wait(REVEAL_MS), Promise.race([photos, wait(REVEAL_MS + 2000)])]);
+    await Promise.all([wait(REVEAL_MS - FADE_MS), Promise.race([photos, wait(REVEAL_MS + 2000)])]);
+    waitScreen.classList.add('leaving');
+    await wait(FADE_MS);
     if (isCurrent()) go('secondMatch', { mutual: matches.filter((m) => picked.includes(m.id)).map((m) => m.id), viewing: null });
   }
 }
