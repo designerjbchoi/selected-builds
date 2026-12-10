@@ -58,6 +58,11 @@ button, input, textarea { font: inherit; color: inherit; }
   display: flex; flex-direction: column; gap: 10px; padding: 12px 20px calc(20px + env(safe-area-inset-bottom)); /* 20px above the bottom edge on every screen */
   background: linear-gradient(to top, var(--color-bg-grouped) 75%, rgb(19 17 11 / 0));
 }
+/* while a text box has focus on a phone, the keyboard covers the home bar, so the buttons drop its space
+   and sit just above the keyboard */
+@media (max-width: 699px) and (hover: none) {
+  :root:has(:is(.input, textarea):focus) .actions { padding-bottom: 8px; }
+}
 .actions .btn { flex: none; width: 100%; white-space: nowrap; }
 .sheet .row { flex-direction: column; align-items: stretch; gap: 10px; }
 .sheet .row .btn { flex: none; width: 100%; }
@@ -183,8 +188,11 @@ p { margin: 0; }
   padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); background: var(--color-bg-grouped);
 }
 .camera-title { margin: 0; text-align: center; font-weight: var(--weight-semibold); font-size: 17px; }
+/* the camera picture is a 4:5 box, the shape of the saved photo (RATIO in camera.js), as big as the space allows.
+   So the user sees exactly what will be saved, before and after taking it */
+.camera-stage { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
 .camera-frame {
-  flex: 1; min-height: 0; border-radius: 20px; overflow: hidden; background: var(--color-surface);
+  width: min(100cqw, 100cqh * 4 / 5); aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--color-surface);
   display: grid; place-items: center;
 }
 .camera-frame video, .camera-frame img { width: 100%; height: 100%; object-fit: cover; }
@@ -843,11 +851,11 @@ button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 .final-end .w1 { --c: var(--brand-accent); --s1: 21%; --s2: 39%; --s3: 57%; --s4: 75%; width: 560px; height: 560px; left: -240px; top: -220px; }
 .final-end .w2 { --c: var(--brand-secondary); --s1: 19%; --s2: 37%; --s3: 56%; --s4: 74%; width: 540px; height: 540px; right: -250px; bottom: 0; }
 .final-end .w3 { --c: var(--brand-primary); --s1: 8%; --s2: 29%; --s3: 50%; --s4: 71%; width: 480px; height: 480px; left: -180px; bottom: -200px; }
-.final-word { font-family: var(--font-display); font-style: var(--logo-style); letter-spacing: var(--logo-tracking); font-size: 56px; line-height: 1; color: var(--final-logo); }
+.final-word { font-family: var(--font-display); font-style: var(--logo-style); letter-spacing: var(--logo-tracking); font-size: 73px; line-height: 1; color: var(--final-logo); }
 .final-tag { margin-top: 6px; font-size: 14px; letter-spacing: 0.01em; line-height: 1.35; color: var(--final-text); }
 .final-body { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 40px; }
-.final-end h1 { margin: 0; font-family: var(--font-display); font-weight: 400; letter-spacing: var(--title-tracking); font-size: 42px; line-height: 48px; text-wrap: balance; color: var(--final-title); }
-.final-body p { margin: 0; font-size: 18px; line-height: 26px; max-width: 300px; text-wrap: balance; color: var(--final-text); }
+.final-end h1 { margin: 0; font-family: var(--font-display); font-weight: 400; letter-spacing: var(--title-tracking); font-size: 44px; line-height: 50px; text-wrap: balance; color: var(--final-title); }
+.final-body p { margin: 0; font-size: 14px; line-height: 20px; max-width: 300px; text-wrap: balance; color: var(--final-text); }
 .final-end .btn { align-self: stretch; background: var(--brand-accent); color: var(--brand-background); } /* the brand coral, with the dark brand color for the word (11:1) */
 .final-logo, .final-body, .final-end .btn { animation: thanksIn .8s cubic-bezier(.22,.61,.36,1) both; }
 .final-body { animation-delay: .25s; }

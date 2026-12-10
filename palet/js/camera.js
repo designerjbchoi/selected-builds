@@ -10,7 +10,7 @@ import { el, button, phone } from './ui.js';
 
 const MAX_SIDE = 900;   // pixels on the long side. LocalStorage is small, so photos are made smaller
 const QUALITY = 0.8;    // JPEG quality
-const RATIO = 4 / 5;    // photo shape: width / height, the same as the photo boxes
+const RATIO = 4 / 5;    // photo shape: width / height, the same as the photo boxes and the camera box (styles.css)
 
 // draws a picture (video or image) into a 4:5 photo, cut from the middle like "cover"
 function toPhoto(source, width, height, mirror) {
@@ -104,7 +104,7 @@ export function takeSelfie(onUse) {
     input.click();
   };
 
-  screen.append(el('p', { class: 'camera-title' }, 'Snap a selfie'), frame, controls);
+  screen.append(el('p', { class: 'camera-title' }, 'Snap a selfie'), el('div', { class: 'camera-stage' }, frame), controls);
   phone().append(screen);
   if (canLive) live();
   else {

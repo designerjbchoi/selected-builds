@@ -11,11 +11,13 @@ export function renderFrame(scene, t) {
   const phi = (TAU * t) / LOOP;
   p.background(...pic.paper);
   if (scene.wash.length) moveWash(scene, phi);
-  // the curves wiggle like water
+  // the curves wiggle like water. No wave moves a strip farther than its amp, and the accent lines move up to k times that
   const [cx, cy] = liquidWaves(scene, phi, M.liquid.amp, M.liquid.freq);
-  warpDraw(scene, scene.curves, cx, cy);
+  const k = accentStrength(M);
+  const reach = M.liquid.amp * Math.max(1, k); // curves and accents share one size, so the accents stay on their curves
+  warpDraw(scene, scene.curves, cx, cy, reach);
   moveParticles(scene, t, phi);
-  moveAccent(scene, phi, cx, cy);
+  moveAccent(scene, phi, cx, cy, k, reach);
   moveGrain(scene, t, phi);
 }
 
@@ -23,15 +25,17 @@ export function renderFrame(scene, t) {
 // Cut the layer into 2 px strips. Move each row left or right, then each column up or down.
 // Both steps happen on hidden 600 x 600 layers, and the finished picture is made bigger only once.
 // (Making every small strip bigger on a large phone screen left steps and thin lines between the strips.)
+// reach is the farthest a strip can move. The picture is drawn that much bigger on every side, so a strip that moved
+// away from an edge never shows the paper behind it
 const STRIP = 2;
-function warpDraw(scene, src, waveX, waveY) {
+function warpDraw(scene, src, waveX, waveY, reach) {
   const tmp = scene.warpTmp;
   const out = scene.warpOut;
   tmp.clear();
   out.clear();
   for (let y = 0; y < A; y += STRIP) tmp.image(src, waveX(y), y, A, STRIP, 0, y, A, STRIP);
   for (let x = 0; x < A; x += STRIP) out.image(tmp, x, waveY(x), STRIP, A, x, 0, STRIP, A);
-  scene.p.image(out, 0, 0);
+  scene.p.image(out, -reach, -reach, A + 2 * reach, A + 2 * reach);
 }
 
 // returns two waves: how far to move each row, and each column
@@ -65,8 +69,10 @@ function liquidWaves(scene, phi, amp, freq) {
 }
 
 // ----- watercolor layers (future plans) -----
+// the washes also drift inside their own layer, so they keep the 3% margin (9 px a side) they always had
+const WASH_REACH = A * 0.015;
 function moveWash(scene, phi) {
-  const { p, pic, wash } = scene;
+  const { pic, wash } = scene;
   const M = pic.motion;
   const w = scene.washTmp;
   w.clear();
@@ -98,23 +104,20 @@ function moveWash(scene, phi) {
     }
   });
   const [wx, wy] = liquidWaves(scene, phi, Math.max(1.8, M.liquid.amp * 0.35), M.liquid.freq * 0.8);
-  p.push();
-  p.translate(A / 2, A / 2);
-  p.scale(1.03); // a bit bigger so the edges never show
-  p.translate(-A / 2, -A / 2);
-  warpDraw(scene, w, wx, wy);
-  p.pop();
+  warpDraw(scene, w, wx, wy, WASH_REACH);
 }
 
 // ----- accent lines (tastes) -----
-function moveAccent(scene, phi, cx, cy) {
+// how much more than the curves the accent lines wiggle. Earthy moves the least
+const accentStrength = ({ shimmer, shimmerLevel }) => (shimmer === 'still' ? 0.7 : 1 + shimmerLevel * 0.5);
+
+function moveAccent(scene, phi, cx, cy, k, reach) {
   const { p } = scene;
-  const { shimmer, shimmerLevel } = scene.pic.motion;
+  const { shimmer } = scene.pic.motion;
   p.push();
   if (shimmer === 'glow') p.drawingContext.globalAlpha = 0.75 + 0.25 * Math.sin(phi); // Cozy: slow glow
   else if (shimmer === 'sparkle') p.drawingContext.globalAlpha = 0.7 + 0.3 * Math.abs(Math.sin(phi * 4)); // Vibrant: quick flicker
-  const k = shimmer === 'still' ? 0.7 : 1 + shimmerLevel * 0.5; // Earthy moves the least
-  warpDraw(scene, scene.accent, (y) => cx(y) * k, (x) => cy(x) * k);
+  warpDraw(scene, scene.accent, (y) => cx(y) * k, (x) => cy(x) * k, reach);
   p.drawingContext.globalAlpha = 1;
   p.pop();
 }
