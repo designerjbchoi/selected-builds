@@ -1,4 +1,4 @@
-// The first screen: how Palet works, a note that everyone in it is fictional, and an access code field if one is set.
+// The first screen: how Palet works, and an access code field if one is set.
 import { state } from '../state.js';
 import { el, page, button, field } from '../ui.js';
 import { getConfig, checkCode } from '../ai/index.js';
@@ -43,7 +43,6 @@ export async function render(root, { go }) {
       el('ol', { class: 'how' },
         ...STEPS.map(([name, text], i) => el('li', {}, el('span', { class: 'num' }, String(i + 1)),
           el('div', {}, el('b', {}, name), el('span', {}, text))))),
-      el('p', { class: 'small welcome-note' }, 'A prototype. Everyone you meet is fictional, and their photos are AI-generated.'),
       codeField,
     ],
     actions: [button('Get Started', start)],

@@ -139,7 +139,6 @@ p { margin: 0; }
 /* the welcome screen has little text, so it uses bigger letters and more space to fill the screen */
 .welcome-screen .body { gap: 0; padding-top: 32px; }
 .welcome-screen .sub { margin-top: 18px; font-size: 21px; line-height: 30px; }
-.welcome-note { color: var(--color-label-secondary); padding-bottom: 12px; }
 .how { display: flex; flex-direction: column; gap: 34px; list-style: none; margin: auto 0; padding: 24px 0; } /* the steps sit in the middle of the free space */
 .how li { display: flex; gap: 18px; align-items: flex-start; }
 .how .num {
