@@ -75,8 +75,9 @@ export const personaSeed = (id) => hashString(id);
 // one person's artwork in a box. move = play the motion once, then rest on the still picture.
 // loop = keep moving (it can be stopped with motionToggle)
 // held = make a moving art now but keep it still (and away from the stop button) until releaseArt(sketch).
-// density = how sharp the canvas is (leave it out to follow the screen)
-export function drawArt(box, analysis, seed, { move = true, loop = false, held = false, density } = {}) {
+// density = how sharp the canvas is (leave it out to follow the screen).
+// from = the picture of the motion to start at (pauseArtIn gives it), so a bigger view goes on where a smaller one was
+export function drawArt(box, analysis, seed, { move = true, loop = false, held = false, density, from } = {}) {
   const { width, height } = layoutSize(box);
   // what is in the box now (usually the still picture) stays on top until the new art has drawn its first
   // picture. Taking it away first left the box empty for a moment, and on an iPhone that showed as a black flash
@@ -93,7 +94,7 @@ export function drawArt(box, analysis, seed, { move = true, loop = false, held =
   const keepsMoving = move && loop;
   const sketch = track(createArtwork(box, analysis, seed, {
     width: Math.round(width), height: Math.round(height), animate: move, playOnce: !keepsMoving,
-    paused: keepsMoving && (motionPaused || held), density, onFrame,
+    paused: keepsMoving && (motionPaused || held), from, density, onFrame,
   }));
   if (keepsMoving && !held) looping.add(sketch);
   return sketch;
@@ -108,20 +109,22 @@ const stills = new Map(); // seed (persona id or the user's seed) -> canvas
 const STILL_SIDE = 600;
 const STILL_DENSITY = 1.5;
 
-// places the square still picture like "cover": as big as the longer side of the box, in the middle,
-// exactly where the moving art draws it. This is done by measuring the box, not with object-fit, because
-// on an iPhone the still picture sat a little differently and the art jumped when the moving art took over.
-// It runs again whenever the box changes size, and before the screen is drawn, so the first picture is right
-function fitStill(box, copy) {
+// places a picture of the art (width x height, the square still picture if left out) the way the moving art
+// fills a box: its longer side as long as the box's longer side, in the middle. This is done by measuring the box,
+// not with object-fit, because on an iPhone the still picture sat a little differently and the art jumped when the
+// moving art took over. It runs again whenever the box changes size, and before the screen is drawn, so the first
+// picture is right
+function fitStill(box, copy, width = STILL_SIDE, height = width) {
   const fit = () => {
     if (!copy.isConnected) { if (seen) observer.disconnect(); return; }
     seen = true;
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return;
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-    box.style.overflow = 'hidden'; // the parts of the square outside the box are cut off
-    const side = Math.max(w, h);
-    Object.assign(copy.style, { position: 'absolute', width: `${side}px`, height: `${side}px`, left: `${(w - side) / 2}px`, top: `${(h - side) / 2}px`, maxWidth: 'none' });
+    box.style.overflow = 'hidden'; // the parts of the picture outside the box are cut off
+    const k = Math.max(w, h) / Math.max(width, height);
+    Object.assign(copy.style, { position: 'absolute', width: `${width * k}px`, height: `${height * k}px`,
+      left: `${(w - width * k) / 2}px`, top: `${(h - height * k) / 2}px`, maxWidth: 'none' });
   };
   let seen = false;
   const observer = new ResizeObserver(fit);
@@ -289,6 +292,25 @@ export function keepArtSoon(node, analysis, seed) {
 export function releaseArt(sketch) {
   looping.add(sketch);
   if (!motionPaused) sketch.loop();
+}
+
+// stops the moving art in this box while a bigger view of it is open (so the phone draws only one art at a time).
+// Gives back what the view needs to go on from the same picture: showIn(box) puts a copy of the picture there,
+// frame is its place in the motion, and resume() starts the art again. null if the box has no moving art
+export function pauseArtIn(box) {
+  const sketch = [...looping].find((s) => box.contains(s.canvas));
+  if (!sketch) return null;
+  looping.delete(sketch);
+  sketch.noLoop();
+  return {
+    get frame() { return sketch.artFrame; }, // read when it is needed: the art can still draw one picture after it stops
+    showIn(view) {
+      const copy = copyCanvas(sketch.canvas);
+      view.replaceChildren(copy);
+      fitStill(view, copy, sketch.width, sketch.height);
+    },
+    resume() { if (sketch.canvas.isConnected) releaseArt(sketch); }, // not if the screen has changed since
+  };
 }
 
 // the merged artwork of two people. mode: 'reveal' for the surprise, 'background' for the chat.

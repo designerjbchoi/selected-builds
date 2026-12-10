@@ -10,12 +10,13 @@ const PART_OF_BRUSH = { watercolor: 'wash', cloud: 'cloud', ribbons: 'ribbons', 
 
 // hidden 600 x 600 layers. I reuse them because removing them breaks p5 1.11
 const LAYERS = new WeakMap();
-export function layerFor(p, key) {
+// sharpness: pixels per art pixel. Drawing on it still uses the 600 x 600 numbers
+export function layerFor(p, key, sharpness = 1) {
   if (!LAYERS.has(p)) LAYERS.set(p, {});
   const layers = LAYERS.get(p);
   if (!layers[key]) {
     layers[key] = p.createGraphics(SIZE, SIZE);
-    layers[key].pixelDensity(1);
+    layers[key].pixelDensity(sharpness);
     // pictures moved or made bigger on this layer (the wiggle strips, the watercolor layers) use the smooth method.
     // Safari's default is a rough one, so on an iPhone the moving art broke into small steps
     layers[key].drawingContext.imageSmoothingEnabled = true;

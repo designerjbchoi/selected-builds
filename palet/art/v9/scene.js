@@ -4,17 +4,19 @@ import { TAU, lerp } from './shared.js';
 import { trace, reversed } from './field.js';
 import { layerFor, paintBrushes, paintAccents, grainLayer } from './still.js';
 
-export function buildScene(p, pic) {
+// sharpness: how many pixels each layer has for one pixel of the 600 x 600 art (the grain always has one)
+export function buildScene(p, pic, sharpness = 1) {
+  const layer = (key) => layerFor(p, key, sharpness);
   const wash = [];
-  const curves = layerFor(p, 'curves');
+  const curves = layer('curves');
   paintBrushes(pic, (person, k) => {
     const key = `wash${person.index}-${k}`;
-    let layer = wash.find((w) => w.key === key);
-    if (!layer) {
-      layer = { key, g: layerFor(p, key), field: person.ownField };
-      wash.push(layer);
+    let found = wash.find((w) => w.key === key);
+    if (!found) {
+      found = { key, g: layer(key), field: person.ownField };
+      wash.push(found);
     }
-    return layer.g;
+    return found.g;
   }, curves);
 
   // every particle gets its own speed and timing so they don't all move together
@@ -40,7 +42,7 @@ export function buildScene(p, pic) {
     return moving;
   });
 
-  const accent = layerFor(p, 'accent');
+  const accent = layer('accent');
   paintAccents(pic, accent);
 
   return {
@@ -52,8 +54,8 @@ export function buildScene(p, pic) {
     accent,
     grain: grainLayer(p, pic),
     phase: random(TAU),
-    washTmp: layerFor(p, 'washTmp'),
-    warpTmp: layerFor(p, 'warpTmp'),
-    warpOut: layerFor(p, 'warpOut'), // the wiggled picture, made at 600 x 600 and then drawn bigger in one go
+    washTmp: layer('washTmp'),
+    warpTmp: layer('warpTmp'),
+    warpOut: layer('warpOut'), // the wiggled picture, made at 600 x 600 and then drawn bigger in one go
   };
 }

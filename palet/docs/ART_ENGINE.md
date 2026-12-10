@@ -57,7 +57,7 @@ Quiet, home-loving people move slowly, and lively, outgoing people move faster.
 - **Tempo:** `0.45 x personality tempo + 0.55 x lifestyle tempo`. It decides one or two laps per loop.
 - **Liquid wiggle:** the brush layer is cut into 2 px strips. Each row shifts left or right, then each column shifts up or down. Core values set the style of the wave. Growth, for example, sends waves out from the center.
 - **Each part its own way:** watercolor layers breathe, particles each move on their own path, accent lines shimmer and the grain shifts. Particles roam between 6 and 40 px.
-- **Ease-in:** art that keeps looping speeds up over 1.5 seconds. The main wave is at its fastest on the first frame, and starting at full speed looked like a stutter.
+- **Ease-in:** art that keeps looping speeds up over 0.6 seconds. The main wave is at its fastest on the first frame, and starting at full speed looked like a stutter. A longer speed-up (1.5 seconds) looked on a phone like a stop and then a rush.
 
 ## Merged art for two people
 
@@ -92,7 +92,7 @@ Most of this work came from testing on a real iPhone.
 
 - **Still images first:** the app paints still images ahead of time during wait screens and keeps them. The moving version takes over once it is ready. Its first frame equals the still image, so the swap cannot be seen.
 - **Grain cache:** the grain touches all 360,000 pixels, so it is the slowest part. Each finished grain is kept by seed, up to the 12 most recent, and copied back with identical output.
-- **Warp once, scale once:** the wiggle runs on hidden 600 x 600 layers, and the result is scaled up in one step. Scaling each 2 px strip separately left thin lines between strips on large screens.
+- **Warp once, scale once:** the wiggle runs on hidden 600 x 600 layers, and the result is scaled up in one step. Scaling each 2 px strip separately left thin lines between strips on large screens. When the art is shown more than twice that size (the art on the whole screen), the hidden layers get twice the pixels, so it stays sharp.
 - **Safari:** the engine asks for high-quality image smoothing, because Safari scales canvas images roughly by default. Pixel density is capped at 2, and hidden layers are created once and reused.
 - **Saving the art:** users can keep a 1080 x 1350 still image and a 10-second video of two full loops, so it repeats cleanly on a phone. Frames follow the clock, so a slow phone skips frames instead of stretching the video. It records at 16 Mbps, because the fine grain turned blocky at 4 Mbps on iPhone Safari.
 

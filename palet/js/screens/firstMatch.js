@@ -76,7 +76,7 @@ export function render(root, { go, isCurrent }) {
       sketch = drawArt(artBox, person.analysis, person.id, { loop: true });
     }
     // the next person's still picture is drawn only after this art has started to move. It is still moving
-    // slowly then (it speeds up over 1.5 seconds), so the short pause it makes on a phone is hard to see.
+    // slowly then (it speeds up over 0.6 seconds), so the short pause it makes on a phone is hard to see.
     // (Drawing it first kept this art standing still for a moment every time the screen opened)
     const next = matches[index + 1];
     if (next) setTimeout(() => { if (isCurrent()) preloadStills([{ analysis: next.analysis, id: next.id }]); }, 150);
