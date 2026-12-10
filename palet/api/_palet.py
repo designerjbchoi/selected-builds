@@ -9,6 +9,7 @@ import os
 import re
 import threading
 import time
+import traceback
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -19,7 +20,16 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL = "openai/gpt-oss-120b"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MAX_CALLS_PER_HOUR = 120  # a limit, so a shared link cannot create a big bill
-MAX_CODE_TRIES_PER_HOUR = 60  # so nobody can find the access code by trying thousands of guesses
+MAX_CODE_TRIES_PER_HOUR = 60  # wrong access codes an hour from one visitor, so nobody can find the code by guessing
+MAX_BODY_BYTES = 64_000  # a full journal is a few KB, so a bigger request is not read
+MAX_ANSWER_CHARS = 4000  # about 700 words for one answer, far more than any tester wrote
+AI_ATTEMPTS = 3  # tries for one AI call when the AI is busy or sends back broken JSON
+AI_TIMEOUT = 60  # seconds to wait for one AI reply
+FOLLOWUP_TRIES = 3  # new questions asked for before a prepared one is used
+OPENING_TRIES = 2
+POINTS_TRIES = 3
+ANALYSIS_SEEDS = (11, 12, 13)  # three readings of the same journal, each one repeatable
+POINT_WORDS = {"shared": 32, "different": 32, "ask": 14}  # the prompt asks for 30, 30 and 14. Two words of slack on the first two
 
 KEYWORDS = {
     "personality": ["Warm", "Playful", "Calm", "Expressive", "Reserved"],
@@ -73,7 +83,8 @@ def repeats_topic(refers, used):
 
 
 FIXED_OPENING = "You both have something in common here."
-BANNED_IN_OPENING = ["together", "always", "never", "everything", "above all", "above your own"]
+# words that claim too much for two people who have only just matched. Whole words only, so "whenever" still passes
+BANNED_IN_OPENING = re.compile(r"(?i)\b(together|always|never|everything|above all|above your own)\b")
 # words the points card must not use (prompts/points.md): no "you are a good match" or scores, and no children,
 # family, health, religion, politics, money, looks or sexual orientation. If a point uses one, the AI is asked again
 BANNED_IN_POINTS = re.compile(
@@ -100,7 +111,7 @@ def read_env():
         for line in env.read_text().splitlines():
             if "=" in line and not line.startswith("#"):
                 name, value = line.split("=", 1)
-                values[name.strip()] = value.strip()
+                values[name.strip()] = value.strip().strip('"').strip("'")  # KEY="value" works too
     return values
 
 
@@ -108,8 +119,16 @@ ENV = {**read_env(), **os.environ}
 API_KEY = ENV.get("GROQ_API_KEY", "")
 ACCESS_CODE = ENV.get("PALET_ACCESS_CODE", "")
 ai_calls = []  # times of recent AI calls
-code_tries = []  # times of recent access code checks
+wrong_codes = {}  # times of recent wrong access codes, per visitor address
 limit_lock = threading.Lock()
+
+
+class LimitReached(Exception):
+    """An hourly limit is used up."""
+
+
+class TooLarge(Exception):
+    """A request body is bigger than MAX_BODY_BYTES, so it is refused without being read."""
 
 
 def prompt(name):
@@ -126,19 +145,52 @@ def meanings():
     return found
 
 
+def recent(times):
+    """Drops times older than an hour. Call it while holding limit_lock."""
+    now = time.time()
+    times[:] = [t for t in times if now - t < 3600]
+    return now
+
+
 def count(times, limit):
-    """Counts one more call toward an hourly limit. Code guesses have their own count, so they never use up the AI calls."""
+    """Counts one more AI call toward the hourly limit."""
     with limit_lock:
-        now = time.time()
-        times[:] = [t for t in times if now - t < 3600]
+        now = recent(times)
         if len(times) >= limit:
-            raise RuntimeError("limit")
+            raise LimitReached
         times.append(now)
 
 
-def code_matches(code):
+def visitor(headers):
+    """The visitor's address. On Vercel, X-Real-IP is set by Vercel itself, so a visitor cannot fake it."""
+    forwarded = headers.get("X-Forwarded-For", "").split(",")[0]
+    return (headers.get("X-Real-IP") or forwarded).strip() or "local"
+
+
+def code_ok(code, headers):
+    """Checks an access code. Only wrong codes are counted, and per visitor, so a guesser locks out only themselves.
+    Once one visitor has too many wrong codes in an hour, their checks are refused before the code is compared."""
+    who = visitor(headers)
+    with limit_lock:
+        times = wrong_codes.get(who, [])
+        recent(times)
+        if len(times) >= MAX_CODE_TRIES_PER_HOUR:
+            raise LimitReached
     # compare_digest takes the same time for any guess, so the time of the answer gives no hint about the code
-    return hmac.compare_digest(str(code).strip().encode(), ACCESS_CODE.encode())
+    if hmac.compare_digest(str(code).strip().encode(), ACCESS_CODE.encode()):
+        return True
+    with limit_lock:
+        now = time.time()
+        for old in [key for key, seen in wrong_codes.items() if not seen or now - seen[-1] >= 3600]:
+            del wrong_codes[old]  # forget visitors with no wrong code in the last hour
+        wrong_codes.setdefault(who, []).append(now)
+    return False
+
+
+def texts(data, key, limit, most):
+    """A list of short strings from the request, so one request cannot send the AI a whole book."""
+    items = data.get(key) if isinstance(data, dict) else None
+    return [str(item)[:limit] for item in (items if isinstance(items, list) else [])][:most]
 
 
 def ask_ai(system, user, temperature, seed=None):
@@ -149,10 +201,9 @@ def ask_ai(system, user, temperature, seed=None):
         body["seed"] = seed
     request = urllib.request.Request(GROQ_URL, data=json.dumps(body).encode(), headers={
         "Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json", "User-Agent": "palet-app/1.0"})
-    attempts = 3
-    for attempt in range(attempts):
+    for attempt in range(AI_ATTEMPTS):
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=AI_TIMEOUT) as response:
                 return json.loads(json.load(response)["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as error:
             if error.code != 429 and error.code < 500:
@@ -160,20 +211,20 @@ def ask_ai(system, user, temperature, seed=None):
             wait = 2 * (attempt + 1)  # busy or down: wait a little longer each time
         except (json.JSONDecodeError, KeyError):
             wait = 1
-        if attempt < attempts - 1:
+        if attempt < AI_ATTEMPTS - 1:
             time.sleep(wait)
     raise RuntimeError("the AI did not answer")
 
 
 def follow_up(data):
-    answers = data.get("answers", [])
+    answers = texts(data, "answers", MAX_ANSWER_CHARS, 3)
     text = "\n".join(answers)
-    skip = data.get("skip", [])
-    used = data.get("used", [])
-    user = (f"Question: {data.get('question', '')}\nSkip list: {', '.join(skip) or 'none'}\n"
+    skip = texts(data, "skip", 20, len(KEYWORDS))
+    used = texts(data, "used", 200, 2)
+    user = (f"Question: {str(data.get('question', ''))[:400]}\nSkip list: {', '.join(skip) or 'none'}\n"
             + (f"Already asked about (start from a different phrase): {' | '.join(used)}\n" if used else "")
             + f"Answers so far:\n{text}")
-    for _ in range(3):
+    for _ in range(FOLLOWUP_TRIES):
         result = ask_ai(prompt("followup"), user, 0.7)
         refers = result.get("refersTo", "")
         question = result.get("question") or ""
@@ -199,25 +250,26 @@ def analyse_once(answers, seed):
 
 
 def analyse(data):
-    answers = data.get("answers", [])
+    answers = texts(data, "answers", MAX_ANSWER_CHARS, 3)
     # three runs at the same time. The phone keeps what most of them agree on
     with ThreadPoolExecutor(3) as pool:
-        runs = list(pool.map(lambda seed: analyse_once(answers, seed), [11, 12, 13]))
+        runs = list(pool.map(lambda seed: analyse_once(answers, seed), ANALYSIS_SEEDS))
     return {"runs": runs}
 
 
 def opening_line_ok(line):
     words = line.split()
-    low = line.lower()
     return (line.startswith("You both") and len(words) <= 15 and "?" not in line and "#" not in line
-            and not any(word in low for word in BANNED_IN_OPENING))
+            and not BANNED_IN_OPENING.search(line))
 
 
 def opening(data):
-    keyword = data.get("keyword", "")
+    keyword, category = str(data.get("keyword", "")), str(data.get("category", ""))
+    if keyword not in KEYWORDS.get(category, []):
+        return {"line": FIXED_OPENING}  # only the 30 keywords are ever sent, so anything else never reaches the AI
     meaning = meanings().get(keyword, "")
-    user = f"Shared keyword: {keyword}\nCategory: {data.get('category', '')}\nMeaning: {meaning}"
-    for _ in range(2):
+    user = f"Shared keyword: {keyword}\nCategory: {category}\nMeaning: {meaning}"
+    for _ in range(OPENING_TRIES):
         line = no_dashes((ask_ai(prompt("icebreaker"), user, 0.7).get("line") or "").strip())
         if opening_line_ok(line):
             # the prepared question comes right after, so the line must end like a sentence
@@ -235,10 +287,9 @@ def copies_journal(text, journals):
 def points_ok(points, journals):
     if not isinstance(points, list) or [p.get("kind") for p in points if isinstance(p, dict)] != ["shared", "different", "ask"]:
         return False
-    limits = {"shared": 32, "different": 32, "ask": 14}
     for point in points:
         text = (point.get("text") or "").strip()
-        if not text or len(text.split()) > limits[point["kind"]] or BANNED_IN_POINTS.search(text):
+        if not text or len(text.split()) > POINT_WORDS[point["kind"]] or BANNED_IN_POINTS.search(text):
             return False
         if point["kind"] == "ask" and ("?" in text or re.search(r"\byou(r|'ve|'re|’ve|’re)?\b", text, re.IGNORECASE)):
             return False  # the ask point is about the other person, so it never says "you"
@@ -268,12 +319,12 @@ def tidy_point(point):
 
 def points(data):
     name = str(data.get("name", ""))[:40]
-    mine = [str(a)[:1500] for a in data.get("mine", [])][:3]
-    theirs = [str(a)[:1500] for a in data.get("theirs", [])][:3]
+    mine = texts(data, "mine", 1500, 3)
+    theirs = texts(data, "theirs", 1500, 3)
     user = (f"Their name: {name}\n\nYour answers:\n" + "\n".join(f"- {a}" for a in mine)
             + f"\n\n{name}'s answers:\n" + "\n".join(f"- {a}" for a in theirs))
     journals = " ".join(mine + theirs)
-    for _ in range(3):
+    for _ in range(POINTS_TRIES):
         result = ask_ai(prompt("points"), user, 0.8).get("points")
         if points_ok(result, journals):
             return {"points": [{"kind": p["kind"], "text": tidy_point(p)} for p in result]}
@@ -296,31 +347,49 @@ def answer(name, method, headers, read_body):
         if not ACCESS_CODE:
             return 200, {"ok": True}
         try:
-            count(code_tries, MAX_CODE_TRIES_PER_HOUR)
-        except RuntimeError:
+            body = read_body()
+            return 200, {"ok": code_ok(body.get("code", ""), headers)}
+        except TooLarge:
+            return 413, {"error": "too-large"}
+        except LimitReached:
             return 429, {"error": "limit"}
-        body = read_body()
-        return 200, {"ok": code_matches(body.get("code", "") if isinstance(body, dict) else "")}
     if name not in TASKS:
         return 404, {"error": "unknown"}
-    if ACCESS_CODE and not code_matches(headers.get("X-Palet-Code", "")):
-        return 403, {"error": "code"}
+    if ACCESS_CODE:
+        try:
+            if not code_ok(headers.get("X-Palet-Code", ""), headers):
+                return 403, {"error": "code"}
+        except LimitReached:
+            return 429, {"error": "limit"}
     if not API_KEY:
         return 503, {"error": "no-ai"}
     try:
         return 200, TASKS[name](read_body())
+    except TooLarge:
+        return 413, {"error": "too-large"}
+    except LimitReached:
+        return 429, {"error": "limit"}
     except RuntimeError as error:
-        return (429 if str(error) == "limit" else 502), {"error": str(error)}
+        return 502, {"error": str(error)}
     except Exception:
+        traceback.print_exc()  # Vercel keeps this in its logs. The request and the key are never printed
         return 502, {"error": "ai"}
 
 
 def read_json(handler):
-    length = int(handler.headers.get("Content-Length") or 0)
     try:
-        return json.loads(handler.rfile.read(length) or b"{}")
-    except json.JSONDecodeError:
+        length = int(handler.headers.get("Content-Length") or 0)
+    except ValueError:
         return {}
+    if length > MAX_BODY_BYTES:
+        raise TooLarge
+    if length < 0:
+        return {}
+    try:
+        data = json.loads(handler.rfile.read(length) or b"{}")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}  # a list or a number is treated as an empty request
 
 
 def send_json(handler, status, payload):

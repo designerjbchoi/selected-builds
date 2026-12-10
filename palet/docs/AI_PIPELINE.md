@@ -65,8 +65,9 @@ Code checks every reply before it reaches a screen. If a check fails, the server
 - **Dashes:** in the points card and the opening line, long dashes become commas. People rarely type them on a phone, so they read as machine writing.
 - **Analysis failure:** the user sees "We couldn't read your journal just now" and "Your writing is safe on this phone. Nothing was lost." with buttons to go back or try again.
 - **Quiet fallbacks:** the points card and the opening line fall back without an error, because a simpler text still does the job.
+- **Slow replies:** the browser stops waiting after 45 seconds and treats it like any other failed call, so nobody waits on a frozen screen.
 
-In a final test, 56 of 56 opening lines passed the checks on the first try.
+In a final prompt test, 56 of 56 opening lines passed the checks on the first try.
 
 ## Pretend AI
 
@@ -78,7 +79,7 @@ With no key on the server, `/api/config` reports `ai: false` and the app switche
 - **Zero Data Retention:** turned on in the Groq account before user testing, so it is not in this code.
 - **Text only:** photos never go to the AI.
 - **Banned topics:** the prompts tell the model to avoid looks, income, health, religion, politics and sexual orientation. Code also checks the points card for these topics. The opening line gets only the shared keyword and its meaning, so it has little chance to bring them up.
-- **Palet's voice:** the opening line sits in Palet's own chat bubble, followed by "Palet only starts the chat. From here, it's all yours." The AI never writes as the other person. Under the journal box, a note says "Palet's AI reads it for your art and doesn't keep it."
+- **Palet's voice:** the opening line sits in Palet's own chat bubble, followed by "Palet only starts the chat. From here, it's all yours." The AI never writes as the other person. Under the journal question, a note says "Palet's AI reads it for your art and doesn't keep it."
 
 ## One example, start to finish
 
@@ -108,4 +109,4 @@ Her hashtags are `#MuddyWalk`, `#SewingJourney` and `#NeighbourCheck`. How each 
 - **The rate limit is soft on Vercel.** Each function keeps its counter in memory, and the counter resets when a new instance starts. The cap keeps costs down. It is not a strict global limit.
 - **Banned topics are pattern-based and English only.** A paraphrase may not be caught. The prompt is the first defense, and the code is a weaker second one.
 - **It is slower than I wanted.** Analysis to finished art takes about 5 to 6 seconds against a goal of 3. A low-reasoning mode was faster but found fewer keywords, so I kept the slower mode and designed a wait screen around it.
-- **Some testers stayed uneasy.** 3 of the 4 testers who answered felt uneasy about an AI reading private writing, though all of them still wrote. The note under the journal box helps explain, but it does not remove the concern.
+- **Some testers stayed uneasy.** 3 of the 4 testers who answered felt uneasy about an AI reading private writing, though all of them still wrote. The note under the journal question helps explain, but it does not remove the concern.

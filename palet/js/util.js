@@ -37,6 +37,9 @@ export function plainWords(keyword) {
   return keyword.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
 }
 
+// true when the person asked their phone or computer for less motion
+export const prefersLessMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // XOR gives the same number in either order, so A + B and B + A get the same seed.
 export function mergeSeed(seedA, seedB) {
   return (seedA ^ seedB) >>> 0;

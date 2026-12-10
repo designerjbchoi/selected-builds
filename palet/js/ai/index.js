@@ -1,22 +1,26 @@
 // The screens only use this file to talk to the AI.
-// If the small server (tools/serve_app.py) has an AI key, the real AI is used. If not, the pretend AI is used.
+// If the server (tools/serve_app.py locally, the api/ functions on Vercel) has an AI key, the real AI is used. If not, the pretend AI is used.
 import * as pretend from './mock.js';
 import { settleRuns } from './settle.js';
 import { state } from '../state.js';
 import { QUESTION } from '../content.js';
 
+const TIMEOUT_MS = 45000; // the server may retry, but nobody should wait on a frozen screen for minutes
+const NO_AI = { ai: false, needsCode: false };
 let config = null;
 
+// Only a clear answer is kept. If the network drops for a moment, the pretend AI is used for now
+// and the server is asked again next time
 export async function getConfig() {
-  if (!config) {
-    try {
-      const response = await fetch('api/config');
-      config = response.ok ? await response.json() : { ai: false, needsCode: false };
-    } catch {
-      config = { ai: false, needsCode: false };
-    }
+  if (config) return config;
+  try {
+    const response = await fetch('api/config');
+    if (response.ok) return (config = await response.json());
+    if (response.status === 404) return (config = NO_AI); // a host with no server, such as a plain file server
+  } catch {
+    // offline for a moment
   }
-  return config;
+  return NO_AI;
 }
 
 export async function checkCode(code) {
@@ -31,6 +35,7 @@ async function callServer(task, payload) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Palet-Code': state.accessCode || '' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout?.(TIMEOUT_MS), // older phones without it simply wait as before
   });
   if (!response.ok) {
     const error = new Error(`AI ${task} failed`);

@@ -4,6 +4,7 @@ A dating app prototype where people meet through what they write, and through ar
 
 - **Role:** solo project. Research, product strategy, UX/UI design, brand, design system, AI and art rules, front-end and server, user testing
 - **Context:** MSc Creative Computing thesis, University of the Arts London, 2026
+- **Tools:** Figma, HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq, FLUX.2 Klein on Cloudflare Workers AI for sample profile photos, AI coding assistance
 - **Result:** all five testers reached the first chat. Ease of use averaged 4.6 out of 5, and no rating was below 3.
 - **Case study:** [designerjbchoi.github.io/portfolio/projects_html/palet.html](https://designerjbchoi.github.io/portfolio/projects_html/palet.html)
 
@@ -20,7 +21,7 @@ Swipe apps ask people to judge a face in a second or two. More choice does not h
 - **Choose:** on Today's Palet, you meet up to six people a day, one at a time, through their art, nickname, three hashtags and a similarity percentage.
 - **Talk:** photos and full profiles open only after you both pick each other. When you ask to chat and they say yes, your two artworks merge into one, and the chat opens.
 
-**The AI reads, and code paints.** The AI (gpt-oss-120b on Groq) picks keywords from a fixed list of 30, each backed by a quote from the user's own words. It also writes the follow-up questions, the hashtags, a points card for each match and one opening line in the first chat. Code checks every AI answer before anyone sees it, draws the art with p5.js and computes the matches, so the same keywords always give the same picture and the same match. Only text goes to the AI. In the prototype, photos never leave the phone.
+**The AI reads, and code paints.** The AI (gpt-oss-120b on Groq) picks keywords from a fixed list of 30, each backed by a quote from the user's own words. It also writes the follow-up questions, the hashtags, a points card for each match (something you share, a fun difference and something to ask about) and one opening line in the first chat. Code checks every AI answer before anyone sees it, draws the art with p5.js and computes the matches by fixed rules, so every picture and every match can be explained. Only text goes to the AI. In the prototype, photos never leave the phone.
 
 ![The layers of one artwork: paper, wash, brush, particles, lines and grain, and the finished piece](docs/images/art-layers.jpg)
 
@@ -55,16 +56,16 @@ Then open http://localhost:8000. You only need Python 3.9 or newer. Without a Gr
 ## Tips for the demo
 
 - Everyone you meet is fictional, and their photos are AI-generated.
-- The personas are 20 to 35. If you make age a dealbreaker, keep the range inside 20 to 35, so enough people fit.
+- The personas are 20 to 35. If you make age a dealbreaker, let your range cover most of 20 to 35, so enough people fit.
 - The demo ends 20 seconds after the other person's first message in the chat. Reset starts it again.
 
 ## Credits
 
-- **Personas:** all 50 are fictional. I wrote every profile and journal. The photos were made with the FLUX.2 Klein image model on Cloudflare Workers AI.
+- **Personas:** all 50 are fictional. I wrote every profile, motto and journal answer. The photos were made with the FLUX.2 Klein image model on Cloudflare Workers AI.
 - **Language model:** openai/gpt-oss-120b on Groq, with Zero Data Retention turned on.
 - **Libraries:** [p5.js](https://p5js.org) 1.11.13, LGPL-2.1 (`vendor/`).
 - **Font:** DM Serif Display, SIL Open Font License, through Google Fonts.
 
 ## License
 
-The code is MIT licensed (see the LICENSE file at the root of this repository). The persona photos, persona writing and artwork are not licensed for reuse.
+My code is MIT licensed (see [LICENSE](../LICENSE)). p5.js in `vendor/` keeps its own LGPL-2.1 license. Images, persona photos, persona writing and artwork in this repository are not licensed for reuse.

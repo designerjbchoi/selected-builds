@@ -4,7 +4,7 @@ import { washBrush, cloudBrush, ribbonBrush, swirlBrush, accentLines } from './b
 import { drawParticle } from './particles.js';
 import { paintGrain } from './grain.js';
 
-// I can draw only some parts (I use this for the guide pictures)
+// parts: which layers to paint. Every screen paints all of them unless it asks for fewer
 export const PARTS = ['wash', 'cloud', 'ribbons', 'swirl', 'particles', 'accent', 'grain'];
 const PART_OF_BRUSH = { watercolor: 'wash', cloud: 'cloud', ribbons: 'ribbons', braid: 'ribbons', swirl: 'swirl' };
 

@@ -3,6 +3,7 @@
 // letter by letter, with a small line saying Palet only starts the chat), the persona's prepared reply
 // (after "{name} is typing…"), and the user's reply. Palet says nothing after that.
 import { state, save } from '../state.js';
+import { prefersLessMotion } from '../util.js';
 import { el, page, button, wait, phone, phoneBox, backIcon, nextIcon, sheet, confirmSheet, downloadIcon, closeIcon, lineIcon, bigNote, afterPaint } from '../ui.js';
 import { meButton } from './me.js';
 import { profileContent, guard } from './secondMatch.js';
@@ -21,10 +22,9 @@ const TIME_UP_MS = 20000;
 // after the user unmatches the last person there is no chat left, so the last screen comes this long after
 const ALL_UNMATCHED_END_MS = 3000;
 
-// the chat background moves for two 5-second loops, so it ends on the still picture.
+// how long the chat background moves before it rests on the still picture.
 // With reduce motion on, it does not move at all.
 const CHAT_MOTION_SECONDS = 10;
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const NO_SHARED_LINE = 'Here’s a question to start with.';
 // the sheet from the download button at the top right of the chat
@@ -121,12 +121,12 @@ export async function render(root, { go, isCurrent }) {
         // ⋯ : more options for this person (Unmatch)
         el('button', { class: 'more-btn', 'aria-label': `More options for ${p.name}`, onclick: () => chatMenu() }, lineIcon('more'))),
       thread, actions));
-    // the chat background moves for 10 seconds (two loops) each time the room opens, then stops on the still picture
+    // the chat background moves for a while each time the room opens, then stops on the still picture
     // the chat shows first, then its background art is drawn. Right after the surprise, the art turns into the
     // background only once that background is painted under it
     afterPaint(() => {
       if (!isCurrent()) { finishTogether?.(); return; }
-      drawMerged(bg, state.analysis, state.seed, p.analysis, personaSeed(p.id), 'background', { move: !reduceMotion(), seconds: CHAT_MOTION_SECONDS });
+      drawMerged(bg, state.analysis, state.seed, p.analysis, personaSeed(p.id), 'background', { move: !prefersLessMotion(), seconds: CHAT_MOTION_SECONDS });
       if (finishTogether) requestAnimationFrame(() => requestAnimationFrame(() => finishTogether()));
     });
 
@@ -174,7 +174,7 @@ export async function render(root, { go, isCurrent }) {
     const toEnd = (smooth = true) => thread.scrollTo({ top: thread.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
     const add = (node) => { thread.append(node); toEnd(); };
     const bubble = (who, text, kind) => el('div', { class: `bubble ${kind}` }, who ? el('span', { class: 'who' }, who) : null, text);
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calm = prefersLessMotion();
     // "{name} is typing…" with three round dots, like a real person writing
     const typing = (who, kind) => el('div', { class: `typing ${kind}`, role: 'status' },
       el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, `${who} is typing…`));

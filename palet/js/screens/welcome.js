@@ -17,6 +17,9 @@ export async function render(root, { go }) {
   const codeField = config.needsCode ? field('Access code', codeInput, 'Enter the code you were given.') : null;
 
   const start = async () => {
+    // the first check may have failed (offline for a moment), so ask again. Skipping a code the server wants
+    // would get every AI call refused later. A code field appears instead
+    if (!config.needsCode && (await getConfig()).needsCode) return go('welcome');
     if (config.needsCode) {
       const code = codeInput.value.trim();
       let ok = false;

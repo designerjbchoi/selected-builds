@@ -1,5 +1,6 @@
 // Matching. My code works out the similarity, not the AI.
 import { hashString, seededRandom, plainWords } from './util.js';
+import { capital } from './artWords.js';
 
 const MATCH_COUNT = 6;
 const MAX_SCORE = 3;
@@ -115,14 +116,10 @@ export function sharedKeywords(myAnalysis, persona, count = 2) {
     }
   }
   found.sort((a, b) => b.weak - a.weak || b.both - a.both || a.keyword.localeCompare(b.keyword));
-  const words = (keyword) => {
-    const text = plainWords(keyword);
-    return text[0].toUpperCase() + text.slice(1);
-  };
-  return found.slice(0, count).map((f) => words(f.keyword));
+  return found.slice(0, count).map((f) => capital(plainWords(f.keyword)));
 }
 
-// The strongest keyword both people share, for the icebreaker. A tie is broken by the two ids.
+// The strongest keyword both people share, for the icebreaker. A tie is broken by a hash of the persona's id.
 export function sharedTopic(myAnalysis, persona) {
   const shared = keywordsInBoth(myAnalysis, persona).map((k) => ({ category: k.category, keyword: k.keyword, score: Math.min(k.mine, k.theirs) }));
   if (!shared.length) {

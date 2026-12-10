@@ -7,13 +7,13 @@ I kept a log of 292 decisions while building Palet, and these shaped the product
 On Today's Palet, people see only a person's art, nickname, three hashtags, a similarity percentage and up to two keywords they share. Photos, profile details and the full journal open only after both people pick each other.
 
 - **Why a nickname:** it helps people remember someone, and it reveals far less than a photo.
-- **Evidence:** four of five testers said words first felt like less pressure. Photos still mattered once they appeared. Putting words first did not remove looks. It changed when they came in.
+- **Evidence:** four of five testers found meeting people through words first calmer than the apps they knew. One put it as "less pressure." Photos still mattered once they appeared. Putting words first did not remove looks. It changed when they came in.
 
 ## Six people a day
 
 Palet shows at most six people a day, one per screen. All six then appear together, so people can compare before confirming.
 
-- **Instead of:** an endless feed, or a grid of six still cards from the start. A grid invites ranking people side by side.
+- **Instead of:** an endless feed, or a grid of six still cards from the start. That grid invites ranking people side by side before reading anyone.
 - **Why:** when people swipe on gut feeling, 31 profiles feel as overwhelming as 91 (Thomas, Binder and Matthes, 2026). Six stays well below that and gives the day an end.
 - **Evidence:** choosing took about one to one and a half minutes for every tester. "Choosing from six people felt easy and calm" was one of the two highest ratings, at 4.6.
 
@@ -25,14 +25,14 @@ People see a similarity percentage, but cards come shuffled, with a note that be
 
 ## The AI reads. Code paints and matches.
 
-The model only labels writing with keywords. My code draws the art, scores similarity and finds the six people.
+For the art and the matching, the model only labels writing with keywords. My code draws the art, scores similarity and finds the six people.
 
 - **Instead of:** my first plan, where the AI chose the colors, shapes and speed of the art directly. I also turned down letting the AI return the similarity percentage, or using an image model for the art.
 - **Why:** the same input always gives the same result. Every picture and every match can be explained, and the art stays true to the person's words.
 
 ## A fixed list of 30 keywords, each backed by the user's words
 
-The model can use only 30 keywords, five in each of six categories. Each keyword must quote the user's own writing, and the server drops any keyword whose quote is not in the text. The journal is read three times at once, and only keywords that at least two readings agree on are kept.
+The model can use only 30 keywords, five in each of six categories. Each keyword must quote the user's own writing, and the server drops any keyword whose quote is not in the text. The journal is read three times at once, and only keywords that at least two readings agree on are kept (if none do, the most common one stays).
 
 - **Instead of:** six value scales combined with a weighted formula.
 - **Why:** one list drives the art, the matching and the shared keywords on each card, so any two people are compared the same way. The quotes let a user, or me, check every label.
@@ -55,7 +55,7 @@ Two people's art merges only after both agree to chat, and it becomes the backgr
 
 ## Fields I left out
 
-Palet does not ask for height, job, income, education, drinking, religion or sexual orientation. Show Me works both ways instead, and every gender gets the same profile layout.
+Palet does not ask for height, job, income, education, religion or sexual orientation. Show Me works both ways instead, and every gender gets the same profile layout.
 
 - **Why:** each removed field is one less way to judge someone before reading them. Leaving out sexual orientation also protects people who are not open about it.
 

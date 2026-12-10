@@ -61,7 +61,8 @@ tools/         serve_app.py, the local server
 vendor/        p5.js and its license
 icons/, manifest.webmanifest   home screen icons and app settings
 docs/          these design docs
-vercel.json, robots.txt   no-index headers and search rules
+vercel.json, robots.txt   no-index and security headers, search rules
+.vercelignore  keeps the local .env out of a Vercel upload
 .env.example   the empty key file to copy
 ```
 
@@ -78,7 +79,7 @@ vercel.json, robots.txt   no-index headers and search rules
 
 Similarity is plain arithmetic. For each category it is `1 - (sum of score differences) / (5 keywords x top score 3)`, with a missing keyword counted as 0. The six results are averaged. It measures how alike two journals read, not whether two people will get along. The app says this in the "What does this mean?" sheet.
 
-If nobody passes the dealbreakers, the prototype still shows the closest person, so every tester can finish the flow.
+If nobody passes the dealbreakers, the prototype still shows the closest person, so everyone can finish the flow.
 
 ## No build step
 
@@ -86,12 +87,13 @@ There is no framework, no bundler and no package install. The app is plain HTML,
 
 I chose this on purpose: every file can be read as it is, with nothing to compile, and anyone can run the app with one command. The cost is some repetition that a build step would remove.
 
-All server logic lives in `api/_palet.py`. Each other file in `api/` is a few lines that hand one address to it. Vercel does not publish files that start with an underscore. The local server uses the same module, and both read the prompts from `prompts/`, so an AI rule changes in one place.
+All server logic lives in `api/_palet.py`. Each other file in `api/` is a few lines that hand one address to it. Vercel does not turn files that start with an underscore into addresses, so `_palet.py` is shared code, not a route. The local server uses the same module, and both read the prompts from `prompts/`, so an AI rule changes in one place.
 
 ## Security and privacy boundaries
 
-- **AI key:** lives in a local `.env` file or in Vercel environment settings. The browser never sees it.
+- **AI key:** lives in a local `.env` file or in Vercel environment settings. The browser never sees it. `.vercelignore` keeps the local `.env` out of any upload.
 - **Local server:** refuses to serve hidden files and its own Python code.
-- **Smallest input:** only text reaches the model, and each job gets only what it needs. The opening line gets just the shared keyword, its category and its one-line meaning.
-- **Access code:** an optional `PALET_ACCESS_CODE` can gate the AI routes. The live prototype does not use one.
+- **Smallest input:** only text reaches the model, and each job gets only what it needs. The opening line gets just the shared keyword, its category and its one-line meaning. The server cuts each answer to 4,000 characters (1,500 for each answer the points card reads) and refuses a request over 64 KB without reading it, so one request cannot run up a big bill.
+- **Access code:** an optional `PALET_ACCESS_CODE` can gate the AI routes. After 60 wrong codes in an hour from one visitor, that visitor's checks are refused, so a guesser cannot lock out anyone else. The live prototype does not use one.
 - **Not indexed:** `vercel.json` and `robots.txt` ask search engines not to list the site.
+- **Browser limits:** `vercel.json` lets only this site use the camera, for the selfie, and turns off the microphone and location.

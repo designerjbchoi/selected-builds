@@ -20,7 +20,7 @@ I combined several sources, so I could check what people said against what they 
 - **App records:** each tester's journal, keywords, choices and chat.
 - **Ratings and interview:** a printed rating sheet and a recorded interview.
 
-I analyzed the interviews with six-phase reflexive thematic analysis (Braun and Clarke, 2021) and checked every theme against the recordings and app records. With five people, ratings are not statistics, so I read them next to what each person said. My severity scale for usability problems was high if it stopped someone, medium if it slowed them down and low if it was minor.
+I analyzed the interviews with six-phase thematic analysis (Braun and Clarke, 2021) and checked every theme against the recordings and app records. With five people, ratings are not statistics, so I read them next to what each person said. My severity scale for usability problems was high if it stopped someone, medium if it slowed them down and low if it was minor.
 
 **Privacy.** Testers used a nickname, and photos never left my phone. Only journal text and keywords went to the AI, with Groq's Zero Data Retention setting on. All recordings were deleted within three days, and only the anonymized analysis was kept.
 
@@ -50,11 +50,13 @@ No rating was below 3. Two scores did not match what the tester said. One tester
 
 ### Six themes
 
+The number after each theme is how many testers showed or spoke about it.
+
 - **Less pressure when words come first (4 of 5):** one tester said, "You feel like less pressure because you can just focus on what that person has to say." Photos still mattered once they appeared. Putting words first changed when looks came in. It did not remove them.
 - **Art and hashtags decide (5 of 5):** everyone who explained a choice mentioned the art or the hashtags. Nobody mentioned the similarity percentage. The app records agree. Two testers chose the highest percentage, and one chose one of two people tied at the top. The other two chose people below the top, one of them the lowest.
 - **A familiar gesture with a new meaning (3 of 5):** see the next section.
-- **The AI opener helps, but feels less genuine (5 of 5):** it removes the hard first line. Some found it less natural than a person's message, and one tester said it read as AI-written.
-- **Unease about AI reading private words (3 of the 4 who answered):** three of the four felt some unease, but nobody held back from writing. Everyone wrote the journal and both follow-ups.
+- **The AI opener helps, but feels less genuine (5 of 5):** all five talked about it. It removes the hard first line, but most also found it less natural than a person's message, and one tester said it read as AI-written.
+- **Mixed views on AI reading journals (4 of the 4 who answered):** three of the four felt some unease, but everyone still wrote the journal and both follow-ups.
 - **It suits creative people (2 of 5):** a strength at an art school, and also a sign of who the test reached.
 
 ## The failure: a familiar gesture with a new meaning
@@ -66,17 +68,17 @@ Choosing people on Today's Palet was the only task where anyone needed help. It 
 **What happened.**
 
 - Three of five testers stopped at the first artwork and asked me what to do.
-- Two of five tapped Not Now for all six people, then made their real choices on the final picks screen.
+- Two of five tapped Not Now for all six people, then made their real choices on the final picks screen, where all six appear together.
 - People glanced at the mix and moved on.
 - The mix gave away part of the merged-art surprise that comes later, when the chat opens.
 
 **Why.** On other apps, a swipe means choosing someone. One tester put it this way: "Maybe because we already know that the code of swipe right and left. So it's a different meaning in this app."
 
-**What I chose.** I considered keeping the gesture and adding a hint. I removed it instead, because the mix added little and spent part of the surprise. Today's Palet is now one calm screen per person:
+**What I chose.** Keeping the gesture and adding a hint was an option. I removed the gesture instead, because the mix added little and spent part of the surprise. Today's Palet is now one calm screen per person:
 
 - The artwork comes first, full width in a 4:5 card. It keeps moving, with a pause button, and opens full screen on tap.
 - Below it are the name, hashtags and similarity percentage.
-- A new box, "Found in your journal and {name}'s", shows up to two keywords the two people share.
+- A new box, such as "Found in your journal and Mateo's", shows up to two keywords the two people share.
 - Not Now and Ask to Match sit at the bottom, in the same place as on profiles.
 - There is no heart, swipe or mix. The two artworks never meet before the chat.
 

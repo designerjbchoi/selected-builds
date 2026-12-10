@@ -2,7 +2,7 @@
 
 Working prototypes I designed and built. I'm Junbae(JB) Choi, a London designer working across digital product design, UX/UI and brand.
 
-My work covers the product, the interface and the rules, then a working version that real people can test.
+My work covers the product, the interface and the logic behind them, then a working version that real people can test.
 
 - **Portfolio:** [designerjbchoi.github.io/portfolio](https://designerjbchoi.github.io/portfolio/)
 - **LinkedIn:** [linkedin.com/in/jb-choi](https://www.linkedin.com/in/jb-choi/)
@@ -15,11 +15,11 @@ A dating app prototype where **people meet through what they write**, and throug
 
 - **Result:** all five testers reached the first chat, and ease of use averaged 4.6 out of 5
 - **Role:** solo project. Research, product strategy, UX/UI design, brand, design system, AI and art rules, front-end and server, user testing
-- **Stack:** HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq
+- **Tools:** Figma, HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq, FLUX.2 Klein on Cloudflare Workers AI for sample profile photos, AI coding assistance
 - **Case study:** [designerjbchoi.github.io/portfolio/projects_html/palet.html](https://designerjbchoi.github.io/portfolio/projects_html/palet.html)
 - **Code and docs:** [palet/](palet/)
 - **Run it locally:** one Python command, no installs. See [palet/README.md](palet/README.md#run-it-locally)
 
 ## License
 
-The code is MIT licensed. Images, persona photos, persona writing and artwork in this repository are not licensed for reuse.
+My code is MIT licensed. p5.js in `palet/vendor/` keeps its own LGPL-2.1 license. Images, persona photos, persona writing and artwork in this repository are not licensed for reuse.

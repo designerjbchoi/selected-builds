@@ -1,6 +1,7 @@
 // The second match: people who chose you too. Now you can see their photos, profile and journal,
 // and ask as many of them to chat as you like, or no one.
 import { state, save } from '../state.js';
+import { prefersLessMotion } from '../util.js';
 import { el, page, button, wait, backIcon, nextIcon, similarLine } from '../ui.js';
 import { loadPersona } from '../personas.js';
 import { gallery, facts, artThumbButton, bigArtSheet, journalFold, journalPairs } from '../profileParts.js';
@@ -36,7 +37,7 @@ function pointsCard(persona) {
 }
 
 // a small box with their art (the same design as "Your art" on Today's Palet), in case the user
-// wonders what this person's art looked like. Tap it to see it larger. No mixing here, that was on Today's Palet
+// wonders what this person's art looked like. Tap it to see it larger. The two artworks stay apart until the chat
 function theirArt(persona) {
   return artThumbButton(`${persona.name}’s art`, persona.analysis, persona.id, () => bigArtSheet({
     title: `${persona.name}’s art`, sub: `Made from what ${persona.name} wrote.`, analysis: persona.analysis, seed: persona.id,
@@ -98,7 +99,7 @@ async function requestSent(root, person, isCurrent) {
   const screen = page({ className: 'request-sent', body: [el('div', { class: 'center' }, title, sub)] });
   screen.append(bird, brush);
   root.replaceChildren(screen);
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (prefersLessMotion()) {
     bird.remove();
     brush.remove();
     await wait(1500);

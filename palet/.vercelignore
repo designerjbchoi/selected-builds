@@ -1,0 +1,4 @@
+# never upload local keys. The key lives in the Vercel project settings
+.env
+.env.*
+!.env.example

@@ -81,6 +81,7 @@ Every artwork can be made again exactly.
 - **Seeds:** a user's seed is a hash (FNV-1a) of their journal questions and answers. A persona's seed is a hash of its id. The merged seed is `seedA XOR seedB`, which gives the same number in either order. The two people are also sorted before composing, so A + B and B + A produce the same picture.
 - **Random numbers:** the engine uses its own seeded generator (mulberry32) and its own noise function. It never calls p5's `random()` or `noise()`. p5 shares one noise table between sketches, so two artworks on one screen would disturb each other.
 - **Separate streams:** each part (each brush, the particles, the grain) gets its own random stream from `seed:part`. If I change the particles, the brushes stay exactly where they were.
+- **Checked:** during development, a test page (not in this repo) confirmed that the same input always gives the same pixels, and that merged art is the same in either order.
 - **No needless re-reading:** the app only runs the AI analysis again if the journal changed, so going back and forward cannot produce a new reading or a new picture.
 
 The AI reading itself can vary between runs. That is why the analysis uses three readings and keeps what most of them agree on (see [AI_PIPELINE.md](AI_PIPELINE.md)). Once the keywords are settled, the picture is fixed.
@@ -99,5 +100,5 @@ Most of this work came from testing on a real iPhone.
 
 - **Pause control:** art that keeps looping (Today's Palet, your own art, the large art view and the end of the merged-art reveal) has a round pause button. One tap pauses all moving art on the screen (WCAG success criterion 2.2.2).
 - **Reduced motion:** if the phone asks for less motion, looping art starts paused and the merged-art reveal jumps to the finished picture.
-- **Short by default:** most artworks move once for 5 seconds and then rest on the still image. The Nostalgic grain fades in and out instead of flickering.
+- **No flicker:** the Nostalgic grain fades in and out instead of flickering.
 - **Words for the picture:** the Today's Palet card and the large art view have `role="img"` and a name such as "Maya's artwork". A "What shapes my art?" sheet explains each part in plain words. It reads the keyword the art actually used, so it stays correct when scores tie.

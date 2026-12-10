@@ -1,6 +1,7 @@
 // Palet art (v9.1). Start reading here.
 //
-// The app only needs createArtwork and createMergedArtwork.
+// Most screens only need createArtwork and createMergedArtwork. The merged-art reveal (js/together.js)
+// also paints the parts one by one, so it takes them from the files below directly.
 //
 // The files, in the order a picture is made:
 //   rules.js      what each keyword does (only tables)
@@ -14,9 +15,7 @@
 //   scene.js      splits the picture into layers for the motion
 //   motion.js     one frame of the motion
 //   shared.js     small helpers
-export { SIZE, LOOP, FPS } from './rules.js';
+export { SIZE } from './rules.js';
 export { compose } from './picture.js';
-export { drawStill, PARTS } from './still.js';
-export { buildScene } from './scene.js';
-export { renderFrame } from './motion.js';
+export { drawStill } from './still.js';
 export { createArtwork, createMergedArtwork } from './artwork.js';

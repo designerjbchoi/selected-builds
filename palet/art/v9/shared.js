@@ -2,7 +2,7 @@
 // I don't use p5's random() or noise() here, so two sketches on one page don't mix up.
 import { hashString, seededRandom } from '../../js/util.js';
 
-export { hashString, seededRandom };
+export { seededRandom }; // motion.js takes it from here
 
 export const TAU = Math.PI * 2;
 export const CLOSE = 'close'; // same as p5's CLOSE

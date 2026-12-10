@@ -43,6 +43,7 @@ export function render(root, { go, isCurrent }) {
     class: `journal-box${onMain ? '' : ' short'}`,
     placeholder: onMain ? 'Write in your own words, just like a diary.' : 'Write in your own words. The more, the better.',
     value: onMain ? j.main : current.answer,
+    maxLength: 4000, // the server reads up to 4,000 characters of an answer, far more than any tester wrote
     'aria-label': 'Your answer',
   });
   // this line is empty until there is a warning to show (too short, or the AI could not be reached).

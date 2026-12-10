@@ -11,15 +11,15 @@ Five principles guided every screen. Each one shows up as a concrete rule:
 - **Words before faces:** photos and the full profile open only after both people pick each other.
 - **One person at a time:** Today's Palet shows one person per screen, up to six a day.
 - **Dark text on color:** text on any color fill is dark, never cream.
-- **Calm, not addictive:** six people a day gives the day an end. Motion is short, and anything that loops can be paused.
-- **Accessible by default:** WCAG 2.2 AA is the minimum, not a final check.
+- **Calm, not addictive:** six people a day gives the day an end. Motion is slow and gentle, and moving art on cards and profiles can be paused.
+- **Accessible by default:** WCAG 2.2 AA is the minimum for every screen.
 
 ## tokens.css
 
-Every brand color, font, size, space and radius is defined as a CSS variable in [`tokens.css`](../tokens.css). Its first rule reads: "Do not type values directly. Only use the variables in this file." Each color comes with its measured contrast ratios, so a reviewer can check a pair without a tool.
+Every brand color and font is defined as a CSS variable in [`tokens.css`](../tokens.css). Its first rule reads: "Do not type colors or fonts directly. Only use the variables in this file." Each color comes with its measured contrast ratios, so a reviewer can check a pair without a tool.
 
-- **Colors, fonts and weights:** `styles.css` takes them from the variables. Raw color values remain mostly for see-through overlays (rgb with alpha), the laptop phone frame and the light end screen.
-- **Sizes and spacing:** the type and layout values below are the px values the screens use in `styles.css`. Moving them onto the token scale is the next step.
+- **Colors and fonts:** `styles.css` takes them from the variables. Raw color values remain mostly for see-through overlays (rgb with alpha), the laptop phone frame and the light end screen.
+- **Sizes, spacing, corners and weights:** the values below are the ones the screens use, typed in `styles.css`.
 
 ## Colors
 
@@ -101,7 +101,7 @@ SC numbers are WCAG success criteria.
 ## Motion and pause rules
 
 - **Short one-shot motion.** The splash runs 4.1 seconds and can be skipped with a tap. The wait screen before "The feeling is mutual" runs 3.4 seconds.
-- **Anything that loops gets a pause button.** One tap pauses every moving artwork on the screen.
+- **Moving art on cards and profiles gets a pause button.** One tap pauses every moving artwork on the screen.
 - **Reduced motion is respected.** With the phone's reduce-motion setting on, art starts paused and wait screens show their final state. The request-sent bird is removed, leaving plain text, and the match celebration effects are skipped. Chat text appears at once instead of typing out.
 - **Light on the phone:** interface animations mostly use transform and opacity, which a phone can run smoothly.
 - **No flashing:** texture effects fade or shimmer gently, never flash (SC 2.3.1).

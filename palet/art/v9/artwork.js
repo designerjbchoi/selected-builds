@@ -31,7 +31,7 @@ export function createArtwork(container, analysis, seed, options) {
   return run(container, compose([analysis.categories], seed), options);
 }
 
-// mode 'background' puts paper color on top so the chat text is easy to read
+// mode 'background' puts a soft white veil on top so the chat text is easy to read
 export function createMergedArtwork(container, analysisA, analysisB, seed, options) {
   return run(container, compose([analysisA.categories, analysisB.categories], seed), options);
 }

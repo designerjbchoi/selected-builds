@@ -24,13 +24,7 @@ Before I kept a change, I checked four things:
 
 ## Measuring the AI
 
-I measured the model's output against the rules and changed the prompts until the numbers improved.
-
-- **One-word follow-ups:** questions that could be answered in one word went down to 0 in 20 tries after a prompt fix.
-
-The keyword spread and opening-line results are in [AI_PIPELINE.md](AI_PIPELINE.md).
-
-A test page also confirmed that the same input always gives the same pixels, and that merged art is the same in either order.
+I measured the model's output against the rules and changed the prompts until the numbers improved. For example, follow-up questions that could be answered in one word went down to 0 in 20 tries after a prompt fix. The keyword spread and opening-line results are in [AI_PIPELINE.md](AI_PIPELINE.md).
 
 ## Testing on a real iPhone
 

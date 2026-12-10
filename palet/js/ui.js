@@ -165,11 +165,11 @@ export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // The box the app lives in. Pop-ups go inside it, so on a laptop they stay inside the phone frame.
 export const phone = () => document.getElementById('phone');
 
-// Where the phone box is on the page, and how much it is shrunk to fit a small laptop window.
 // The size of a box as the app laid it out, before the laptop frame zooms it.
 // Art is drawn at this size, because the frame then zooms the drawing together with its box.
 export const layoutSize = (node) => ({ width: node.offsetWidth, height: node.offsetHeight });
 
+// Where the phone box is on the page, and how much it is shrunk to fit a small laptop window.
 export function phoneBox() {
   const rect = phone().getBoundingClientRect();
   return { rect, scale: rect.width / phone().offsetWidth || 1 };

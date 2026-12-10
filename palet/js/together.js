@@ -6,14 +6,14 @@
 //      particles (hobbies), each line (tastes), the paper grain, and at the end the art starts to move.
 //   3. When it is finished and moving: "Save to Photos" (or "Download Our Art", a still picture and a 10-second
 //      video) and "Start Chatting".
-//   4. "Start Chatting" lays the paper color over the art while the chat shows, so it turns into the chat background.
+//   4. "Start Chatting" lays a soft white veil over the art while the chat shows, so it turns into the chat background.
 // The parts are drawn with the same art code as everywhere else, so the last picture is exactly the merged art.
 import { compose, drawStill, SIZE } from '../art/v9/index.js';
 import { paintBrushes, paintAccents, PARTS, grainLayer } from '../art/v9/still.js';
 import { makeParticles, drawParticle } from '../art/v9/particles.js';
 import { BRUSH_BY_VALUE, PARTICLES_BY_HOBBY, GRAIN_BY_TASTE, MERGE } from '../art/v9/rules.js';
 import { traceBoth } from '../art/v9/field.js';
-import { mergeSeed } from './util.js';
+import { mergeSeed, prefersLessMotion } from './util.js';
 import { drawMergedLoop, motionToggle, removeSketch, releaseArt } from './art.js';
 import { el, button, wait, phone } from './ui.js';
 import { keepArtButton, saveLabel } from './keepArt.js';
@@ -226,7 +226,7 @@ export async function playTogether({ myAnalysis, mySeed, theirAnalysis, theirSee
   const me = pic.people.find((person) => JSON.stringify(person.categories) === mine) ?? pic.people[0];
   const them = pic.people.find((person) => person !== me);
   const steps = makeSteps(pic, me, them, theirName);
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = prefersLessMotion();
 
   const intro = el('p', { class: 'together-intro' }, `Your palette and ${theirName}’s palette become one`);
   const artBox = el('div', { class: 'together-art' });
@@ -348,9 +348,9 @@ export async function playTogether({ myAnalysis, mySeed, theirAnalysis, theirSee
     show(actions);
   });
 
-  // 5. the chat is built under the art first (chat.js), then finish() is called. The paper color comes over the art
+  // 5. the chat is built under the art first (chat.js), then finish() is called. The white veil comes over the art
   // and, at the same time, the art fades away to show the chat that is already there. Its background is the same
-  // art under the same paper color, so the art just seems to turn into the chat background while the chat appears
+  // art under the same white veil, so the art just seems to turn into the chat background while the chat appears
   hide(actions);
   moving.querySelector('.motion-toggle')?.remove();
   return async function finish() {

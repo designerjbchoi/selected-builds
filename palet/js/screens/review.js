@@ -95,7 +95,7 @@ export function render(root, { go, isCurrent }) {
         lines: ['That’s completely fine. Nobody is told, and you can stop here for today.'],
         cancel: 'Keep Looking',
         ok: 'Finish for Today',
-        onOk: () => go('end', { endReason: 'none' }),
+        onOk: () => go('end'),
       });
       return;
     }

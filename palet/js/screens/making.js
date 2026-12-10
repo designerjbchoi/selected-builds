@@ -161,8 +161,8 @@ export async function render(root, { go, isCurrent }) {
       // while this wait screen plays, the still pictures of everyone's art (and the user's) are drawn ahead,
       // so Today's Palet, the picks and the profiles show their art at once
       const people = [{ analysis: state.analysis, seed: state.seed }, ...matches.map((m) => ({ analysis: m.analysis, id: m.id }))];
-      // the user, the first person and the next one are waited for, and the first person's moving art and
-      // mix pictures are made too, so the first card moves at once. Each card then makes the next person's still picture
+      // the user, the first person and the next one are waited for, and the first person's moving art is made too,
+      // so the first card moves at once. Each card then makes the next person's still picture
       await Promise.all([wait(Math.max(0, MIN_MS - (Date.now() - started))),
         preloadStills(people.slice(0, 3)).then(() => { if (isCurrent()) prepareFirstCard(matches[0]); })]);
       if (isCurrent()) go('firstMatch');

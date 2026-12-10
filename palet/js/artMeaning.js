@@ -1,10 +1,10 @@
-// Says what shapes your art, with the same words the shared art uses when it is painted at a match (together.js).
+// Says what shapes your art, with the same words the merged art uses when it is painted at a match (together.js).
 // A small link under the hashtags on "Your art today" opens the list: which part of you made which part of the art.
 import { el, sheet } from './ui.js';
 import { sheetCloseButton } from './fullArt.js';
 import { makePlan } from '../art/v9/plan.js';
 import { BRUSH_BY_VALUE, PARTICLES_BY_HOBBY } from '../art/v9/rules.js';
-import { NATURE_WORDS, DAYS_WORDS, VALUE_WORDS, BRUSH_WORDS, HOBBY_WORDS, PARTICLE_WORDS, TASTE_WORDS, mainKeyword } from './artWords.js';
+import { NATURE_WORDS, DAYS_WORDS, VALUE_WORDS, BRUSH_WORDS, HOBBY_WORDS, PARTICLE_WORDS, TASTE_WORDS, capital, mainKeyword } from './artWords.js';
 
 // the words for each part, from the keywords the art really used (the art plan), so they always match the picture
 function parts(analysis) {
@@ -22,8 +22,8 @@ function parts(analysis) {
 
 export function artMeaning(analysis) {
   const p = parts(analysis);
-  const rows = [['Colors', `your ${p.nature} nature`], ['Flow', `your ${p.days} days`], [p.brush[0].toUpperCase() + p.brush.slice(1), `your ${p.value}`],
-    [p.specks[0].toUpperCase() + p.specks.slice(1), `your ${p.hobby}`], ['A line of color', `your ${p.taste} taste`]];
+  const rows = [['Colors', `your ${p.nature} nature`], ['Flow', `your ${p.days} days`], [capital(p.brush), `your ${p.value}`],
+    [capital(p.specks), `your ${p.hobby}`], ['A line of color', `your ${p.taste} taste`]];
   const open = () => {
     // it closes by tapping outside it, and also with a round X at its top right
     let close = null;

@@ -1,21 +1,17 @@
 // Draws the artworks with the finished art code in art/v9.
-// Most artworks move once for 5 seconds and then stop on the still picture.
-// The art on Today's Palet keeps moving (loop). A small button stops and starts it,
-// because anything that moves for more than 5 seconds must have a way to stop it (WCAG 2.2.2).
+// An artwork is either a still picture or keeps moving (loop), such as on Today's Palet and in the large art view.
+// A small button stops and starts moving art.
 import { createArtwork, createMergedArtwork } from '../art/v9/index.js';
 import { LOOP, FPS } from '../art/v9/rules.js';
-import { hashString, mergeSeed } from './util.js';
-
-// the size of a box as the app laid it out, before the laptop frame zooms it (the frame then zooms the art with it)
-const layoutSize = (node) => ({ width: node.offsetWidth, height: node.offsetHeight });
+import { hashString, mergeSeed, prefersLessMotion } from './util.js';
+import { layoutSize } from './ui.js';
 
 // sketches still running on this screen, so they can be removed when the screen changes
 let live = [];
 // the sketches that keep moving, so the stop button can stop and start all of them
 const looping = new Set();
 // people who ask their phone for less motion start with the art stopped
-const startsPaused = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let motionPaused = startsPaused();
+let motionPaused = prefersLessMotion();
 
 // runs every time the screen changes (also for the next person on Today's Palet).
 // A new screen's art always starts moving again, even if the last one was stopped.
@@ -23,7 +19,7 @@ export function clearArt() {
   live.forEach((sketch) => sketch.remove());
   live = [];
   looping.clear();
-  motionPaused = startsPaused();
+  motionPaused = prefersLessMotion();
 }
 
 // true while the user has stopped the moving art with the stop button
@@ -50,7 +46,7 @@ export function motionToggle() {
   button.type = 'button';
   button.className = 'motion-toggle';
   button.addEventListener('click', (event) => {
-    event.stopPropagation(); // so tapping it never counts as a tap or swipe on the card
+    event.stopPropagation(); // so tapping it never counts as a tap on the card
     setMotionPaused(!motionPaused);
   });
   drawToggle(button);
@@ -76,7 +72,7 @@ function bringBack(sketch) {
 
 export const personaSeed = (id) => hashString(id);
 
-// one person's artwork in a box. move = play the 5-second motion once.
+// one person's artwork in a box. move = play the motion once, then rest on the still picture.
 // loop = keep moving (it can be stopped with motionToggle)
 // held = make a moving art now but keep it still (and away from the stop button) until releaseArt(sketch).
 // density = how sharp the canvas is (leave it out to follow the screen)
@@ -160,10 +156,10 @@ function makeStill(analysis, seed) {
 // draws the still pictures of these people ahead of time, one at a time with a short break in between,
 // so the wait screen keeps moving. people: [{ analysis, id }] (or { analysis, seed } for the user)
 export function preloadStills(people) {
-  const todo = people.filter((x) => x && x.analysis && !stills.has(String(x.seed ?? x.id)));
+  const queue = people.filter((x) => x && x.analysis && !stills.has(String(x.seed ?? x.id)));
   return new Promise((done) => {
     const next = () => {
-      const one = todo.shift();
+      const one = queue.shift();
       if (!one) { done(); return; }
       try { makeStill(one.analysis, one.seed ?? one.id); } catch { /* it is drawn later, when it is shown */ }
       setTimeout(next, 30);
