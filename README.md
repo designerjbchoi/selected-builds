@@ -16,6 +16,7 @@ A dating app prototype where **people meet through what they write**, and throug
 - **Result:** all five testers reached the first chat, and ease of use averaged 4.6 out of 5
 - **Role:** solo project. Research, product strategy, UX/UI design, brand, design system, AI and art rules, front-end and server, user testing
 - **Tools:** Figma, HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq, FLUX.2 Klein on Cloudflare Workers AI for sample profile photos, AI coding assistance
+- **Live prototype:** [palet-omega.vercel.app](https://palet-omega.vercel.app), best on a phone
 - **Case study:** [designerjbchoi.github.io/portfolio/projects_html/palet.html](https://designerjbchoi.github.io/portfolio/projects_html/palet.html)
 - **Code and docs:** [palet/](palet/)
 - **Run it locally:** one Python command, no installs. See [palet/README.md](palet/README.md#run-it-locally)

@@ -6,6 +6,7 @@ A dating app prototype where people meet through what they write, and through ar
 - **Context:** MSc Creative Computing thesis, University of the Arts London, 2026
 - **Tools:** Figma, HTML, CSS, JavaScript, p5.js, Python on Vercel, gpt-oss-120b on Groq, FLUX.2 Klein on Cloudflare Workers AI for sample profile photos, AI coding assistance
 - **Result:** all five testers reached the first chat. Ease of use averaged 4.6 out of 5, and no rating was below 3.
+- **Live prototype:** [palet-omega.vercel.app](https://palet-omega.vercel.app), best on a phone
 - **Case study:** [designerjbchoi.github.io/portfolio/projects_html/palet.html](https://designerjbchoi.github.io/portfolio/projects_html/palet.html)
 
 ![Six Palet screens: the journal, your art, Today's Palet, a profile, the merged art and the first chat](docs/images/flow.jpg)
@@ -45,7 +46,7 @@ The full thesis is available on request.
 
 ## Run it locally
 
-From this folder:
+To try it without installing anything, open the [live prototype](https://palet-omega.vercel.app). To run it on your own computer, from this folder:
 
 ```
 python3 tools/serve_app.py

@@ -2,3 +2,8 @@
 .env
 .env.*
 !.env.example
+
+# GitHub only: the local server, the docs and the README are not part of the live app
+tools/
+docs/
+README.md
