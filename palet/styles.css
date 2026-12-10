@@ -843,6 +843,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 
 /* the last screen of the prototype (finalScreen.js): warm paper like the art's paper, the three brand colors washing in
    from the corners, the logo, a thank-you and Reset. Colors as on the splash's last moment: 6:1 or more for the words */
+.final-end:focus { outline: none; } /* it takes the focus only so an Enter does not press Reset (finalScreen.js) */
 .final-end { position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
   padding: 96px 28px 40px; text-align: center; overflow: hidden; background: var(--brand-text); }
 .final-end > * { position: relative; z-index: 1; }

@@ -17,7 +17,7 @@ export function finishPrototype() {
 export function showFinalScreen() {
   if (document.querySelector('.final-end')) return;
   const reset = button('Reset', resetParticipant);
-  const node = el('div', { class: 'final-end', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'final-end-title' },
+  const node = el('div', { class: 'final-end', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'final-end-title', tabIndex: -1 },
     // soft washes of the three brand colors coming in from the corners
     el('span', { class: 'wash w1', 'aria-hidden': 'true' }), el('span', { class: 'wash w2', 'aria-hidden': 'true' }),
     el('span', { class: 'wash w3', 'aria-hidden': 'true' }),
@@ -27,5 +27,7 @@ export function showFinalScreen() {
       el('p', {}, 'That’s the end of the Palet demo.')),
     reset);
   phone().append(node);
-  reset.focus();
+  // the screen itself takes the focus, not Reset: it can open while the user is typing in the chat, and an Enter
+  // meant for a message pressed Reset and cleared everything. Tab still reaches Reset
+  node.focus();
 }
