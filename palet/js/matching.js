@@ -83,15 +83,25 @@ function shuffle(list, seed) {
   return copy;
 }
 
-export function findMatches(profile, filters, myAnalysis, personas, seed) {
-  const open = personas.filter((p) => showMeBothWays(profile, filters, p));
-  const rank = (list) => list
+// Most similar first. Preferences that are not dealbreakers only break ties, then a hash of the id keeps the order fixed.
+function rankBySimilarity(list, filters, myAnalysis) {
+  return list
     .map((p) => ({ p, sim: similarity(myAnalysis, p.analysis), fit: preferenceFit(filters, p) }))
-    .sort((a, b) => b.sim - a.sim || b.fit - a.fit || hashString(a.p.id) - hashString(b.p.id));
-  let chosen = rank(open.filter((p) => passesDealbreakers(filters, p))).slice(0, MATCH_COUNT);
-  // If nobody passes the dealbreakers, the prototype still shows the closest person who passes Show Me both ways.
-  if (!chosen.length) chosen = rank(open).slice(0, 1);
-  return shuffle(chosen.map(({ p }) => publicCard(p, myAnalysis)), seed);
+    .sort((a, b) => b.sim - a.sim || b.fit - a.fit || hashString(a.p.id) - hashString(b.p.id))
+    .map(({ p }) => p);
+}
+
+export function findMatches(profile, filters, myAnalysis, personas, seed) {
+  // 1. Show Me, both ways
+  const open = personas.filter((p) => showMeBothWays(profile, filters, p));
+  // 2. dealbreakers leave people out
+  const allowed = open.filter((p) => passesDealbreakers(filters, p));
+  // 3 and 4. the six most similar, or the closest one if none pass step 2
+  const chosen = allowed.length
+    ? rankBySimilarity(allowed, filters, myAnalysis).slice(0, MATCH_COUNT)
+    : rankBySimilarity(open, filters, myAnalysis).slice(0, 1);
+  // 5. shuffled, so the first card is not simply the top score
+  return shuffle(chosen.map((p) => publicCard(p, myAnalysis)), seed);
 }
 
 // every keyword that is in both journals, in the same order as my keywords: its category, and both scores

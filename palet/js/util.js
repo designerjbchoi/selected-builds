@@ -1,4 +1,4 @@
-// Turns text into a number. The same text always gives the same number (FNV-1a).
+// Text to a number: the same text always gives the same number (FNV-1a).
 // Math.random is not used, so every result can be made again.
 export function hashString(text) {
   let hash = 2166136261;

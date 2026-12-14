@@ -23,4 +23,4 @@ A dating app prototype where **people meet through what they write**, and throug
 
 ## License
 
-© 2026 Junbae(JB) Choi. All rights reserved. The code, images, persona photos, persona writing and artwork may not be copied or reused without my written permission. p5.js in `palet/vendor/` keeps its own LGPL-2.1 license.
+© 2026 Junbae(JB) Choi. All rights reserved. See [LICENSE](LICENSE).
