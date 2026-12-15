@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FaceMate calibration</title>
+  <script src="https://unpkg.com/ml5@1.5.1/dist/ml5.min.js" defer></script>
+  <style>body { font: 15px/1.5 system-ui, sans-serif; margin: 32px; max-width: 760px; } pre { background: #f2f4f8; padding: 16px; white-space: pre-wrap; }</style>
+</head>
+<body>
+  <h1>FaceMate calibration</h1>
+  <p>Pick a folder of portraits. Name them <code>person-1.jpg</code>, <code>person-2.jpg</code>
+    so photos of the same person share a name. The tool checks how often the same person scores
+    higher than two strangers, and that tilted, cropped and smaller copies of a photo still score high.</p>
+  <input id="photos" type="file" accept="image/*" multiple>
+  <pre id="out">Waiting for photos.</pre>
+  <script type="module">
+    import { compareFaces } from "../js/score.js";
+    import { readFaces } from "../js/face.js";
+    const readFace = async (source) => (await readFaces(source))[0];
+
+    const out = document.querySelector("#out");
+    const log = (line) => { out.textContent += `\n${line}`; };
+    const median = (v) => { const s = [...v].sort((a, b) => a - b); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2; };
+    const stats = (v) => `median ${median(v)}, min ${Math.min(...v)}, max ${Math.max(...v)} (n=${v.length})`;
+    const personOf = (name) => name.replace(/-\d+\.\w+$/, "");
+
+    // Share of (same person, strangers) pairings where the same person scores higher.
+    function accuracy(same, strangers) {
+      let wins = 0;
+      for (const s of same) for (const d of strangers) wins += s > d ? 1 : s === d ? 0.5 : 0;
+      return wins / (same.length * strangers.length);
+    }
+
+    // Same photo, changed: turned 12 degrees, cropped closer, or a third of the size.
+    const VARIANTS = {
+      tilted: (img, c, x) => { c.width = img.width; c.height = img.height; x.translate(c.width / 2, c.height / 2); x.rotate(0.21); x.drawImage(img, -img.width / 2, -img.height / 2); },
+      cropped: (img, c, x) => { c.width = img.width * 0.8; c.height = img.height * 0.8; x.drawImage(img, -img.width * 0.1, -img.height * 0.08); },
+      smaller: (img, c, x) => { c.width = img.width / 3; c.height = img.height / 3; x.drawImage(img, 0, 0, c.width, c.height); },
+    };
+
+    async function variant(file, draw) {
+      const img = await createImageBitmap(file);
+      const canvas = document.createElement("canvas");
+      draw(img, canvas, canvas.getContext("2d"));
+      return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+    }
+
+    document.querySelector("#photos").addEventListener("change", async (e) => {
+      const files = [...e.target.files];
+      out.textContent = `Reading ${files.length} photos…`;
+      const faces = [];
+      for (const file of files) {
+        try { faces.push({ file, person: personOf(file.name), face: await readFace(file) }); }
+        catch (error) { log(`skipped ${file.name}: ${error.message}`); }
+      }
+      const pairs = faces.flatMap((a, i) => faces.slice(i + 1).map((b) => [a, b]));
+      const strangers = pairs.filter(([a, b]) => a.person !== b.person);
+      log(`${faces.length} faces of ${new Set(faces.map((f) => f.person)).size} people`);
+
+      const total = ([a, b]) => compareFaces(a.face.points, b.face.points).total;
+      const strangerScores = strangers.map(total);
+      log(`different people: ${stats(strangerScores)}`);
+      const sameScores = pairs.filter(([a, b]) => a.person === b.person).map(total);
+      if (sameScores.length) {
+        log(`same person, other photo: ${stats(sameScores)}`);
+        log(`accuracy: the same person scores higher than strangers ${(100 * accuracy(sameScores, strangerScores)).toFixed(1)}% of the time`);
+      }
+
+      for (const [name, draw] of Object.entries(VARIANTS)) {
+        const results = [];
+        for (const { file, face } of faces) {
+          try { results.push({ file: file.name, score: compareFaces(face.points, (await readFace(await variant(file, draw))).points).total }); }
+          catch (error) { log(`${name} ${file.name}: ${error.message}`); }
+        }
+        const weakest = [...results].sort((a, b) => a.score - b.score).slice(0, 3).map((r) => `${r.file} ${r.score}`);
+        log(`same photo, ${name}: ${stats(results.map((r) => r.score))}. Lowest: ${weakest.join(", ")}`);
+      }
+      document.body.dataset.done = "true";
+    });
+  </script>
+</body>
+</html>

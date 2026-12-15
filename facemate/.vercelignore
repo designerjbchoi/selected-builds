@@ -1,0 +1,4 @@
+# GitHub only: the calibration tool, the docs and the README are not part of the live app
+tools/
+docs/
+README.md

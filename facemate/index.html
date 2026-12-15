@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceMate</title>
+  <meta name="description" content="Compare two faces, part by part, right in your browser. Photos never leave your device.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=8e578b30">
+  <link rel="stylesheet" href="css/circles.css?v=47f1a822">
+  <script src="https://unpkg.com/ml5@1.5.1/dist/ml5.min.js" integrity="sha384-yitDmB95UUgzHk1v/l+YmRDC38SZTdbF2ZCkMQpgb05FpirTLYAXXw8SyzaJc/Ov" crossorigin="anonymous" defer></script>
+  <script src="js/app.js?v=227d63d8" type="module"></script>
+  <!-- Hide the opening screen until its dots have gathered, so the logo doesn't flash first.
+       Skipped for reduced motion. A timer shows it anyway if the animation never runs. -->
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro-wait");
+      setTimeout(() => document.documentElement.classList.remove("intro-wait"), 4000);
+    }
+  </script>
+</head>
+<body>
+  <!-- Icons, drawn once and reused. Their ids start with "icon-" so none clashes with a page part
+       such as the camera dialog. -->
+  <svg hidden>
+    <symbol id="icon-heart" viewBox="-12 -12 24 22"><path d="M0 7C-14-3-7-16 0-8 7-16 14-3 0 7Z"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-9 9"/></symbol>
+  </svg>
+  <main>
+    <button class="back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <section id="intro" class="screen">
+      <canvas class="splash" aria-hidden="true"></canvas>
+      <h1><img class="logo" src="assets/facemate-logo.png" width="753" height="142" alt="FaceMate"></h1>
+      <p class="lead"><span class="sentence">Couples, friends, family, anyone special.</span> <span class="sentence"><mark>Curious how much your faces match?</mark></span></p>
+      <button class="pill" type="button" data-go="you" data-reset="you them">Let's Find Out</button>
+    </section>
+
+    <section id="you" class="screen step" data-slot="you" hidden>
+      <div class="pair" role="img" aria-label="Step 1 of 2"><span class="slot waiting"></span><svg class="pair-heart" aria-hidden="true"><use href="#icon-heart"/></svg><span class="slot"></span></div>
+      <h2 class="step-title" tabindex="-1"><span class="solo-title">First, your face</span><span class="both-title">Now, both of you</span></h2>
+      <input class="visually-hidden" id="photo-you" type="file" accept="image/*">
+      <label class="frame" for="photo-you"><span class="placeholder" aria-hidden="true">+</span></label>
+      <span class="frame wide" aria-hidden="true"></span>
+      <p class="status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="pill" type="button" data-next hidden>Next</button>
+        <p class="redo">Use a different photo?</p>
+        <button class="pill" type="button" data-camera hidden><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Take a Selfie</span></button>
+        <label class="pill pill-outline" for="photo-you"><svg class="icon" aria-hidden="true"><use href="#icon-photo"/></svg><span>Choose a Photo</span></label>
+        <button class="text-button together" type="button" data-together hidden>Both here? Take a selfie together!</button>
+      </div>
+    </section>
+
+    <section id="them" class="screen step" data-slot="them" hidden>
+      <div class="pair" role="img" aria-label="Step 2 of 2"><span class="slot"></span><svg class="pair-heart" aria-hidden="true"><use href="#icon-heart"/></svg><span class="slot waiting"></span></div>
+      <h2 class="step-title" tabindex="-1">Now, their face</h2>
+      <input class="visually-hidden" id="photo-them" type="file" accept="image/*">
+      <label class="frame" for="photo-them"><span class="placeholder" aria-hidden="true">+</span></label>
+      <p class="status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="pill" type="button" data-next hidden>Reveal the Score</button>
+        <p class="redo">Use a different photo?</p>
+        <button class="pill" type="button" data-camera hidden><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Take a Selfie</span></button>
+        <label class="pill pill-outline" for="photo-them"><svg class="icon" aria-hidden="true"><use href="#icon-photo"/></svg><span>Choose a Photo</span></label>
+      </div>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <div class="faces"><svg class="pair-heart" aria-hidden="true"><use href="#icon-heart"/></svg><button class="share" type="button" aria-label="Share as a picture"><svg aria-hidden="true"><use href="#icon-share"/></svg></button></div>
+      <h2 class="score" tabindex="-1"><span class="score-value">0%</span> <span class="score-label"></span></h2>
+      <ul class="bars" aria-label="Similarity by part"></ul>
+      <p class="summary"></p>
+      <div class="actions">
+        <button class="pill" type="button" data-go="insight">See What It Means</button>
+        <button class="pill pill-rose" type="button" data-go="them" data-reset="them">Try Someone Else</button>
+        <button class="pill pill-outline" type="button" data-go="intro" data-reset="you them">Start Over</button>
+      </div>
+      <p class="note"><span class="note-tag">Just for fun</span> <span class="sentence">Faces are the trailer, not the movie.</span></p>
+    </section>
+
+    <section id="insight" class="screen" hidden>
+      <h2 class="step-title" tabindex="-1">What it means</h2>
+      <div class="card card-lime">
+        <p class="card-tag">Compared with strangers</p>
+        <p class="rarity"><span class="rarity-value"></span> in 100</p>
+        <p>of the stranger pairs in our tests scored lower than you two.</p>
+        <p class="tier-message"></p>
+      </div>
+      <div class="card card-rose">
+        <p class="card-tag">Most alike</p>
+        <p class="part-name"></p>
+        <p class="part-text"></p>
+      </div>
+      <div class="who">
+        <p class="who-question" id="who-label">So, what are you two?</p>
+        <div class="chips" role="group" aria-labelledby="who-label">
+          <button class="chip" type="button" aria-pressed="false" data-who="couple">Couple</button>
+          <button class="chip" type="button" aria-pressed="false" data-who="friends">Friends</button>
+          <button class="chip" type="button" aria-pressed="false" data-who="family">Family</button>
+        </div>
+        <div class="card research" aria-live="polite"></div>
+      </div>
+      <details class="how">
+        <summary>How it works</summary>
+        <ol>
+          <li>We map 468 points per face, right on your device.</li>
+          <li>Both faces get turned straight and sized the same, so a head tilt or a zoom won't fool it.</li>
+          <li>We compare six parts. 50 is as different as two strangers, and 100 is identical.</li>
+          <li>Even the same face scores about 88 in two photos. Blame the lighting.</li>
+        </ol>
+      </details>
+      <div class="actions">
+        <button class="pill" type="button" data-go="result">Back to the Score</button>
+        <button class="pill pill-rose" type="button" data-go="them" data-reset="them">Try Someone Else</button>
+        <button class="pill pill-outline" type="button" data-go="intro" data-reset="you them">Start Over</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="camera" aria-label="Camera" tabindex="-1">
+    <div class="viewfinder">
+      <video playsinline muted></video>
+      <div class="guide" aria-hidden="true">
+        <span class="oval"><span class="face-tag" hidden></span></span>
+        <span class="oval"><span class="face-tag" hidden></span></span>
+      </div>
+    </div>
+    <p class="camera-hint" aria-live="polite"></p>
+    <form class="dialog-actions" method="dialog">
+      <button class="pill pill-rose">Cancel</button>
+      <button class="pill" type="button" id="shutter">Take Photo</button>
+    </form>
+  </dialog>
+  <dialog id="share-preview" aria-label="Your share card" tabindex="-1">
+    <img class="card-preview" src="data:," alt="Your FaceMate card: both photos, the score and the closest part.">
+    <form class="dialog-actions" method="dialog">
+      <button class="pill pill-rose">Cancel</button>
+      <button class="pill" type="button" id="share-send">Share</button>
+    </form>
+    <p class="share-hint">Sized for Instagram Stories and TikTok.</p>
+  </dialog>
+
+  <footer><span class="sentence"><svg class="mini-heart" aria-hidden="true"><use href="#icon-heart"/></svg>Your photos stay on your device.</span> <span class="sentence">Nothing gets uploaded.<svg class="mini-heart" aria-hidden="true"><use href="#icon-heart"/></svg></span></footer>
+</body>
+</html>
