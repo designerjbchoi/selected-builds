@@ -6,8 +6,13 @@ A web app that compares two faces part by part and gives a playful similarity sc
 - **Context:** one of the projects in MSc Creative Computing 2025/26, University of the Arts London. I later rebuilt it from the prototype into Final Product v1.0
 - **Tools:** Figma, HTML, CSS, JavaScript, ml5.js face landmarks, Python for the tests, AI coding assistance
 - **Result:** a fairness fix made the score treat face groups alike. In a test with 1,206 faces from seven groups, the gap between groups fell from 7.7 points to 2.7. No photo is uploaded.
+- **Live app:** [facemate-jb.vercel.app](https://facemate-jb.vercel.app), best on a phone
 
 ![Seven FaceMate screens on a phone: the opening, your face, their face, the score, the share card, what the score means and the camera for two](docs/images/screens.jpg)
+
+<img src="docs/images/qr.png" alt="QR code that opens the live FaceMate app" width="140">
+
+Scan to open it on your phone.
 
 ## Why
 
@@ -53,7 +58,7 @@ To check the score with your own portraits, open [tools/calibrate.html](tools/ca
 
 ## Run it locally
 
-To run it on your own computer, from this folder:
+To try it without installing anything, open the [live app](https://facemate-jb.vercel.app). To run it on your own computer, from this folder:
 
 ```
 python3 -m http.server 8000

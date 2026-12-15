@@ -1,6 +1,6 @@
 # Selected builds
 
-Working prototypes I designed and built. I'm Junbae(JB) Choi, a London designer working across digital product design, UX/UI and brand.
+Working products and prototypes I designed and built. I'm Junbae(JB) Choi, a London designer working across digital product design, UX/UI and brand.
 
 My work covers the product, the interface and the logic behind them, then a working version that real people can test.
 
@@ -20,6 +20,19 @@ A dating app prototype where **people meet through what they write**, and throug
 - **Case study:** [designerjbchoi.github.io/portfolio/projects_html/palet.html](https://designerjbchoi.github.io/portfolio/projects_html/palet.html)
 - **Code and docs:** [palet/](palet/). Start with [Where to look](palet/README.md#where-to-look)
 - **Run it locally:** one Python command, no installs. See [palet/README.md](palet/README.md#run-it-locally)
+
+## FaceMate
+
+![Seven FaceMate screens on a phone: the opening, your face, their face, the score, the share card, what the score means and the camera for two](facemate/docs/images/screens.jpg)
+
+A web app that compares two faces part by part and gives a playful similarity score. **Everything runs in the browser**, so photos never leave the phone.
+
+- **Result:** a fairness fix made the score treat face groups alike. In a test with 1,206 faces from seven groups, the gap between groups fell from 7.7 points to 2.7.
+- **Role:** solo project. Concept, UX/UI design, brand, motion, the scoring method, fairness testing, front-end
+- **Tools:** Figma, HTML, CSS, JavaScript, ml5.js face landmarks, Python for the tests, AI coding assistance
+- **Live app:** [facemate-jb.vercel.app](https://facemate-jb.vercel.app), best on a phone
+- **Code and docs:** [facemate/](facemate/). Start with [Where to look](facemate/README.md#where-to-look)
+- **Run it locally:** one Python command, no installs. See [facemate/README.md](facemate/README.md#run-it-locally)
 
 ## License
 
