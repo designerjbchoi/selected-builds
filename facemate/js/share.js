@@ -2,7 +2,7 @@
 // TikTok size). It then goes to the phone's share sheet. Nothing is uploaded.
 // Words and photos sit around the middle, about y 110 to 1740 for a two-line punchline. A longer
 // punchline keeps every gap and grows the block up and down by half a line each.
-import { faceThumb } from "./face.js?v=ac016bd9";
+import { faceThumb } from "./face.js?v=3c412170";
 
 const [W, H] = [1080, 1920];
 const TEXT_WIDTH = 800; // the widest a line of words may run, 140px in from each side
@@ -40,7 +40,7 @@ const CIRCLES = [
 const DOTS = [
   [818, 1892, 8.4], [37, 1164, 10.1], [54, 37, 5.4], [1038, 720, 7.9], [999, 1216, 8.5], [436, 1846, 10.7],
   [1018, 954, 10.9], [114, 1451, 7.3], [1048, 443, 8.3], [921, 1494, 5.7], [886, 28, 9], [897, 778, 5.6],
-  [29, 367, 5.9], [26, 605, 7.2], [124, 1258, 5.8], [19, 1625, 10], [1023, 1394, 11.8], [111, 898, 8.7],
+  [29, 367, 5.9], [26, 605, 7.2], [73, 1290, 5.8], [19, 1625, 10], [1023, 1394, 11.8], [111, 898, 8.7],
   [171, 90, 11.8], [977, 164, 7.2], [1027, 32, 6.6], [145, 1868, 5.7], [1034, 1864, 5.7], [171, 783, 5.1],
 ];
 // Each lime or rose circle's shade: its brand color as is, or part of the way toward white (lighter) or the
@@ -48,27 +48,30 @@ const DOTS = [
 const TONES = [[0, "white"], [0.3, "white"], [0.25, "bg"], [0.45, "white"], [0.45, "bg"], [0.15, "white"]];
 const HEART = new Path2D("M0 7C-14-3-7-16 0-8 7-16 14-3 0 7Z");
 
-// The punchline in as few lines as fit, broken as evenly as possible. A break after a sentence counts
-// as 60px narrower, so a sentence ends its line whenever the lines stay about even.
+// The punchline in as few lines as fit, read in phrases. Every way to break it is tried (a dozen or so
+// words, so a few hundred at most) and scored by its widest line, lower is better. A break after a sentence
+// counts 180px off and one after a comma 100px, so lines end where the reader pauses. A line under 55% of the
+// widest counts the shortfall on top, so no phrase is left on its own.
+const PAUSE = { stop: 180, comma: 100 }, SHORT_LINE = 0.55;
 function splitLines(ctx, line) {
   const words = line.split(" ");
   const width = (from, to) => ctx.measureText(words.slice(from, to).join(" ")).width;
-  for (let count = 1; count < words.length; count++) {
-    // best[i][k]: the narrowest way to set the words from i on in k lines, as [widest line, breaks].
-    const best = (i, k, memo = {}) => {
-      if (k === 1) return [width(i, words.length), []];
-      let pick = [Infinity, []];
-      for (let j = i + 1; j <= words.length - k + 1; j++) {
-        const [rest, breaks] = memo[j + "," + (k - 1)] ??= best(j, k - 1, memo);
-        const cost = Math.max(width(i, j), rest) - (/[.!?:]$/.test(words[j - 1]) ? 60 : 0);
-        if (cost < pick[0]) pick = [Math.max(width(i, j), rest), [j, ...breaks]];
-      }
-      return pick;
-    };
-    const [widest, breaks] = best(0, count);
-    if (widest <= TEXT_WIDTH) return [0, ...breaks].map((from, i, all) => words.slice(from, all[i + 1]).join(" "));
+  const pause = (word) => (/[.!?:]$/.test(word) ? PAUSE.stop : word.endsWith(",") ? PAUSE.comma : 0);
+  // Every way to set the words from `from` on in k lines, as the word each line starts with.
+  const ways = (from, k) => (k === 1 ? [[from]] : Array.from({ length: words.length - k + 1 - from }, (_, n) => from + 1 + n)
+    .flatMap((next) => ways(next, k - 1).map((rest) => [from, ...rest])));
+  for (let count = 1; ; count++) {
+    let pick, low = Infinity;
+    for (const starts of ways(0, count)) {
+      const widths = starts.map((from, i) => width(from, starts[i + 1]));
+      const widest = Math.max(...widths);
+      if (widest > TEXT_WIDTH && count < words.length) continue;
+      const score = widest + widths.reduce((sum, w) => sum + Math.max(0, SHORT_LINE * widest - w), 0)
+        - starts.slice(1).reduce((sum, from) => sum + pause(words[from - 1]), 0);
+      if (score < low) [pick, low] = [starts, score];
+    }
+    if (pick) return pick.map((from, i) => words.slice(from, pick[i + 1]).join(" "));
   }
-  return words;
 }
 
 // faces: the two read faces. score: "79%". verdict: "Strikingly alike!". line: the punchline.

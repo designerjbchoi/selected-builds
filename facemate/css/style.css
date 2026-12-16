@@ -335,7 +335,7 @@ mark,
 
 #them .status { --tilt: 1.5deg; }
 
-.step[data-state^="ready"] .status { color: var(--ink-strong); font-size: var(--text-lead); font-weight: 700; }
+.step[data-state^="ready"] .status { color: var(--ink-strong); font-size: var(--text-lead); font-weight: 600; }
 
 .status[data-tone="error"],
 .camera-hint[data-tone="error"] { color: var(--error); font-weight: 600; }
@@ -429,7 +429,9 @@ dialog::backdrop { background: color-mix(in srgb, var(--ink-strong) 55%, transpa
 /* Mirrored, like a phone's front camera. The photo is flipped and cut the same way.
    The view keeps the camera's full 16:9 width, alone or together. Both windows are
    the same size, and two people have room side by side. */
-.viewfinder video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transform: scaleX(-1); }
+.viewfinder video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transform: scaleX(-1); opacity: 0; }
+/* Hidden at once while the camera's picture settles (camera.js), then faded in. */
+.viewfinder video.live { opacity: 1; transition: opacity 0.2s ease-out; }
 
 /* Oval guides show where the faces should go. */
 .guide { position: absolute; inset: 12% 0; display: flex; justify-content: center; gap: 8%; pointer-events: none; }

@@ -1,10 +1,10 @@
 import { chinTilt, compareFaces, FAIR_TILT_GAP, isMouthOpen, LABELS, strangerShare } from "./score.js?v=fb9b21e3";
-import { FaceError, faceThumb, loadModel, loadPhoto, photoPoints, readFaces, thumbPoints } from "./face.js?v=ac016bd9";
-import { CameraError, closeCamera, hasCamera, takePhoto } from "./camera.js?v=3edb4051";
-import { calm, celebrate, flyInto, hug, HUG_APART_MS, playIntro, pop, scan, SCAN_SIZE, slap, wait } from "./motion.js?v=307b993f";
+import { FaceError, faceThumb, loadModel, loadPhoto, photoPoints, readFaces, thumbPoints } from "./face.js?v=3c412170";
+import { CameraError, closeCamera, hasCamera, takePhoto } from "./camera.js?v=11a43d35";
+import { calm, celebrate, flyInto, hug, HUG_APART_MS, playIntro, pop, scan, SCAN_SIZE, slap, wait } from "./motion.js?v=173688ee";
 import { writeSentences } from "./text.js?v=2e1f6d5f";
 import { load, packFace, save, unpackFace } from "./session.js?v=5251ea9b";
-import { canShareFile, makeCard, shareCard } from "./share.js?v=4cfbcb85";
+import { canShareFile, makeCard, shareCard } from "./share.js?v=8508ff3e";
 import { ABOUT_THE_SCORE, BAND_STARTS, LINES, MESSAGES, partText, RARITY_LINES, SHARE_LINES, TAGS } from "./copy.js?v=fb949a60";
 
 // Five tiers, set from the stranger pairs in score.js. Two photos of the same

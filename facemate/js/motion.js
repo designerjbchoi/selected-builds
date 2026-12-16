@@ -119,6 +119,7 @@ export async function playIntro(section) {
   // The 4 s timer in index.html already showed the screen: it stays as it is.
   if (!document.documentElement.classList.contains("intro-wait")) return canvas.remove();
   const { ctx, width, height } = sharp(canvas);
+  if (!width || !height) return reveal(); // a page drawn at no size (a hidden frame) has nothing to animate
   const box = logo.getBoundingClientRect();
   // A font that lands mid-animation moves the logo a few px. The dots glide after it.
   document.fonts.ready.then(() => {

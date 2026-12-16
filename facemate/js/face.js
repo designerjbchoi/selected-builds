@@ -11,6 +11,7 @@ const CROP_SPAN = 4.2;     // crop width, in eye gaps
 const MIN_EYE_GAP = 30;    // px. Smaller faces give unsteady landmarks
 const MAX_TURN = 0.35;     // 0 is facing the camera, 1 is a side view
 const PORTRAIT_SPAN = 4.6; // on-screen portrait width, in eye gaps: hair to shoulders
+const CLOSE_SPAN = 3.2;    // the closest a portrait from a photo of two zooms in: the whole face, a little hair
 // Fills the crop where it runs past the photo. Not a brand color: the fill shifts
 // the landmarks slightly, so it stays the value the score was calibrated with.
 const FILL = "#d2e6ff";
@@ -179,6 +180,14 @@ export async function readFaces(source, count = 1) {
   for (const [i, eyes] of found.entries()) {
     faces.push(await measure(photo, eyes, i > 0 ? between(i - 1) : 0, i < found.length - 1 ? between(i) : photo.width));
   }
+  // In a photo of two, each person has only their side of it. Both portraits zoom in by the same amount,
+  // so the faces stay the same size, until each face sits in the middle of its square with photo on both
+  // sides. Never closer than CLOSE_SPAN: past that, portraitBox moves the square off center instead.
+  if (faces.length > 1) {
+    const room = faces.map(({ eyes, left, right }) => (2 * Math.min(eyes.x - left, right - eyes.x)) / eyes.gap);
+    const span = Math.max(CLOSE_SPAN, Math.min(PORTRAIT_SPAN, ...room));
+    for (const face of faces) face.span = span;
+  }
   return faces;
 }
 
@@ -214,14 +223,15 @@ export async function inspect(photo, count) {
   return { problem, faces };
 }
 
-// The square on the photo that the on-screen portrait shows: hair to shoulders,
-// the eyes just above the middle. It fits the photo's height and this person's
-// width. Their half of an upright photo of two is narrow, so it zooms in
-// there rather than leave a thin strip of photo. Sideways it stays centered on
-// the face and may run past the photo's edge, unless it fills that width.
-function portraitBox({ photo, eyes, left, right }) {
-  const side = Math.min(PORTRAIT_SPAN * eyes.gap, photo.height, right - left);
-  const x = side === right - left ? left : eyes.x - side / 2;
+// The square on the photo that the on-screen portrait shows: hair to shoulders
+// (closer in a photo of two, see readFaces), the eyes just above the middle. It
+// fits the photo's height and this person's width. Their half of an upright
+// photo of two is narrow, so it zooms in there rather than leave a thin strip of
+// photo. Sideways it stays centered on the face, unless that would leave an
+// empty strip: then it moves just enough to stay on this person's side.
+function portraitBox({ photo, eyes, left, right, span = PORTRAIT_SPAN }) {
+  const side = Math.min(span * eyes.gap, photo.height, right - left);
+  const x = Math.min(Math.max(eyes.x - side / 2, left), right - side);
   const y = Math.min(Math.max(eyes.y + 0.25 * eyes.gap - side / 2, 0), photo.height - side);
   return { x, y, side };
 }

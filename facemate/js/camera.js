@@ -1,7 +1,7 @@
 // Selfie camera. Shows the front camera, coaches the pose while it runs, and
 // returns the photo as a canvas, or null if the person cancels.
 
-import { inspect, TIPS } from "./face.js?v=ac016bd9";
+import { inspect, TIPS } from "./face.js?v=3c412170";
 import { writeSentences } from "./text.js?v=2e1f6d5f";
 import { COACHING, FACE_TAGS, MISSED } from "./copy.js?v=fb949a60";
 
@@ -19,6 +19,20 @@ const video = dialog.querySelector("video");
 const hint = dialog.querySelector(".camera-hint");
 const shutter = dialog.querySelector("#shutter");
 const tags = [...dialog.querySelectorAll(".face-tag")];
+// iPhones draw the camera's first frames, and the frames after the phone turns, small in the middle of
+// the view until the picture settles at its new size. The video stays hidden until its size has held
+// this long, then fades in (style.css), so the view goes from empty to the full picture in one step.
+const SETTLE_MS = 300;
+let reveal;
+const settle = () => { clearTimeout(reveal); reveal = setTimeout(() => video.classList.add("live"), SETTLE_MS); };
+function showWhenSettled() {
+  video.classList.remove("live");
+  clearTimeout(reveal);
+  reveal = setTimeout(settle, 500); // a picture that keeps its size sends no resize
+}
+video.addEventListener("resize", () => { if (!video.classList.contains("live")) settle(); }); // it took its new size
+matchMedia("(orientation: portrait)").addEventListener("change", () => { if (dialog.open) showWhenSettled(); });
+
 // Paces the pose checks. Unlike the wait in motion.js, it keeps its timing when motion is reduced.
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -63,7 +77,7 @@ function warn(problem) {
 
 async function coach(count, isOpen) {
   while (isOpen()) {
-    if (video.videoWidth) {
+    if (video.classList.contains("live")) { // once it shows: the slow first check would stall the fade
       const seen = await inspect(grab(), count).catch(() => null); // the model failed: the last line stays
       if (seen && isOpen()) {
         tag(seen.faces);
@@ -114,6 +128,7 @@ export async function takePhoto(keys) {
   hint.dataset.tone = "";
   tag([]);
   writeSentences(hint, COACHING[count === 1 ? "noFace" : "needTwo"]);
+  showWhenSettled();
   video.srcObject = stream;
   dialog.showModal();
   dialog.focus(); // the window itself, not Cancel, so no focus ring shows on a button nobody chose
