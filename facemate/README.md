@@ -71,7 +71,7 @@ Then open http://localhost:8000. You only need Python 3. The first load needs th
 - **Face landmarks:** [ml5.js](https://ml5js.org) 1.5.1 (MIT) with the MediaPipe Face Mesh model (Apache-2.0), loaded from unpkg.
 - **Average faces:** built from FairFace (Kärkkäinen and Joo, WACV 2021), CC BY 4.0. Only averages are stored.
 - **Font:** Fredoka, SIL Open Font License, through Google Fonts.
-- **Sample faces:** the screens show my own photo and AI-generated faces.
+- **Sample faces:** the screens show my own photo, AI-generated faces and a still from a free Pexels video.
 
 ## License
 

@@ -21,7 +21,8 @@ const COUNT_MS = 900;
 // One step screen per face: "you" (step 1) and "them" (step 2).
 const faces = { you: null, them: null };
 const steps = Object.fromEntries([...document.querySelectorAll(".step")].map((el) => [el.dataset.slot, el]));
-const ready = (key) => steps[key].dataset.state?.startsWith("ready");
+// Ready needs the face itself too: Back swaps both faces before it resets each step.
+const ready = (key) => Boolean(faces[key]) && steps[key].dataset.state?.startsWith("ready");
 
 const saved = load();
 let current = "intro";
