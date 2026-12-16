@@ -73,8 +73,8 @@ export function render(root, { go, isCurrent }) {
       return;
     }
     if (isLast) return go('making', { showMaking: true }); // the wait screen always plays after Create My Art
-    // Coming forward again after going back: if the answers before are the same as when the next
-    // question was made, the same next question comes back with its answer still in it.
+    // Coming forward again after going back. If the earlier answers have not changed since the next
+    // question was made, that question comes back with its answer still in it.
     // If something was changed, a new question is made (it depends on the answers), and the kept ones are dropped.
     const parked = state.journal.parked ?? [];
     if (parked.length && sameAnswers(parked[0].basedOn, answersNow(state.journal))) {

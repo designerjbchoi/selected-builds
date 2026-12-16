@@ -22,7 +22,7 @@ Swipe apps ask people to judge a face in a second or two. More choice does not h
 - **Choose:** on Today's Palet, you meet up to six people a day, one at a time, through their art, nickname, three hashtags and a similarity percentage.
 - **Talk:** photos and full profiles open only after you both pick each other. When you ask to chat and they say yes, your two artworks merge into one, and the chat opens.
 
-**The AI reads, and code paints.** The AI (gpt-oss-120b on Groq) picks keywords from a fixed list of 30, each backed by a quote from the user's own words. It also writes the follow-up questions, the hashtags, a points card for each match (something you share, a fun difference and something to ask about) and one opening line in the first chat. Code checks every AI answer before anyone sees it, draws the art with p5.js and computes the matches by fixed rules, so every picture and every match can be explained. Only text goes to the AI. In the prototype, photos never leave the phone.
+**The AI reads, and code paints.** The AI (gpt-oss-120b on Groq) picks keywords from a fixed list of 30, each backed by a quote from the user's own words. It also writes the follow-up questions, the hashtags and one opening line in the first chat. Each match gets a points card from it too: something you share, a fun difference and something to ask about. Code checks every AI answer before anyone sees it. It draws the art with p5.js and computes the matches by fixed rules, so every picture and every match can be explained. Only text goes to the AI. In the prototype, photos never leave the phone.
 
 ![The layers of one artwork: paper, wash, brush, particles, lines and grain, and the finished piece](docs/images/art-layers.jpg)
 
@@ -33,7 +33,7 @@ Five files show how the design decisions became working code.
 | File | What it shows |
 |---|---|
 | [prompts/analysis.md](prompts/analysis.md) | What the AI may do: pick from 30 fixed keywords, score each 1 to 3, and copy the user's exact words as proof. |
-| [art/v9/rules.js](art/v9/rules.js) | The art's design rules as plain tables. Each keyword picks one part of the picture, such as the palette, the brush, the particles or the paper grain, so a design change is a one-line change. |
+| [art/v9/rules.js](art/v9/rules.js) | The art's design rules as plain tables. Each keyword picks one part of the picture, such as the palette, the brush, the particles or the paper grain. So a design change is a one-line change. |
 | [js/matching.js](js/matching.js) | My own similarity rule, not the AI's. The closer two people's keyword scores, the higher the percentage, so every match can be explained. |
 | [api/_palet.py](api/_palet.py) | The server between the app and the AI. It checks every AI answer and asks again if a follow-up can be answered in one word or a points card uses a banned topic. Hourly limits and size caps keep the public demo safe. |
 | [tokens.css](tokens.css) | The design system in code: brand colors with measured WCAG 2.2 AA contrast, and rules for which colors may sit together. |

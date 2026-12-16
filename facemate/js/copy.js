@@ -4,7 +4,7 @@
 
 export const MESSAGES = {
   // What made the score most reliable in testing: a straight-on face, both photos from the same
-  // height (a tipped chin lowers even the same person's score), a closed mouth and good light.
+  // height, a closed mouth and good light. A tipped chin lowers even the same person's score.
   empty: "Face the camera straight on, at eye level. Good light, mouth closed.",
   reading: "Looking for a face…",
   scanning: "Reading the face…",
@@ -19,8 +19,8 @@ export const MESSAGES = {
   cutOff: "Part of the face is cut off. Try one that shows the whole face.",
   tooSmall: "The face is a bit small. Try a closer photo.",
   turned: "The head is turned. Try one looking straight at the camera.",
-  needTwo: "We need both of you. Squeeze into the frame together.",
-  extraFaces: "That's a crowd! Try again with just the two of you.",
+  needTwo: "We need both of you! Try a photo where both faces are clear.",
+  extraFaces: "That's a crowd! Try a photo of just the two of you.",
   cameraBlocked: "The camera is blocked. Allow it in your browser settings, or choose a photo.",
   cameraBusy: "Another app is using the camera. Close it, or choose a photo.",
   noCamera: "No camera found. You can choose a photo instead.",
@@ -121,9 +121,9 @@ export const RARITY_LINES = {
 };
 
 // The closest part, worded by its own score on the verdict scale: strikingly alike (75+),
-// clearly alike (60+) or only a little, so the words never claim more than the number.
+// clearly alike (60+) or only a little. So the words never claim more than the number.
 // Each part has a strong and a softer ending per relationship. Family endings name the parts
-// a study of 952 twins found most shaped by family (Tsagkrasoulis et al., see SOURCES.md).
+// that a study of 952 twins found most shaped by family (Tsagkrasoulis et al., see SOURCES.md).
 const PART_TEXT = {
   forehead: {
     what: "width and curve",
@@ -188,8 +188,9 @@ export const TAGS = { about: "Good to know", study: "What studies say" };
 // Before a relationship is picked, the card explains the measurement.
 export const ABOUT_THE_SCORE = "We compare face shapes point by point. Whether other people see a resemblance? That's another story.";
 
-// The first score of each band. Up to 66 each band holds about a tenth of the stranger pairs in score.js.
-// The top tenth is split by score: 67–74 (top 10%), 75–80 (top 3%) and 81–100 (rarer than 1 in 100).
+// The first score of each band. Up to 66, each band holds about a tenth of the stranger pairs in score.js.
+// The top tenth is split by score. Scores of 67 to 74 are the top 10%, 75 to 80 the top 3%,
+// and 81 to 100 rarer than 1 in 100.
 export const BAND_STARTS = [0, 28, 34, 39, 43, 47, 51, 55, 60, 67, 75, 81];
 
 // What it means, after a relationship is picked: one line per relationship and score band.
@@ -255,8 +256,8 @@ export const LINES = {
 };
 
 // The card's punchline: a playful take on the What it means line for the relationship and score band
-// (bands as in BAND_STARTS above), with the same study behind it. Before a relationship is picked, one
-// line per verdict tier, highest first (TIERS in app.js), from our own test pairs.
+// (bands as in BAND_STARTS above). The same study stands behind it. Before a relationship is picked,
+// there is one line per verdict tier, highest first (TIERS in app.js), from my own test pairs.
 export const SHARE_LINES = {
   couple: [
     "Opposite faces, zero red flags. Being alike barely mattered for happiness.",

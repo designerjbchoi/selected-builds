@@ -1,7 +1,7 @@
 // Face similarity math. Pure functions with no DOM, so the scoring can be
 // tested on its own. Points are MediaPipe Face Mesh landmarks ({x, y, z}).
 
-import { AVERAGE_FACES } from "./crowd.js?v=bb73083a";
+import { AVERAGE_FACES } from "./crowd.js?v=c7c98537";
 
 export const PARTS = {
   forehead: [10, 109, 67, 103, 338, 297, 332, 151, 108, 69, 337, 299],
@@ -91,8 +91,8 @@ function partDistance(a, b, ids) {
 // 100 for the same face, 50 at the typical distance, close to 0 far beyond it.
 const toScore = (distance, typical) => 100 * 2 ** -((distance / typical) ** 2);
 
-// Lip gap in eye gaps. Above this the mouth reads as open, and an open mouth
-// or a big smile lowers the mouth and nose scores even for the same person.
+// Lip gap in eye gaps. Above this the mouth reads as open. An open mouth or a
+// big smile lowers the mouth and nose scores, even for the same person.
 const OPEN_MOUTH = 0.08;
 export const isMouthOpen = (k) =>
   Math.hypot(k[13].x - k[14].x, k[13].y - k[14].y) / Math.hypot(k[33].x - k[263].x, k[33].y - k[263].y) > OPEN_MOUTH;
@@ -107,11 +107,11 @@ function partGaps(a, b) {
 }
 
 // The yardstick that makes the score fair to every face. Some faces sit in a crowded part of face
-// space, where strangers' shapes vary less, so a single fixed distance made them look alike too
-// easily. Instead each face gets its own: per part, the mean distance to its nearest few average
-// faces in a balanced crowd (crowd.js), scaled so a typical pair of strangers still scores about 50.
-// In tests on FairFace's seven groups, this cut the gap between groups' typical stranger scores
-// from almost 8 points to under 3, with about the same accuracy. It never looks at anyone's group.
+// space, where strangers' shapes vary less. A single fixed distance made them look alike too easily.
+// So each face gets its own: per part, the mean distance to its nearest few average faces in a
+// balanced crowd (crowd.js). It is scaled so a typical pair of strangers still scores about 50.
+// In tests on FairFace's seven groups, it cut the gap between the groups' typical stranger scores
+// from almost 8 points to under 3. Accuracy stayed about the same. It never looks at anyone's group.
 const NEAREST = 4;
 const CROWD_SCALE = 1.698;
 function yardstick(shape) {
@@ -133,9 +133,9 @@ export function compareFaces(pointsA, pointsB) {
   return { parts, total };
 }
 
-// What share of 27,966 pairs of strangers scored below 0, 5, 10 … 100: 237 well-taken FairFace
-// portraits, up to 35 from each of its seven groups (28 to 35), none of them in the crowd. Half score
-// under 47, 1 in 35 reach 75 and 1 in 400 reach 85.
+// What share of 27,966 pairs of strangers scored below 0, 5, 10 and so on up to 100. The pairs come
+// from 237 well-taken FairFace portraits, 28 to 35 from each of its seven groups, none of them in
+// the crowd. Half score under 47, 1 in 35 reach 75 and 1 in 400 reach 85.
 const BELOW = [0, 0, 0, 1, 3, 7, 13, 21, 32, 44, 57, 69, 80, 88, 94, 97, 99, 100, 100, 100, 100];
 
 // The share of those stranger pairs (0 to 100) that scored below a total.

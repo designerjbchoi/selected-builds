@@ -2,7 +2,7 @@
 // second face, the reveal and its hearts. Each one is skipped for people who ask
 // their device for less motion, and every function still ends in the same state.
 
-import { LOGO_OUTLINES } from "./logo-outline.js?v=9c903161";
+import { LOGO_OUTLINES } from "./logo-outline.js?v=4f08746f";
 
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -48,12 +48,12 @@ function sharp(canvas) {
   return { ctx, width, height };
 }
 
-export const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 /* Opening: grains in the logo's two colors fly in from off screen and settle
-   evenly into the logo, deep green along the letter outlines and lime inside.
+   evenly into the logo. Deep green goes along the letter outlines, lime inside.
    They light up once with the scan's lime glow, then pop like paint balloons on
-   a fixed beat: each color spreads as a crisp circle at one steady speed and
+   a fixed beat. Each color spreads as a crisp circle at one steady speed and
    reveals the logo. Even and digital, not organic. Then the text comes in. */
 
 // The letters on screen: each outline with its holes, and a test for "inside the lime".
@@ -116,8 +116,15 @@ export async function playIntro(section) {
   const reveal = () => { canvas.remove(); document.documentElement.classList.remove("intro-wait"); };
   if (calm.matches) return reveal();
   await logo.decode().catch(() => {});
+  // The 4 s timer in index.html already showed the screen: it stays as it is.
+  if (!document.documentElement.classList.contains("intro-wait")) return canvas.remove();
   const { ctx, width, height } = sharp(canvas);
   const box = logo.getBoundingClientRect();
+  // A font that lands mid-animation moves the logo a few px. The dots glide after it.
+  document.fonts.ready.then(() => {
+    const now = logo.getBoundingClientRect();
+    canvas.animate({ translate: ["0 0", `${now.left - box.left}px ${now.top - box.top}px`] }, { duration: 400, easing: "ease-out", fill: "forwards" });
+  });
   const u = box.width / LOGO_DRAWN;
   const rnd = seeded(71);
   const BEAT = 0.06; // pops land in four groups, this far apart
@@ -229,7 +236,7 @@ export function scan(frame, points) {
 }
 
 /* Step 1 to step 2: your photo flies up into the left circle of the pair at the
-   top, and the empty frame for their face slides in from the right. */
+   top. The empty frame for their face slides in from the right. */
 
 export function flyInto(photo, from, slot, frame) {
   if (calm.matches) return Promise.resolve();

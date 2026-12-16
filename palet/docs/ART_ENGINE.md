@@ -81,7 +81,7 @@ Every artwork can be made again exactly.
 - **Seeds:** a user's seed is a hash (FNV-1a) of their journal questions and answers. A persona's seed is a hash of its id. The merged seed is `seedA XOR seedB`, which gives the same number in either order. The two people are also sorted before composing, so A + B and B + A produce the same picture.
 - **Random numbers:** the engine uses its own seeded generator (mulberry32) and its own noise function. It never calls p5's `random()` or `noise()`. p5 shares one noise table between sketches, so two artworks on one screen would disturb each other.
 - **Separate streams:** each part (each brush, the particles, the grain) gets its own random stream from `seed:part`. If I change the particles, the brushes stay exactly where they were.
-- **Checked:** during development, a test page (not in this repo) confirmed that the same input always gives the same pixels, and that merged art is the same in either order.
+- **Checked:** during development, a test page (not in this repo) confirmed that the same input always gives the same pixels. It also confirmed that merged art is the same in either order.
 - **No needless re-reading:** the app only runs the AI analysis again if the journal changed, so going back and forward cannot produce a new reading or a new picture.
 
 The AI reading itself can vary between runs. That is why the analysis uses three readings and keeps what most of them agree on (see [AI_PIPELINE.md](AI_PIPELINE.md)). Once the keywords are settled, the picture is fixed.

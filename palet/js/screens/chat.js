@@ -1,7 +1,7 @@
 // The final match: chat rooms. The first time a room opens, the merged artwork appears as a surprise
-// and then becomes the background. The chat in the prototype is one exchange: Palet's opening (typed out
-// letter by letter, with a small line saying Palet only starts the chat), the persona's prepared reply
-// (after "{name} is typing…"), and the user's replies. Palet says nothing after that.
+// and then becomes the background. The chat in the prototype is one exchange. Palet's opening is typed out
+// letter by letter, with a small line saying Palet only starts the chat. Then come the persona's prepared reply
+// (after "{name} is typing…") and the user's replies. Palet says nothing after that.
 import { state, save } from '../state.js';
 import { prefersLessMotion } from '../util.js';
 import { el, page, button, wait, phone, phoneBox, backIcon, nextIcon, sheet, confirmSheet, downloadIcon, closeIcon, lineIcon, bigNote, afterPaint } from '../ui.js';
@@ -115,14 +115,14 @@ export async function render(root, { go, isCurrent }) {
         // their photo in a small circle next to the name, like other chat apps. Tap either to see their profile
         el('button', { type: 'button', class: 'chat-who grow', 'aria-label': `See ${p.name}’s profile`, onclick: () => openProfile() },
           el('img', { src: p.photos[0], alt: '' }), el('b', {}, p.name)),
-        // the download button: a small sheet asks if they want to keep their art, then saves a still picture
-        // and a 10-second video (the same as after the surprise)
+        // the download button: a small sheet asks if they want to keep their art. Then it saves a still picture
+        // and a 10-second video, the same as after the surprise
         el('button', { class: 'keep-art', 'aria-label': 'Keep the art you two made', onclick: () => saveArtSheet(KEEP_TITLE, KEEP_SUB, 'Download', ourFiles) }, downloadIcon()),
         // ⋯ : more options for this person (Unmatch)
         el('button', { class: 'more-btn', 'aria-label': `More options for ${p.name}`, onclick: () => chatMenu() }, lineIcon('more'))),
       thread, actions));
-    // the chat background moves for a while each time the room opens, then stops on the still picture
-    // the chat shows first, then its background art is drawn. Right after the surprise, the art turns into the
+    // the chat background moves for a while each time the room opens, then stops on the still picture.
+    // The chat shows first, then its background art is drawn. Right after the surprise, the art turns into the
     // background only once that background is painted under it
     afterPaint(() => {
       if (!isCurrent()) { finishTogether?.(); return; }
@@ -179,7 +179,7 @@ export async function render(root, { go, isCurrent }) {
     const typing = (who, kind) => el('div', { class: `typing ${kind}`, role: 'status' },
       el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), el('span', {}, `${who} is typing…`));
     // writes the text into the bubble one letter at a time, from left to right. Every letter is in its own
-    // little box from the start, hidden until it is "typed", so the line breaks and spacing never change and
+    // little box from the start, hidden until it is "typed". So the line breaks and spacing never change, and
     // no letter moves. The bubble grows one line at a time as the letters come.
     // Screen readers get the whole message at once
     async function typeInto(node, text) {
@@ -232,14 +232,14 @@ export async function render(root, { go, isCurrent }) {
     // "{name} is typing…" while the other person writes their first message (null when they are not typing)
     let theyAreTyping = null;
 
-    // the reply box opens as soon as Palet's first message starts, so the user can write at the same time as
+    // the reply box opens as soon as Palet's first message starts. So the user can write at the same time as
     // the other person, like a real chat. They can send as many messages as they like until the demo ends
     // (20 seconds after the other person's message). The reply box stays open after each message
     function openReplyBox() {
       const input = el('textarea', { rows: 1, placeholder: `Reply to ${p.name}…`, 'aria-label': `Reply to ${p.name}` });
       const fitHeight = () => { input.style.height = 'auto'; input.style.height = `${Math.min(160, input.scrollHeight)}px`; };
       input.addEventListener('input', fitHeight);
-      // on a computer, Enter sends and Shift+Enter starts a new line, like WhatsApp and iMessage there, and the text box
+      // on a computer, Enter sends and Shift+Enter starts a new line, like WhatsApp and iMessage there. The text box
       // stays ready for the next message. On a phone, return starts a new line, Send sends, and the keyboard goes away,
       // so the whole chat with the new message shows
       const realKeyboard = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -270,8 +270,8 @@ export async function render(root, { go, isCurrent }) {
       await typeInto(hostBubble, hostText);
       if (!isCurrent()) return;
     }
-    // a small line under it: Palet only starts the chat and does not join in after this
-    // (it goes right under Palet's message, even when the user already sent something while Palet was writing)
+    // a small line under it: Palet only starts the chat and does not join in after this.
+    // It goes right under Palet's message, even when the user already sent something while Palet was writing
     const hostNote = el('p', { class: 'host-note' }, HOST_NOTE);
     hostBubble.after(hostNote);
     // a first visit that was left before the other person answered plays again from the start. Messages the user
@@ -351,7 +351,7 @@ function swipeRow(row, p, go) {
   };
   row.addEventListener('pointerup', end);
   row.addEventListener('pointercancel', end);
-  // the tap at the end of a swipe does nothing, and a tap on an open row only closes it (it does not open the chat)
+  // the tap at the end of a swipe does nothing. A tap on an open row only closes it (it does not open the chat)
   row.addEventListener('click', (e) => {
     if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; return; }
     if (x < 0) { e.stopImmediatePropagation(); e.preventDefault(); place(0, true); }

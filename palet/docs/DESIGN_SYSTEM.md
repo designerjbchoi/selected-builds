@@ -53,7 +53,7 @@ Color rules:
 - **No stacking:** primary, secondary and accent are never placed on each other. Their contrast with each other is only 1.07 to 1.19.
 - **Never color alone:** a picked chip changes from a dark fill to a light fill, a brightness difference of 10.60:1, and screen readers hear it as pressed. An error always has an icon and a sentence.
 - **Links:** always underlined.
-- **Three marks in a row:** where three marks sit side by side, such as the start steps or waiting dots, they go coral, aqua, blue in that order, so no screen leans on cream alone.
+- **Three marks in a row:** where three marks sit side by side, such as the start steps or waiting dots, they go coral, aqua, blue in that order. So no screen leans on cream alone.
 
 ## Type
 
@@ -91,9 +91,9 @@ Text fields are 16 px or larger, because iOS zooms into any input below 16 px.
 SC numbers are WCAG success criteria.
 
 - **Contrast:** text needs 4.5:1, and large text and UI parts need 3:1. All brand text pairs are between 11.18:1 and 17.78:1.
-- **Touch targets:** main buttons are 50 px tall. Chips, checkboxes and every round icon button have a 44 px hit area, even where the visible circle is smaller, such as the 28 px photo remove button. WCAG 2.2 AA asks for 24 px, and 44 px is the AAA level.
+- **Touch targets:** main buttons are 50 px tall. Chips, checkboxes and every round icon button have a 44 px hit area. That holds even where the visible circle is smaller, such as the 28 px photo remove button. WCAG 2.2 AA asks for 24 px, and 44 px is the AAA level.
 - **Focus:** a visible 2 px cream ring (`:focus-visible`), 17.78:1 on the background.
-- **Picked art:** after user testing, a picked artwork gets a double edge: 1.5 px Deep Brown inside and 3 px Soft Aqua outside. The dark line shows on light art and the light line shows on dark art, so the edge meets the 3:1 rule for UI parts (SC 1.4.11). The single light line it replaced almost vanished on pale blue and green art.
+- **Picked art:** after user testing, a picked artwork gets a double edge: 1.5 px Deep Brown inside and 3 px Soft Aqua outside. The dark line shows on light art, and the light line shows on dark art. So the edge meets the 3:1 rule for UI parts (SC 1.4.11). The single light line it replaced almost vanished on pale blue and green art.
 - **Errors:** short-answer warnings state the number of words needed, such as "Please write at least 20 words." (SC 3.3.3).
 - **Forms:** every input is linked to its label and error. Leaving unsaved edits asks "Save your changes?" with saving as the main button (SC 3.3.4).
 - **Privacy:** other people's profiles and journals cannot be selected or copied, their photos cannot be saved with a long press, and they are hidden when printed. When the app goes to the background, they blur, so the app switcher picture never shows them.

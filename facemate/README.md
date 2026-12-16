@@ -22,8 +22,8 @@ Face data needs care. In a 2019 Pew Research Center survey of 4,272 US adults, o
 
 ## How it works
 
-- **Two faces:** take a selfie, choose a photo, or take one selfie with both of you in it. A live camera guide coaches the pose and tags each face when it is ready.
-- **Read:** ml5.js finds 468 points on each face, in the browser. The app checks that each face is whole, big enough and facing the camera, and it says so when an open mouth or a camera held high or low would lower the score.
+- **Two faces:** take a selfie or choose a photo of each person, or use one photo of you both, taken or chosen. iPhone HEIC photos open in any browser. A live camera guide coaches the pose and tags each face when it is ready.
+- **Read:** ml5.js finds 468 points on each face, in the browser. The app checks that each face is whole, big enough and facing the camera. It also says when an open mouth or a camera held high or low would lower the score.
 - **Compare:** six parts are scored from 0 to 100 (forehead, eyebrows, eyes, nose, mouth and face shape). The total is their average.
 - **Explain:** the result names the closest part and the biggest difference. What it means shows how rare the score is among strangers and what studies say for the relationship you pick: couple, friends or family.
 - **Share:** a 1080 x 1920 card for Instagram Stories and TikTok, drawn on the device and handed to the phone's share sheet.
@@ -41,18 +41,18 @@ A similarity score is only fair if it means the same for every face. Four steps 
 
 | File | What it shows |
 |---|---|
-| [js/score.js](js/score.js) | The whole score as small pure functions with no screen code, so it can be tested on its own: straighten, compare by part, the fair yardstick and the stranger ranges. |
+| [js/score.js](js/score.js) | The whole score as small pure functions with no screen code, so it can be tested on its own. All four steps live here: straighten, compare by part, the fair yardstick and the stranger ranges. |
 | [js/crowd.js](js/crowd.js) | The 22 average faces the yardstick uses. Each is the average of a look-alike group of 8 or more faces, never one real person. |
 | [js/face.js](js/face.js) | Reads the faces in the browser and checks that each can be compared fairly. Each reason a photo can't be used gets its own plain message. |
 | [js/camera.js](js/camera.js) | The live selfie guide. It checks the pose every 0.4 seconds while the camera runs and tags each face when it is ready. |
 | [js/copy.js](js/copy.js) | Every line the app writes. Each study line matches its source, and no line is at anyone's expense. |
-| [css/style.css](css/style.css) | The design system in code: brand colors with AA contrast for all text, a 4px spacing grid, 44px touch targets and a calmer version for people who ask for less motion. |
+| [css/style.css](css/style.css) | The design system in code: brand colors with AA contrast for all text, a 4px spacing grid and 44px touch targets. It also has a calmer version for people who ask for less motion. |
 
 ## What testing changed
 
 - **Fairness:** before the fix, the typical stranger score inside each of FairFace's seven groups ran from 31.0 to 38.7. After it, from 40.8 to 43.5. Telling the same person from strangers stayed about as accurate (AUC 0.93).
-- **Camera height:** two photos of the same person score 95 on average when their chin tilts are within 3 degrees, and 74 when they are 5 to 10 degrees apart. The math cannot undo this, so the camera guide asks for eye level, and the app says when two photos were taken from very different heights.
-- **Everyday use:** friends and I used it on our own phones while I built it. That caught bugs and showed where the flow needed work.
+- **Camera height:** two photos of the same person score 95 on average when their chin tilts are within 3 degrees. When the tilts are 5 to 10 degrees apart, the average drops to 74. The math cannot undo this. So the camera guide asks for eye level, and the app says when two photos were taken from very different heights.
+- **Everyday use:** friends and acquaintances used it on their own phones while I built it. That caught bugs and showed where the flow needed work.
 
 To check the score with your own portraits, open [tools/calibrate.html](tools/calibrate.html) through the local server below. It reports how often the same person scores higher than two strangers.
 
@@ -69,10 +69,11 @@ Then open http://localhost:8000. You only need Python 3. The first load needs th
 ## Credits
 
 - **Face landmarks:** [ml5.js](https://ml5js.org) 1.5.1 (MIT) with the MediaPipe Face Mesh model (Apache-2.0), loaded from unpkg.
+- **iPhone photos:** [heic-to](https://github.com/hoppergee/heic-to) 1.6.7 (LGPL-3.0) turns a HEIC file into a JPG on the device. It loads from unpkg only when one is picked.
 - **Average faces:** built from FairFace (Kärkkäinen and Joo, WACV 2021), CC BY 4.0. Only averages are stored.
 - **Font:** Fredoka, SIL Open Font License, through Google Fonts.
 - **Sample faces:** the screens show my own photo, AI-generated faces and a still from a free Pexels video.
 
 ## License
 
-© 2026 Junbae(JB) Choi. All rights reserved. The code, images and writing may not be copied or reused without my written permission. ml5.js, MediaPipe and FairFace keep their own licenses.
+© 2026 Junbae(JB) Choi. All rights reserved. The code, images and writing may not be copied or reused without my written permission. ml5.js, MediaPipe, heic-to and FairFace keep their own licenses.

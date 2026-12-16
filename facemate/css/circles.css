@@ -1,10 +1,11 @@
-/* FaceMate background circles: lime and rose only, a different layout on every screen.
-   Each layout was measured on 375, 390 and 440px phones with every UI state open (before and
-   after the photos, the selfie of both, every relationship), then filled by a small script: each
-   circle keeps 26px clear of any button, text, card or line on all three, and lands in the
-   emptiest spot left, so they spread evenly with varied gaps. Two big and two medium circles hang off an edge with only a part showing.
-   Only small ones show whole, so none reads as a button. They scroll with the screen.
-   Tablet widths (640 to 1023px) use the phone layouts; laptops (1024px and up) have their own at the end. */
+/* FaceMate background circles: lime and rose only, with a different layout on every screen.
+   I measured each layout on 375, 390 and 440px phones, with every screen state open. That means
+   before and after the photos, the photo of both, and every relationship. A small script then
+   placed the circles. Each one keeps 26px clear of any button, text, card or line. It goes to the
+   emptiest spot left, so the circles spread evenly with varied gaps. Two big and two medium circles
+   hang off an edge, partly hidden. Only small ones show whole, so none looks like a button.
+   They scroll with the screen. Tablets (640 to 1023px) use the phone layouts.
+   Laptops (1024px and up) have their own, at the end. */
 
 body { position: relative; }
 
@@ -36,20 +37,16 @@ body:has(#you:not([hidden]))::before {
   background:
     radial-gradient(circle 75.9px at right -60px top 601px, var(--accent) 75.4px, transparent 75.9px),
     radial-gradient(circle 19.3px at right 60px top -11px, var(--accent-light) 18.8px, transparent 19.3px),
-    radial-gradient(circle 17.0px at left -4px top 766px, var(--rose-soft) 16.5px, transparent 17.0px),
+    radial-gradient(circle 17.0px at left -4px top 740px, var(--rose-soft) 16.5px, transparent 17.0px),
     radial-gradient(circle 6.9px at left 20px top 91px, var(--accent-light) 6.4px, transparent 6.9px),
-    radial-gradient(circle 9.6px at right 191px top 753px, var(--rose-soft) 9.1px, transparent 9.6px),
+    radial-gradient(circle 9.6px at right 15px top 690px, var(--rose-soft) 9.1px, transparent 9.6px),
     radial-gradient(circle 7.2px at left 17px top 563px, var(--accent) 6.7px, transparent 7.2px),
-    radial-gradient(circle 3.1px at right 71px top 775px, var(--rose-light) 2.6px, transparent 3.1px),
     radial-gradient(circle 4.1px at right 10px top 101px, var(--accent-soft) 3.6px, transparent 4.1px),
-    radial-gradient(circle 3.4px at right 16px top 386px, var(--rose-light) 2.9px, transparent 3.4px),
+    radial-gradient(circle 3.4px at right 8px top 386px, var(--rose-light) 2.9px, transparent 3.4px),
     radial-gradient(circle 3.4px at left 22px top 657px, var(--accent-soft) 2.9px, transparent 3.4px),
-    radial-gradient(circle 3.1px at left 97px top 735px, var(--rose) 2.6px, transparent 3.1px),
+    radial-gradient(circle 3.1px at left 12px top 628px, var(--rose) 2.6px, transparent 3.1px),
     radial-gradient(circle 3.9px at left 8px top 389px, var(--accent-light) 3.4px, transparent 3.9px),
-    radial-gradient(circle 3.7px at right 121px top 730px, var(--rose-soft) 3.2px, transparent 3.7px),
     radial-gradient(circle 3.4px at right 18px top 725px, var(--accent-light) 2.9px, transparent 3.4px),
-    radial-gradient(circle 5.4px at left 141px top 760px, var(--rose-soft) 4.9px, transparent 5.4px),
-    radial-gradient(circle 5.2px at left 43px top 719px, var(--accent) 4.7px, transparent 5.2px),
     radial-gradient(circle 5.1px at left 100px top 38px, var(--rose-light) 4.6px, transparent 5.1px);
 }
 
@@ -131,11 +128,12 @@ body:has(#insight:not([hidden]))::before {
     radial-gradient(circle 4.6px at right 19px top 1072px, var(--rose-soft) 4.1px, transparent 4.6px);
 }
 
-/* Laptops get their own layouts with the same feel as the phone: four big circles off the sides
-   or corners, four medium ones off any edge or corner or whole, the rest small or tiny. The bigger a
-   circle, the less of its area shows, each cut a little differently. Each sits at a share of the page
-   or a set distance from an edge, so the spread holds on any laptop window, and keeps 96px clear of
-   the UI, so the space around it stays calm. Checked at five sizes, 1024x768 to 1920x1080. */
+/* Laptops get their own layouts with the same feel as the phone. Four big circles sit off the sides
+   or corners. Four medium ones sit off any edge or corner, or show whole. The rest are small or tiny.
+   The bigger a circle, the less of its area shows, each cut a little differently. Each sits at a
+   share of the page or a set distance from an edge, so the spread holds on any laptop window.
+   Each keeps 96px clear of the UI, so the space around it stays calm. Checked at five sizes,
+   1024x768 to 1920x1080. */
 @media (min-width: 1024px) {
   body:has(#intro:not([hidden]))::before {
     background:

@@ -16,8 +16,8 @@ import * as end from './screens/end.js';
 import { me, myProfile, preferences } from './screens/me.js';
 import { showFinalScreen } from './finalScreen.js';
 
-// when the app goes into the background (the app switcher picture), other people's photos, profile and journal
-// are blurred (styles.css .covered), so they can't be seen there
+// when the app goes into the background, other people's photos, profile and journal are blurred
+// (styles.css .covered). So they can't be seen in the app switcher picture
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('covered', document.hidden));
 
 // on a phone, a tap on a bottom button (Continue, Next, Send) while typing first closed the keyboard. The button moved

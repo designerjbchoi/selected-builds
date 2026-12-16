@@ -1,9 +1,8 @@
-// The share card: the result drawn as a 1080 x 1920 picture (Instagram Story and TikTok size), on the
-// device, then handed to the phone's share sheet. Nothing is uploaded.
+// The share card: the result drawn on the device as a 1080 x 1920 picture (Instagram Story and
+// TikTok size). It then goes to the phone's share sheet. Nothing is uploaded.
 // Words and photos sit around the middle, about y 110 to 1740 for a two-line punchline. A longer
 // punchline keeps every gap and grows the block up and down by half a line each.
-import { faceThumb } from "./face.js?v=7ec6626b";
-import { seeded } from "./motion.js?v=28ab13ac";
+import { faceThumb } from "./face.js?v=ac016bd9";
 
 const [W, H] = [1080, 1920];
 const TEXT_WIDTH = 800; // the widest a line of words may run, 140px in from each side
@@ -11,13 +10,38 @@ const PUNCH_FONT = "500 52px Fredoka", PUNCH_LEADING = 72; // the punchline's le
 const VERDICT_WIDTH = 720; // the verdict's widest, so its sticker keeps 132px from each side
 const FUN_LINE = "Just for fun. Faces are the trailer, not the movie.";
 
-// The pops: [x, y, radius, color], plain lime and rose circles of many sizes at the corners and along
-// the edges, all clear of the words, and a few deep green dots.
-const POPS = [
-  [70, 70, 250, "accent"], [1010, 190, 130, "rose"], [850, 44, 40, "accent"],
-  [1050, 700, 66, "accent"], [16, 1110, 84, "rose"], [1046, 1560, 46, "accent"],
-  [40, 1930, 170, "rose"], [1060, 1940, 190, "accent"], [620, 1900, 46, "rose"],
-  [776, 32, 10, "brand"], [1040, 470, 18, "brand"], [50, 800, 18, "brand"], [1050, 1220, 15, "brand"], [300, 1830, 18, "brand"],
+// The circles behind the words, placed by hand in a layout editor on a sample card. Back to front:
+// lime and rose circles of many sizes along the edges, some running off them, two of them over opposite
+// corners. [x, y, radius, color, shade], the shade as a place in TONES.
+const CIRCLES = [
+  [31, 78, 250, "accent", 0], [1010, 190, 145.9, "rose", 1], [2, 458, 10.1, "accent", 2], [1050, 700, 66, "accent", 3],
+  [1046, 1560, 46, "accent", 5], [620, 1900, 46, "rose", 0], [1060, 1940, 190, "accent", 1], [0, 858, 5.4, "rose", 2],
+  [105, 1172, 7.9, "rose", 0], [864, 1820, 14, "rose", 2], [29, 1768, 8.2, "rose", 0], [765, 1837, 11.1, "rose", 5],
+  [1078, 817, 9.6, "accent", 0], [533, 1804, 12.4, "accent", 5], [717, 1891, 11.8, "accent", 3], [15, 1506, 5.2, "rose", 2],
+  [1078, 1443, 6.7, "rose", 3], [1073, 603, 9.2, "rose", 4], [90, 1007, 13.9, "rose", 5], [449, 698, 11.3, "rose", 0],
+  [328, 188, 13.9, "rose", 5], [101, 1521, 13.3, "accent", 2], [963, 532, 8.8, "accent", 5], [119, 1566, 5.2, "rose", 2],
+  [967, 1640, 10.9, "accent", 2], [1045, 1192, 9.5, "rose", 4], [20, 1798, 5.6, "accent", 3], [70, 1322, 8.8, "rose", 5],
+  [821, 1849, 6.1, "accent", 0], [14, 1897, 11.9, "rose", 4], [69, 851, 12.1, "rose", 3], [967, 479, 13.3, "accent", 5],
+  [98, 1050, 5.9, "accent", 4], [20, 803, 6.4, "accent", 2], [88, 949, 7, "rose", 5], [102, 760, 27.1, "rose", 0],
+  [1016, 888, 12.7, "rose", 2], [70, 1257, 12.6, "accent", 3], [6, 804, 13.2, "rose", 1], [365, 1859, 12.4, "rose", 2],
+  [1065, 1388, 9, "rose", 4], [976, 1466, 12.7, "rose", 2], [17, 1247, 9, "accent", 2], [106, 1640, 7.4, "accent", 4],
+  [92, 335, 11, "rose", 4], [533, 1912, 9.1, "rose", 4], [348, 1840, 6.3, "accent", 1], [54, 395, 11.5, "rose", 2],
+  [1025, 1282, 8.1, "accent", 4], [1038, 546, 10.7, "rose", 1], [398, 1883, 5.3, "accent", 4], [1079, 439, 11.1, "accent", 3],
+  [0, 838, 5, "accent", 2], [86, 529, 10.9, "accent", 0], [931, 309, 10.4, "accent", 1], [278, 1883, 11.2, "accent", 1],
+  [60, 590, 8.8, "accent", 3], [32, 487, 6.3, "rose", 2], [73, 1862, 31.7, "accent", 2], [63, 1229, 5.3, "accent", 3],
+  [966, 761, 7.9, "rose", 2], [-144, 1477, 206.9, "rose", 1], [-15, 984, 73.3, "accent", 5], [34, 704, 13.9, "accent", 2],
+  [644, 2, 13.9, "rose", 5], [567, 694, 15, "accent", 2], [889, 937, 17.8, "rose", 2], [183, 949, 21.3, "accent", 2],
+  [950, 870, 15, "accent", 2], [137, 1362, 15.8, "rose", 0], [160, 1197, 13.9, "accent", 2], [181, 1827, 15.8, "rose", 0],
+  [715, 30, 18.8, "accent", 2], [826, 158, 16.4, "accent", 2], [1071, 400, 11.4, "accent", 2], [60, 1856, 13.2, "accent", 2],
+  [358, -15, 31.3, "rose", 5], [1082, 1062, 31.5, "accent", 2], [957, 1272, 26.4, "rose", 2], [1080, 1676, 15, "accent", 2],
+  [1036, 1328, 15, "accent", 2],
+];
+// Deep green dots on top of them: [x, y, radius].
+const DOTS = [
+  [818, 1892, 8.4], [37, 1164, 10.1], [54, 37, 5.4], [1038, 720, 7.9], [999, 1216, 8.5], [436, 1846, 10.7],
+  [1018, 954, 10.9], [114, 1451, 7.3], [1048, 443, 8.3], [921, 1494, 5.7], [886, 28, 9], [897, 778, 5.6],
+  [29, 367, 5.9], [26, 605, 7.2], [124, 1258, 5.8], [19, 1625, 10], [1023, 1394, 11.8], [111, 898, 8.7],
+  [171, 90, 11.8], [977, 164, 7.2], [1027, 32, 6.6], [145, 1868, 5.7], [1034, 1864, 5.7], [171, 783, 5.1],
 ];
 // Each lime or rose circle's shade: its brand color as is, or part of the way toward white (lighter) or the
 // mint background (softer). Never darker or stronger than the brand color itself.
@@ -68,8 +92,6 @@ export async function makeCard({ faces, logo, score, verdict, line, closest }) {
     ctx.fillStyle = fill; ctx.fill(HEART); ctx.lineWidth = 1.7; ctx.strokeStyle = c("brand"); ctx.stroke(HEART);
     ctx.restore();
   };
-  // A fixed seed, so the same result always makes the same card.
-  const rnd = seeded(11);
   await Promise.all([logo.decode(), document.fonts.ready]);
 
   // The punchline is set first: each line past two moves everything above it up and below it down by
@@ -78,19 +100,11 @@ export async function makeCard({ faces, logo, score, verdict, line, closest }) {
   const lines = splitLines(ctx, line);
   const lift = (lines.length - 2) * PUNCH_LEADING / 2;
 
-  // The background: the pops, then the grains they pop from, thicker toward the edges and never over the
-  // words, the logo or the pops. About one grain in five is a deep green dot.
+  // The background: the mint, the circles back to front, then the deep green dots. The words and photos
+  // go on top, so a circle under a longer punchline only peeks out around it.
   ctx.fillStyle = c("bg"); ctx.fillRect(0, 0, W, H);
-  POPS.forEach(([x, y, r, color], i) => circle(x, y, r, color === "brand" ? c(color) : shade(color, TONES[i % TONES.length])));
-  for (let i = 0; i < 450; i++) {
-    const x = rnd() * W, y = rnd() * H;
-    const overWords = x > 120 && x < 960 && y > 90 - lift && y < 1760 + lift
-      || x > 311 && x < 769 && y < 221 - lift; // the logo, 40px clear on every side
-    if (overWords || POPS.some(([px, py, r]) => Math.hypot(x - px, y - py) < r + 10)) continue;
-    if (rnd() < Math.min(x, W - x, y, H - y) / 300) continue;
-    if (rnd() < 0.2) circle(x, y, 4 + rnd() * 8, c("brand"));
-    else circle(x, y, 5 + rnd() * 9, shade(rnd() < 0.5 ? "accent" : "rose", TONES[Math.floor(rnd() * TONES.length)]));
-  }
+  CIRCLES.forEach(([x, y, r, color, tone]) => circle(x, y, r, shade(color, TONES[tone])));
+  DOTS.forEach(([x, y, r]) => circle(x, y, r, c("brand")));
 
   const logoWidth = 378;
   ctx.drawImage(logo, (W - logoWidth) / 2, 110 - lift, logoWidth, logoWidth * logo.naturalHeight / logo.naturalWidth);
@@ -111,10 +125,10 @@ export async function makeCard({ faces, logo, score, verdict, line, closest }) {
   photo(faces[1], W / 2 + (size + gap) / 2, 0.06, c("rose"));
   heart(W / 2, top + size / 2 + 8, 3, c("rose"));
 
-  // The score: lime letters in a green outline, like the app (0.06em, half of it shows; 0.06em between letters).
+  // The score: lime letters in a green outline, like the app (0.06em, half of it shows, and 0.06em between letters).
   ctx.textAlign = "center"; ctx.lineJoin = "round";
-  // Centered on its ink, not its letter boxes: the spacing after the last letter and each number's own
-  // side spaces would otherwise pull it a few px off the middle.
+  // Centered on its ink, not its letter boxes. Otherwise the spacing after the last letter and each
+  // number's own side spaces would pull it a few px off the middle.
   ctx.font = "600 248px Fredoka"; ctx.letterSpacing = "15px";
   const ink = ctx.measureText(score), scoreX = W / 2 + (ink.actualBoundingBoxLeft - ink.actualBoundingBoxRight) / 2;
   ctx.lineWidth = 15; ctx.strokeStyle = c("brand"); ctx.strokeText(score, scoreX, 976 - lift);

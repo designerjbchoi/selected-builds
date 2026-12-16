@@ -1,11 +1,11 @@
-import { chinTilt, compareFaces, FAIR_TILT_GAP, isMouthOpen, LABELS, strangerShare } from "./score.js?v=e2061b85";
-import { FaceError, faceThumb, loadModel, photoPoints, readFaces, thumbPoints } from "./face.js?v=7ec6626b";
-import { CameraError, hasCamera, takePhoto } from "./camera.js?v=126e1c8b";
-import { calm, celebrate, flyInto, hug, HUG_APART_MS, playIntro, pop, scan, SCAN_SIZE, slap, wait } from "./motion.js?v=28ab13ac";
-import { writeSentences } from "./text.js?v=20a1865f";
-import { load, packFace, save, unpackFace } from "./session.js?v=9d3723b0";
-import { canShareFile, makeCard, shareCard } from "./share.js?v=46745b74";
-import { ABOUT_THE_SCORE, BAND_STARTS, LINES, MESSAGES, partText, RARITY_LINES, SHARE_LINES, TAGS } from "./copy.js?v=0b7c35ab";
+import { chinTilt, compareFaces, FAIR_TILT_GAP, isMouthOpen, LABELS, strangerShare } from "./score.js?v=fb9b21e3";
+import { FaceError, faceThumb, loadModel, loadPhoto, photoPoints, readFaces, thumbPoints } from "./face.js?v=ac016bd9";
+import { CameraError, closeCamera, hasCamera, takePhoto } from "./camera.js?v=3edb4051";
+import { calm, celebrate, flyInto, hug, HUG_APART_MS, playIntro, pop, scan, SCAN_SIZE, slap, wait } from "./motion.js?v=307b993f";
+import { writeSentences } from "./text.js?v=2e1f6d5f";
+import { load, packFace, save, unpackFace } from "./session.js?v=5251ea9b";
+import { canShareFile, makeCard, shareCard } from "./share.js?v=4cfbcb85";
+import { ABOUT_THE_SCORE, BAND_STARTS, LINES, MESSAGES, partText, RARITY_LINES, SHARE_LINES, TAGS } from "./copy.js?v=fb949a60";
 
 // Five tiers, set from the stranger pairs in score.js. Two photos of the same
 // person score 88 on average. The hearts grow with the tier.
@@ -45,11 +45,11 @@ const remember = () => save({
 const NEEDS = { them: ["you"], result: ["you", "them"], insight: ["you", "them"] };
 const RESULT_SCREENS = ["result", "insight"]; // built from both faces by fillResult
 
-// Every screen, and every face read into a step, is a step in the browser's history, so Back (the
-// browser's, or the round arrow) returns to exactly what was there before: a step with a photo goes
-// back to the same step empty, the result goes back to step 2 with its photo, and after Try Someone
-// Else the earlier result comes back. Each entry names its faces by a random id; the faces stay here
-// for the visit. After a reload the faces on screen keep their ids, older ones come back empty.
+// Every screen, and every face read into a step, is a step in the browser's history. So Back (the
+// browser's, or the round arrow) returns to exactly what was there before. A step with a photo goes
+// back to the same step empty. The result goes back to step 2 with its photo. After Try Someone Else,
+// the earlier result comes back. Each entry names its faces by a random id, and the faces stay
+// here for the visit. After a reload the faces on screen keep their ids, older ones come back empty.
 const kept = new Map();
 const faceId = (key) => {
   if (!ready(key)) return null;
@@ -61,10 +61,12 @@ const entry = () => ({ screen: current, you: faceId("you"), them: faceId("them")
 
 const back = document.querySelector(".back");
 back.addEventListener("click", () => history.back());
+history.scrollRestoration = "manual";
 addEventListener("popstate", (event) => {
   document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close()); // the camera or the share card
+  document.querySelector(".ghost")?.remove(); // your photo still flying up to step 2
   reveal++;
-  delete steps.you.dataset.together; // a selfie of both still being read is dropped below
+  delete steps.you.dataset.together; // a photo of both still being read is dropped below
   const state = event.state ?? { screen: "intro" };
   const want = Object.fromEntries(Object.keys(steps).map((key) => [key, kept.get(state[key]) ?? null]));
   Object.assign(faces, want); // both first, so each tip compares with the right other face
@@ -94,7 +96,8 @@ function show(id, how = "push") {
   for (const screen of document.querySelectorAll(".screen")) screen.hidden = screen.id !== id;
   document.getElementById(id).prepend(back);
   back.hidden = id === "intro";
-  document.querySelector(`#${id} [tabindex="-1"]`)?.focus();
+  document.querySelector(`#${id} [tabindex="-1"]`)?.focus({ preventScroll: true });
+  if (moved) scrollTo(0, 0); // every screen opens at its top, Back included (scrollRestoration below)
   remember();
 }
 
@@ -105,16 +108,23 @@ const say = (key, text, tone = "") => {
   status.dataset.tone = tone;
 };
 
-// Once a face is read, Next becomes the main button and the camera steps back.
+// Once a face is found, Next becomes the main button and the camera steps back. Next waits, dimmed,
+// while the face is scanned. A new photo for a step keeps this layout, so only the photo changes.
 function setFace(key, state, face = null) {
   const step = steps[key];
   faces[key] = face;
   step.dataset.state = state;
   say(key, MESSAGES[state] ?? "");
-  step.querySelector("[data-next]").hidden = !face || state === "scanning";
-  const done = Boolean(face) && state !== "scanning";
+  const next = step.querySelector("[data-next]");
+  next.hidden = !face;
+  next.disabled = state === "scanning";
+  const done = Boolean(face);
   const camera = step.querySelector("[data-camera]");
+  // Switched at once: a fade here would blur its label while it changes.
+  camera.style.transition = "none";
   camera.classList.toggle("pill-outline", done);
+  camera.offsetWidth; // applies the switch before the fade comes back for hover
+  camera.style.transition = "";
   // Once a face is in, "Use a different photo?" sits above and the two ways shorten to their names.
   camera.querySelector("span").textContent = done ? "Camera" : "Take a Selfie";
   step.querySelector("label.pill span").textContent = done ? "Photos" : "Choose a Photo";
@@ -141,23 +151,27 @@ const messageFor = (error) => {
   return "failed";
 };
 
-// Reads a photo into one step, or a two-person selfie into both.
+// Reads a photo into one step, or a photo of both people into both steps.
 // A newer photo for the same step wins over one still being read.
-// A selfie of both shows whole on step 1 and both faces are scanned on it at once,
-// so neither person is cast as the first.
+// A photo of both shows whole on step 1, and both faces are scanned on it at once.
+// That way neither person is cast as the first.
 const wide = steps.you.querySelector(".frame.wide");
 async function read(keys, source) {
   const ticket = Symbol("read");
   const both = keys.length === 2;
   if (both) {
     steps.you.dataset.together = "";
-    wide.style.aspectRatio = source.width / source.height; // 16:9 from a laptop, about 3:4 from a phone
+    wide.style.setProperty("--ratio", source.width / source.height); // 16:9 from a laptop camera, about 3:4 from a phone, any shape from the album
     wide.replaceChildren(source);
   }
-  keys.forEach((key) => { steps[key].ticket = ticket; setFace(key, "reading"); });
-  if (both) say("you", MESSAGES.readingBoth);
+  keys.forEach((key) => { steps[key].ticket = ticket; steps[key].querySelector("[data-next]").disabled = true; });
+  // A step shows "reading" only once that takes a moment, so a quick read never blinks the old photo
+  // and the buttons away. A photo of both shows at once, whole.
+  const reading = () => keys.forEach((key) => steps[key].ticket === ticket && setFace(key, "reading"));
+  if (both) { reading(); say("you", MESSAGES.readingBoth); }
+  const slow = both ? null : setTimeout(reading, 250);
   try {
-    const found = await readFaces(source, keys.length);
+    const found = await readFaces(source, keys.length).finally(() => { clearTimeout(slow); closeCamera(); });
     const live = keys.filter((key) => steps[key].ticket === ticket);
     live.forEach((key) => setFace(key, "scanning", found[keys.indexOf(key)]));
     if (both) say("you", MESSAGES.scanningBoth);
@@ -173,11 +187,24 @@ async function read(keys, source) {
     return keys.every((key) => steps[key].ticket === ticket);
   } catch (error) {
     const live = keys.filter((key) => steps[key].ticket === ticket);
-    live.forEach((key) => setFace(key, "empty"));
+    // A step that still shows its earlier face keeps it. Otherwise it is empty again.
+    live.forEach((key) => setFace(key, ready(key) ? steps[key].dataset.state : "empty", ready(key) ? faces[key] : null));
     if (live.length) say(keys[0], MESSAGES[messageFor(error)], "error");
     return false;
   } finally {
     if (both && steps.you.ticket === ticket) delete steps.you.dataset.together; // the result is next, or step 1 is back to one face
+  }
+}
+
+// A photo of both from the album, read like a selfie of both. It is opened first, since step 1
+// shows it whole while it is read. A HEIC file can take a few seconds to open.
+async function fromAlbum(file) {
+  try {
+    say("you", MESSAGES.readingBoth);
+    return await read(["you", "them"], await loadPhoto(file));
+  } catch (error) {
+    say("you", MESSAGES[messageFor(error)], "error");
+    return false;
   }
 }
 
@@ -297,10 +324,10 @@ function showResearch(who) {
 chips.forEach((chip) => chip.addEventListener("click", () =>
   showResearch(chip.getAttribute("aria-pressed") === "true" ? "none" : chip.dataset.who)));
 
-// Share shows the card first, and the preview's own button sends it: the phone's share sheet, or a
-// saved picture where a browser can't share files (most laptops). The card is drawn on the first
-// touch of Share, so the preview opens at once. The punchline matches the relationship picked on
-// What it means.
+// Share shows the card first, and the preview's own button sends it. That opens the phone's share
+// sheet, or saves the picture where a browser can't share files (most laptops). The card is drawn on
+// the first touch of Share, so the preview opens at once. The punchline matches the relationship
+// picked on What it means.
 const shareButton = document.querySelector(".share");
 const preview = document.querySelector("#share-preview");
 const previewImage = preview.querySelector("img");
@@ -313,7 +340,7 @@ const drawCard = () => makeCard({
 });
 // A card that failed to draw is dropped, so the next touch tries again.
 const card = () => (shareFile ??= drawCard().catch((error) => { shareFile = null; throw error; }));
-shareButton.addEventListener("pointerdown", () => card().catch(() => {})); // the click reports a failure
+shareButton.addEventListener("pointerdown", () => card().catch(() => {})); // the click handler reports any failure
 shareButton.addEventListener("click", async () => {
   const file = await card();
   previewImage.src = URL.createObjectURL(file);
@@ -328,18 +355,24 @@ sendButton.addEventListener("click", async () => {
 });
 preview.addEventListener("close", () => URL.revokeObjectURL(previewImage.src));
 
-for (const [key, step] of Object.entries(steps)) {
-  setFace(key, "empty");
-  const input = step.querySelector("input");
-  // After a photo is picked with the mouse or a finger, focus stays on the hidden file input and
-  // the browser draws the keyboard ring around its button. Keep that ring for keyboard users only.
-  step.querySelector(`label[for="${input.id}"]`).addEventListener("pointerdown", () => { input.dataset.pointer = ""; });
+// Hands each photo picked in a hidden file input to `pick`.
+// After a photo is picked with the mouse or a finger, focus stays on that input.
+// The browser then draws the keyboard ring around its button. Keep that ring for keyboard users only.
+function onPhoto(input, pick) {
+  document.querySelectorAll(`label[for="${input.id}"]`).forEach((label) => {
+    label.addEventListener("pointerdown", () => { input.dataset.pointer = ""; });
+  });
   input.addEventListener("blur", () => delete input.dataset.pointer);
   input.addEventListener("change", () => {
     const file = input.files[0];
     input.value = ""; // so picking the same file again still fires
-    if (file) read([key], file);
+    if (file) pick(file);
   });
+}
+
+for (const [key, step] of Object.entries(steps)) {
+  setFace(key, "empty");
+  onPhoto(step.querySelector("input"), (file) => read([key], file));
   const camera = step.querySelector("[data-camera]");
   camera.hidden = !hasCamera;
   camera.addEventListener("click", () => fromCamera([key]));
@@ -356,7 +389,8 @@ steps.you.querySelector("[data-next]").addEventListener("click", async () => {
 });
 steps.them.querySelector("[data-next]").addEventListener("click", showResult);
 
-// One selfie of both fills both steps and goes straight to the result.
+// One photo of both, chosen or taken, fills both steps and goes straight to the result.
+onPhoto(document.querySelector("#photo-both"), async (file) => { if (await fromAlbum(file)) showResult(); });
 const together = document.querySelector("[data-together]");
 together.hidden = !hasCamera;
 together.addEventListener("click", async () => { if (await fromCamera(["you", "them"])) showResult(); });
@@ -388,4 +422,6 @@ loadModel().catch(() => {});
 restore().then(() => {
   if (current === "intro") playIntro(document.querySelector("#intro"));
   else document.documentElement.classList.remove("intro-wait");
+  // A resumed screen shows once it is built and drawn, with its transitions off until then.
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("resuming")));
 });

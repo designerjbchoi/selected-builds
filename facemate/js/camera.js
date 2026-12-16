@@ -1,14 +1,14 @@
 // Selfie camera. Shows the front camera, coaches the pose while it runs, and
 // returns the photo as a canvas, or null if the person cancels.
 
-import { inspect, TIPS } from "./face.js?v=7ec6626b";
-import { writeSentences } from "./text.js?v=20a1865f";
-import { COACHING, FACE_TAGS, MISSED } from "./copy.js?v=0b7c35ab";
+import { inspect, TIPS } from "./face.js?v=ac016bd9";
+import { writeSentences } from "./text.js?v=2e1f6d5f";
+import { COACHING, FACE_TAGS, MISSED } from "./copy.js?v=fb949a60";
 
 const CHECK_EVERY_MS = 400;
-// A phone held upright. Its front camera gives a portrait picture; asked for 16:9 it cuts the sensor's sides
-// off, so it asks for the sensor's whole 4:3 instead. Zoom is left as the camera sets it: zooming out shrinks
-// the picture inside the view on some iPhones. Laptops keep their 16:9 webcam.
+// A phone held upright. Its front camera gives a portrait picture. Asked for 16:9, it cuts off the
+// sensor's sides, so the app asks for the sensor's whole 4:3 instead. Zoom is left as the camera
+// sets it: zooming out shrinks the picture inside the view on some iPhones. Laptops keep their 16:9 webcam.
 const phone = matchMedia("(max-width: 639px)");
 
 export class CameraError extends Error {}
@@ -75,6 +75,8 @@ async function coach(count, isOpen) {
 }
 
 // keys: whose photo this is ("you", "them" or both), so the ovals take that person's color.
+export const closeCamera = () => dialog.close();
+
 export async function takePhoto(keys) {
   const count = keys.length;
   let stream;
@@ -94,11 +96,9 @@ export async function takePhoto(keys) {
       shutter.disabled = true;
       const photo = grab();
       const { problem } = await inspect(photo, count).catch(() => ({ problem: null })); // the model failed: reading the photo says so
-      shutter.disabled = false;
       if (!open) return;
-      if (problem && !TIPS.includes(problem)) return warn(problem);
-      resolve(photo);
-      dialog.close();
+      if (problem && !TIPS.includes(problem)) { shutter.disabled = false; return warn(problem); }
+      resolve(photo); // the camera stays up until the photo is read (closeCamera), so the step never shows empty first
     };
     dialog.addEventListener("close", () => {
       open = false;
@@ -108,6 +108,7 @@ export async function takePhoto(keys) {
     }, { once: true });
   });
 
+  shutter.disabled = false;
   dialog.dataset.count = count;
   dialog.dataset.who = keys.join(" ");
   hint.dataset.tone = "";

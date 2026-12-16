@@ -1,5 +1,5 @@
 // Your picks: after the last person on Today's Palet, all of today's artworks are shown together,
-// two in a row, so the user can make the final choice in one place.
+// two in a row. So the user can make the final choice in one place.
 // Each card shows only the art, the name, how similar they are and the hashtags (no photos yet).
 // Tap a card to pick it (a colored edge and a check mark), tap again to unpick.
 // The people picked on the decision cards ("Ask to Match") start picked.

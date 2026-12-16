@@ -4,8 +4,8 @@
 //
 // Two ways to open the camera:
 // 1. Inside the app (getUserMedia). The browser only allows this on https or on localhost.
-// 2. If that is not allowed (for example http on a phone over Wi-Fi), a file box with
-//    capture="user" opens the phone's front camera right away, without the photo library.
+// 2. If that is not allowed (for example http on a phone over Wi-Fi), a file box with capture="user"
+//    is used. It opens the phone's front camera right away, without the photo library.
 import { el, button, phone } from './ui.js';
 
 const MAX_SIDE = 900;   // pixels on the long side. LocalStorage is small, so photos are made smaller

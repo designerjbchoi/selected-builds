@@ -1,5 +1,5 @@
-// Keeps this visit (the faces read so far, the screen and the chosen relationship) in the
-// tab's own storage, so a reload picks up where it left off. The storage stays on the
+// Keeps this visit in the tab's own storage: the faces read so far, the screen and the
+// chosen relationship. A reload then picks up where it left off. The storage stays on the
 // device and is cleared when the tab closes.
 const KEY = "facemate";
 

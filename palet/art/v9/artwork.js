@@ -53,8 +53,8 @@ function run(container, pic, { width, height, animate = false, playOnce = false,
       p.drawingContext.imageSmoothingEnabled = true;
       p.drawingContext.imageSmoothingQuality = 'high';
       if (animate) {
-        // the motion's layers are 600 x 600. Made more than twice bigger on the screen (the art on the whole screen),
-        // their pixels showed as blocks, so there they are made twice as sharp
+        // the motion's layers are 600 x 600. On the whole screen the art is more than twice that size,
+        // and their pixels showed as blocks. So there they are made twice as sharp
         scene = buildScene(p, pic, scale * sharpness > 2 ? 2 : 1);
         p.frameRate(FPS);
         if (paused) p.noLoop(); // draw runs one time, so the first picture still shows

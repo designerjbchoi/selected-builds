@@ -117,10 +117,10 @@ const STILL_SIDE = 600;
 const STILL_DENSITY = 1.5;
 
 // places a picture of the art (width x height, the square still picture if left out) the way the moving art
-// fills a box: its longer side as long as the box's longer side, in the middle. This is done by measuring the box,
-// not with object-fit, because on an iPhone the still picture sat a little differently and the art jumped when the
-// moving art took over. It runs again whenever the box changes size, and before the screen is drawn, so the first
-// picture is right
+// fills a box. Its longer side is as long as the box's longer side, and it sits in the middle. It measures the
+// box instead of using object-fit. With object-fit, the still picture sat a little differently on an iPhone, and
+// the art jumped when the moving art took over. It runs again whenever the box changes size and before the screen
+// is drawn, so the first picture is right
 function fitStill(box, copy, width = STILL_SIDE, height = width) {
   const fit = () => {
     if (!copy.isConnected) { if (seen) observer.disconnect(); return; }
@@ -161,8 +161,8 @@ function makeStill(analysis, seed) {
   return copy;
 }
 
-// draws the still pictures of these people ahead of time, one at a time with a short break in between,
-// so the wait screen keeps moving. people: [{ analysis, id }] (or { analysis, seed } for the user)
+// draws the still pictures of these people ahead of time. It draws one at a time with a short break in
+// between, so the wait screen keeps moving. people: [{ analysis, id }] (or { analysis, seed } for the user)
 export function preloadStills(people) {
   const queue = people.filter((x) => x && x.analysis && !stills.has(String(x.seed ?? x.id)));
   return new Promise((done) => {
@@ -240,8 +240,8 @@ export function takeMovingArt(box, name) {
 
 // ---------- an art kept for the whole day ----------
 // The user's own art in the large view (Your art) is the same all day. Making its moving art each time the view
-// opened made it stand still for a moment on a phone and then start. So it is made once, kept in a hidden box
-// (away from the screen changes), lent to the view while it is open, and put back when it closes
+// opened made it stand still for a moment on a phone and then start. So it is made once and kept in a hidden box,
+// away from the screen changes. It is lent to the view while it is open and put back when it closes.
 // The same is done for the other person's art, made while their profile is on the screen. Each one takes some
 // of the phone's memory, so only the last few are kept
 const keptArt = new Map(); // which art -> { sketch, holder, lent }, the oldest first
@@ -296,7 +296,7 @@ export function releaseArt(sketch) {
 }
 
 // stops the moving art in this box while a bigger view of it is open (so the phone draws only one art at a time).
-// Gives back what the view needs to go on from the same picture: showIn(box) puts a copy of the picture there,
+// Gives back what the view needs to go on from the same picture. showIn(box) puts a copy of the picture there,
 // frame is its place in the motion, and resume() starts the art again. null if the box has no moving art
 export function pauseArtIn(box) {
   const sketch = [...looping].find((s) => box.contains(s.canvas));
@@ -340,8 +340,8 @@ function mergedInBox(box, analysisA, seedA, analysisB, seedB, options) {
 // a name made safe for a file name: letters, numbers and dashes only (spaces become dashes)
 const fileWord = (text) => String(text).trim().replace(/\s+/g, '-').replace(/[^\p{L}\p{N}-]/gu, '') || 'Them';
 
-// makes a still picture of one person's art as a JPEG file (1080 x 1350 in shape, a phone photo shape,
-// drawn at double sharpness), so the user can keep it. The art is drawn in a hidden box, then the box is removed.
+// makes a still picture of one person's art as a JPEG file, so the user can keep it. Its shape is 1080 x 1350
+// (a phone photo shape), drawn at double sharpness. The art is drawn in a hidden box, then the box is removed.
 // The download names: Palet_My-Art_2026-11-17.jpg, Palet_My-Art_Video_2026-11-17.mp4,
 // Palet_Art-with-Zoe_2026-11-17.jpg, Palet_Art-with-Zoe_Video_2026-11-17.mp4
 function artImageFile(analysis, seed, { width = 1080, height = 1350 } = {}) {
@@ -405,8 +405,8 @@ export function ourArtFiles(analysisA, seedA, analysisB, seedB, partner) {
   ]));
 }
 
-// the moving art as a video file. It is the 5-second loop played VIDEO_LOOPS times (10 seconds), starting and
-// ending on the same picture, so it also loops smoothly when a phone plays it again and again.
+// the moving art as a video file. It is the 5-second loop played VIDEO_LOOPS times (10 seconds). It starts and
+// ends on the same picture, so it also loops smoothly when a phone plays it again and again.
 const VIDEO_LOOPS = 2;
 
 // one person's moving art as a video, the same size as the still picture
@@ -422,8 +422,8 @@ function mergedVideoFile(analysisA, seedA, analysisB, seedB, { width = 1080, hei
 }
 
 // records the art while it moves in a hidden box. MP4 when the browser can make it (Safari, new Chrome),
-// otherwise WebM. The picture shown always follows the clock, so the video is exactly 10 seconds and moves
-// at the right speed even on a slow phone (a slow phone just skips a few pictures).
+// otherwise WebM. The picture shown always follows the clock. So the video is exactly 10 seconds and moves
+// at the right speed, even on a slow phone (a slow phone just skips a few pictures).
 // Making it takes as long as the video (10 seconds), so start it early.
 // iPhone Safari made blocky videos at 4 Mbps (a laptop did not), because the fine paper grain and the many thin
 // strokes need many bits. 16 Mbps keeps them clean. A 10-second video is then about 20 MB

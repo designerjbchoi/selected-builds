@@ -13,8 +13,8 @@ export function zoomButton(label, analysis, seed) {
     onclick: (event) => openFullArt(label, analysis, seed, event.currentTarget.parentElement) }, zoomIcon());
 }
 
-// card: where the art is now. Its art stops behind the view, and the view goes on from the same picture
-// (making it start again from its first picture looked like a stop and a rush)
+// card: where the art is now. Its art stops behind the view, and the view goes on from the same picture.
+// Starting it again from its first picture looked like a stop and a rush
 function openFullArt(label, analysis, seed, card) {
   const opener = document.activeElement; // the keyboard goes back here when the view closes
   const small = card ? pauseArtIn(card) : null;

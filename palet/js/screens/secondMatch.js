@@ -9,8 +9,8 @@ import { sharedKeywords } from '../matching.js';
 import { pointsFor, preparePoints } from '../points.js';
 import { meButton } from './me.js';
 
-// Privacy: other people's photos, profile and journal can't be selected, copied, dragged or saved here,
-// and when the app goes into the background (the app switcher picture) the screen is blurred (main.js).
+// Privacy: other people's photos, profile and journal can't be selected, copied, dragged or saved here.
+// When the app goes into the background (the app switcher picture), the screen is blurred (main.js).
 // This happens quietly, with no message about it.
 export const guard = (screen) => {
   screen.addEventListener('contextmenu', (event) => event.preventDefault());
@@ -87,7 +87,7 @@ function textRect(nodes) {
     top: Math.min(...rects.map((q) => q.top)), bottom: Math.max(...rects.map((q) => q.bottom)) };
 }
 
-// "Your request is with {name}": a little bird in the brand colors flies down from the top left, and the words appear with a small
+// "Your request is with {name}": a little bird in the brand colors flies down from the top left. The words appear with a small
 // brush. Then the bird lands on the words, picks the brush up in its beak and flies away, and the screen fades out.
 // About 3.3 seconds. People who ask for less motion just see the words for a moment.
 async function requestSent(root, person, isCurrent) {
@@ -169,7 +169,7 @@ async function requestSent(root, person, isCurrent) {
 }
 
 // The celebration on "You and {name} matched!": round drops of the brand colors shoot up from the bottom
-// left, the bottom middle and the bottom right, and spread evenly over the whole screen. They fall a little,
+// left, the bottom middle and the bottom right. They spread evenly over the whole screen. They fall a little,
 // then spread and soften like watercolor paint until they are gone. Where a drop passes over the words it turns
 // see-through, so the words stay easy to read. It plays once in about 3.6 seconds, behind the words.
 // People who ask for less motion don't see it.
@@ -300,7 +300,7 @@ export async function render(root, { go, isCurrent }) {
   }
 
   async function askToChat(p) {
-    // the "request sent" screen with the little bird. The words make no promise about time, so they fit
+    // the "request sent" screen with the little bird. The words make no promise about time. So they fit
     // the real app (the other person may reply hours later) and the prototype (the persona says yes at once)
     await requestSent(root, p, isCurrent);
     if (!isCurrent()) return;

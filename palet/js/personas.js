@@ -23,8 +23,8 @@ export async function loadTopics() {
   return topics;
 }
 
-// Downloads and unpacks photos ahead of time, so a screen can show them at once instead of an empty dark box
-// for a moment (a phone takes a while to load a big photo). The pictures are kept here so the phone keeps them ready.
+// Downloads and unpacks photos ahead of time, because a phone takes a while to load a big photo. Then a screen
+// can show them at once instead of an empty dark box for a moment. The pictures are kept here so the phone keeps them ready.
 const readyPhotos = new Map();
 export function preloadPhotos(urls) {
   return Promise.all(urls.filter(Boolean).map((url) => {

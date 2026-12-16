@@ -2,7 +2,7 @@
 // On a phone it opens the share sheet, where "Save 2 Items" puts both in Photos.
 // On a laptop it downloads both files into the Downloads folder.
 // The files are made only when the button is first tapped. Making them takes a while (the video takes 10 seconds)
-// and draws the art again and again, which made the moving art on the screen stop and stutter on a phone.
+// and draws the art again and again. On a phone, that made the moving art on the screen stop and stutter.
 // Once made, they are kept for the day (art.js), so the next tap saves at once.
 import { el, button, toast, sheet, wait } from './ui.js';
 

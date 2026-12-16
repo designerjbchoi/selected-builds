@@ -1,6 +1,6 @@
 // Making your art, in three steps:
-// 1. A colorful wait screen while the journal is read. Its motion shows words turning into color:
-//    three lines of writing grow like typing, turn into coral, aqua and blue paint drops, and melt together.
+// 1. A colorful wait screen while the journal is read. Its motion shows words turning into color.
+//    Three lines of writing grow like typing, turn into coral, aqua and blue paint drops, and melt together.
 // 2. The user's own art shows in a big rounded box and keeps moving (with a stop button). The user can keep a still
 //    picture and a 10-second video of it (to Photos on a phone, to the Downloads folder on a laptop). "Continue" goes on.
 // 3. A different colorful wait screen while today's people are found. Its motion shows the user's palette
@@ -158,10 +158,10 @@ export async function render(root, { go, isCurrent }) {
       const matches = findMatches(state.profile, state.filters, state.analysis, personas, state.seed);
       if (!isCurrent()) return;
       save({ matches, matchIndex: 0, asked: [], seen: [] });
-      // while this wait screen plays, the still pictures of everyone's art (and the user's) are drawn ahead,
-      // so Today's Palet, the picks and the profiles show their art at once
+      // while this wait screen plays, the still pictures of everyone's art (and the user's) are drawn ahead.
+      // Then Today's Palet, the picks and the profiles show their art at once
       const people = [{ analysis: state.analysis, seed: state.seed }, ...matches.map((m) => ({ analysis: m.analysis, id: m.id }))];
-      // the user, the first person and the next one are waited for, and the first person's moving art is made too,
+      // the user, the first person and the next one are waited for. The first person's moving art is made too,
       // so the first card moves at once. Each card then makes the next person's still picture
       await Promise.all([wait(Math.max(0, MIN_MS - (Date.now() - started))),
         preloadStills(people.slice(0, 3)).then(() => { if (isCurrent()) prepareFirstCard(matches[0]); })]);

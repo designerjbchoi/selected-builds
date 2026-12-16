@@ -32,7 +32,7 @@ For the art and the matching, the model only labels writing with keywords. My co
 
 ## A fixed list of 30 keywords, each backed by the user's words
 
-The model can use only 30 keywords, five in each of six categories. Each keyword must quote the user's own writing, and the server drops any keyword whose quote is not in the text. The journal is read three times at once, and only keywords that at least two readings agree on are kept (if none do, the most common one stays).
+The model can use only 30 keywords, five in each of six categories. Each keyword must quote the user's own writing, and the server drops any keyword whose quote is not in the text. The journal is read three times at once. Only keywords that at least two readings agree on are kept (if none do, the most common one stays).
 
 - **Instead of:** six value scales combined with a weighted formula.
 - **Why:** one list drives the art, the matching and the shared keywords on each card, so any two people are compared the same way. The quotes let a user, or me, check every label.

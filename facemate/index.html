@@ -10,16 +10,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=8e578b30">
-  <link rel="stylesheet" href="css/circles.css?v=47f1a822">
+  <link rel="stylesheet" href="css/style.css?v=1cdd2a10">
+  <link rel="stylesheet" href="css/circles.css?v=d7f3c7e0">
   <script src="https://unpkg.com/ml5@1.5.1/dist/ml5.min.js" integrity="sha384-yitDmB95UUgzHk1v/l+YmRDC38SZTdbF2ZCkMQpgb05FpirTLYAXXw8SyzaJc/Ov" crossorigin="anonymous" defer></script>
-  <script src="js/app.js?v=56778c29" type="module"></script>
-  <!-- Hide the opening screen until its dots have gathered, so the logo doesn't flash first.
-       Skipped for reduced motion. A timer shows it anyway if the animation never runs. -->
+  <script src="js/app.js?v=604701ea" type="module"></script>
+  <!-- After a reload on a later screen, the page stays hidden until that screen is back, so the
+       opening screen never flashes first. Otherwise the opening screen waits for its dots to gather,
+       so the logo doesn't flash first. Skipped for reduced motion. A timer shows it anyway if the
+       animation is slow to start, and the animation then doesn't play. -->
   <script>
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("intro-wait");
-      setTimeout(() => document.documentElement.classList.remove("intro-wait"), 4000);
+    const root = document.documentElement;
+    try {
+      const screen = JSON.parse(sessionStorage.getItem("facemate"))?.screen;
+      if (screen && screen !== "intro") root.classList.add("resuming");
+    } catch {}
+    if (!root.classList.contains("resuming") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("intro-wait");
+      setTimeout(() => root.classList.remove("intro-wait"), 4000);
     }
   </script>
 </head>
@@ -36,7 +43,7 @@
     <button class="back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <section id="intro" class="screen">
       <canvas class="splash" aria-hidden="true"></canvas>
-      <h1><img class="logo" src="assets/facemate-logo.png" width="753" height="142" alt="FaceMate"></h1>
+      <h1><img class="logo" src="assets/facemate-logo.png?v=cb00f6a5" width="753" height="142" alt="FaceMate"></h1>
       <p class="lead"><span class="sentence">Couples, friends, family, anyone special.</span> <span class="sentence"><mark>Curious how much your faces match?</mark></span></p>
       <button class="pill" type="button" data-go="you" data-reset="you them">Let's Find Out</button>
     </section>
@@ -53,8 +60,13 @@
         <p class="redo">Use a different photo?</p>
         <button class="pill" type="button" data-camera hidden><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Take a Selfie</span></button>
         <label class="pill pill-outline" for="photo-you"><svg class="icon" aria-hidden="true"><use href="#icon-photo"/></svg><span>Choose a Photo</span></label>
-        <button class="text-button together" type="button" data-together hidden>Both here? Take a selfie together!</button>
+        <div class="together">
+          <p class="question">Two of you, one photo?</p>
+          <button class="pill pill-outline" type="button" data-together hidden aria-label="Take one selfie of you both"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Camera</span></button>
+          <label class="pill pill-outline" for="photo-both"><svg class="icon" aria-hidden="true"><use href="#icon-photo"/></svg><span>Photos</span></label>
+        </div>
       </div>
+      <input class="visually-hidden" id="photo-both" type="file" accept="image/*" aria-label="Choose one photo of you both">
     </section>
 
     <section id="them" class="screen step" data-slot="them" hidden>

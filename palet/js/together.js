@@ -1,9 +1,9 @@
 // The merged art surprise, the first time a chat room opens.
 //   1. "Your palette and {name}'s palette become one"
 //   2. A blank sheet of paper shows, and the merged art is painted on it little by little, one part at a time.
-//      Each new part spreads in slowly like wet paint over what is already there. Each part says which
-//      keyword made it: both palettes (personality), the flow (lifestyle), each brush (values), each person's
-//      particles (hobbies), each line (tastes), the paper grain, and at the end the art starts to move.
+//      Each new part spreads in slowly like wet paint over what is already there. Each part says which keyword
+//      made it. The parts: both palettes (personality), the flow (lifestyle), each brush (values), each
+//      person's particles (hobbies), each line (tastes) and the paper grain. At the end the art starts to move.
 //   3. When it is finished and moving: "Save to Photos" (or "Download Our Art", a still picture and a 10-second
 //      video) and "Start Chatting".
 //   4. "Start Chatting" lays a soft white veil over the art while the chat shows, so it turns into the chat background.
@@ -19,8 +19,8 @@ import { el, button, wait, phone } from './ui.js';
 import { keepArtButton, saveLabel } from './keepArt.js';
 import { NATURE_WORDS, DAYS_WORDS, VALUE_WORDS, BRUSH_WORDS, HOBBY_WORDS, PARTICLE_WORDS, TASTE_WORDS, GRAIN_WORDS, capital, mainKeyword } from './artWords.js';
 
-// Short, friendly words for each keyword and what it paints (artWords.js). Each caption is a few words, so it can be
-// read in the 2 seconds it shows: a short title and an even shorter line under it.
+// Short, friendly words for each keyword and what it paints (artWords.js). Each caption is a short title and an
+// even shorter line under it. So it can be read in the 2 seconds it shows.
 
 // the key that holds a value, such as the keyword behind a brush
 const keyOf = (table, value) => Object.keys(table).find((key) => table[key] === value);
@@ -62,17 +62,17 @@ function makeSteps(pic, me, them, theirName) {
     const theirs = steps[i].title.replace(`${theirName}’s `, '');
     if (yours === theirs) steps[i] = { ...steps[i], title: `${steps[i].title}, too`, sub: i === 5 ? `even more ${steps[i].sub.replace(/^(tiny|little|happy|floating) /, '')}!` : steps[i].sub };
   }
-  // each step keeps everything the steps before it painted. The palette spots and the flow lines are only guides,
-  // so they get a little fainter with every brush and are gone by the time the particles come
+  // each step keeps everything the steps before it painted. The palette spots and the flow lines are only guides.
+  // They get a little fainter with every brush and are gone by the time the particles come
   const SPOTS = [1, 0.7, 0.4, 0.18];
   const FLOW = [0, 1, 0.5, 0.2];
   return steps.map((step, i) => ({ ...step, upTo: steps.slice(0, i + 1), spots: SPOTS[i] ?? 0, flow: FLOW[i] ?? 0 }));
 }
 
-// the first step: each person's four ink colors (from their personality) as big soft spots of watercolor,
-// yours from the left and theirs from the right, melting together in the middle on the shared paper.
+// the first step: each person's four ink colors (from their personality) as big soft spots of watercolor.
+// Yours come from the left and theirs from the right, and they melt together in the middle on the shared paper.
 // strength makes them fainter in the later steps. It also remembers where each spot is on the screen,
-// so the first step can let the color spread out from the middle of each spot
+// so the color can spread out from the middle of each spot
 let spotsOnScreen = [];
 function paintPalettes(p, pic, me, them, strength = 1) {
   const ctx = p.drawingContext;
@@ -154,7 +154,7 @@ function paintStep(p, pic, step, me, them) {
   if (accentPeople.length) paintAccents({ ...pic, people: accentPeople }, p);
 }
 
-// Shows a new picture over the old one little by little, like wet paint spreading on paper: soft round patches
+// Shows a new picture over the old one little by little, like wet paint spreading on paper. Soft round patches
 // open up one after another until the whole new picture is there. "spots" (optional) are the places the patches
 // start from. Without them the patches sit all over the screen and open in a slow sweep.
 function spreadIn(show, target, spots, duration) {
@@ -331,8 +331,8 @@ export async function playTogether({ myAnalysis, mySeed, theirAnalysis, theirSee
   moving.append(motionToggle());
   releaseArt(loop);
   requestAnimationFrame(() => moving.classList.add('on'));
-  // the picture and the video for saving are made only when the save button is tapped (keepArt.js), so the
-  // moving art keeps moving smoothly until then
+  // the picture and the video for saving are made only when the save button is tapped (keepArt.js).
+  // Until then, the moving art keeps moving smoothly
   title.textContent = 'Now it’s alive!';
   sub.textContent = 'One of a kind, like you two';
   show(caption);
@@ -350,7 +350,7 @@ export async function playTogether({ myAnalysis, mySeed, theirAnalysis, theirSee
 
   // 5. the chat is built under the art first (chat.js), then finish() is called. The white veil comes over the art
   // and, at the same time, the art fades away to show the chat that is already there. Its background is the same
-  // art under the same white veil, so the art just seems to turn into the chat background while the chat appears
+  // art under the same white veil. So the art just seems to turn into the chat background while the chat appears
   hide(actions);
   moving.querySelector('.motion-toggle')?.remove();
   return async function finish() {

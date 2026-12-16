@@ -8,7 +8,7 @@ On 19 November 2026, I tested the working prototype with five people. This was a
 - **Setting:** one session each, in a quiet, empty room on the same campus. Each tester used Palet on my iPhone, opened from its home screen icon so it felt like a real app. Testers knew that the 50 people in the app are fictional.
 - **Pilot:** the first session was planned as a pilot. Nothing needed to change, so it counts like the others.
 - **Instruction:** I did not read out tasks, so I could see whether people found their own way. They got one instruction, spoken and printed: "Use this app like your own dating app. Keep going until you send a message to someone you matched with. Pick as many people as you like. If you get stuck, try first, then ask me."
-- **Tasks:** for my notes, I tracked five tasks in the order of a real first day, each scored as done alone, done after a hint or not done. A session counted as finished when the chat opened.
+- **Tasks:** for my notes, I tracked five tasks in the order of a real first day. Each was scored as done alone, done after a hint or not done. A session counted as finished when the chat opened.
 - **Interview:** five ratings from 1 to 5, then five open questions: words before photos, what helped people decide, AI reading their writing, the AI opener, and anything confusing or slow.
 
 ### Evidence and analysis
@@ -55,7 +55,7 @@ The number after each theme is how many testers showed or spoke about it.
 - **Less pressure when words come first (4 of 5):** one tester said, "You feel like less pressure because you can just focus on what that person has to say." Photos still mattered once they appeared. Putting words first changed when looks came in. It did not remove them.
 - **Art and hashtags decide (5 of 5):** everyone who explained a choice mentioned the art or the hashtags. Nobody mentioned the similarity percentage. The app records agree. Two testers chose the highest percentage, and one chose one of two people tied at the top. The other two chose people below the top, one of them the lowest.
 - **A familiar gesture with a new meaning (3 of 5):** see the next section.
-- **The AI opener helps, but feels less genuine (5 of 5):** all five talked about it. It removes the hard first line, but most also found it less natural than a person's message, and one tester said it read as AI-written.
+- **The AI opener helps, but feels less genuine (5 of 5):** all five talked about it. It removes the hard first line. But most also found it less natural than a person's message, and one tester said it read as AI-written.
 - **Mixed views on AI reading journals (4 of the 4 who answered):** three of the four felt some unease, but everyone still wrote the journal and both follow-ups.
 - **It suits creative people (2 of 5):** a strength at an art school, and also a sign of who the test reached.
 

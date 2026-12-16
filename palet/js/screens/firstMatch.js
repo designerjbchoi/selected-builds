@@ -1,5 +1,5 @@
-// Today's Palet: one person per screen. Their art is shown large and keeps moving (the stop button is at its top right,
-// the magnifier next to it opens it on the whole screen). Under it: their name, hashtags, how similar you are,
+// Today's Palet: one person per screen. Their art is shown large and keeps moving. The stop button is at its top right,
+// and the magnifier next to it opens it on the whole screen. Under it: their name, hashtags, how similar you are,
 // what was found in both journals, and your own art. Not Now and Ask to Match stay at the bottom.
 // The real merged artwork stays hidden until the final match.
 import { state, save } from '../state.js';

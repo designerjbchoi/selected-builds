@@ -27,7 +27,7 @@ export function showFinalScreen() {
       el('p', {}, 'That’s the end of the Palet demo.')),
     reset);
   phone().append(node);
-  // the screen itself takes the focus, not Reset: it can open while the user is typing in the chat, and an Enter
+  // the screen itself takes the focus, not Reset. It can open while the user is typing in the chat, and an Enter
   // meant for a message pressed Reset and cleared everything. Tab still reaches Reset
   node.focus();
 }

@@ -8,8 +8,8 @@
   --muted: #64736c;
   --accent: #c6ff95;      /* fresh lime: you. Logo "Face", step 1, the result */
   --white: #fff;
-  --rose: #f6dde2;       /* dusty rose: them. Logo "Mate", step 2, the meaning, the rose buttons, hearts. Needs a green edge on the mint white */
-  --error: #c42b1c;      /* problems only: a photo that can't be used. 5.3:1 on the mint white */
+  --rose: #f6dde2;       /* dusty rose: them. Logo "Mate", step 2, What it means, the rose buttons, hearts. Needs a green edge on the mint white */
+  --error: #d0352a;      /* problems only: a photo that can't be used. The brightest red that keeps 4.6:1 on the mint white */
   /* Background circles use lime and rose as they are, a little lighter, or a little softer (toward the mint). */
   --accent-light: color-mix(in srgb, var(--accent) 65%, var(--white));
   --accent-soft: color-mix(in srgb, var(--accent) 65%, var(--bg));
@@ -30,15 +30,15 @@
   --touch: 44px;       /* the smallest touch target: round icons, chips, links */
   --glass: rgb(255 255 255 / 0.45); /* the empty photo places, lighter than the mint */
   /* Empty places are outlined with small round dots, the brand's circles, never
-     dashes. Browsers draw dotted borders as squares, so each outline is an SVG
-     mask with its dots spaced evenly all round, painted in the outline color. */
+     dashes. Browsers draw dotted borders as squares. So each outline is an SVG
+     mask with evenly spaced dots, painted in the outline color. */
   --dots-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 272 272'%3E%3Cpath d='M20 1.5H252A18.5 18.5 0 0 1 270.5 20V252A18.5 18.5 0 0 1 252 270.5H20A18.5 18.5 0 0 1 1.5 252V20A18.5 18.5 0 0 1 20 1.5Z' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-dasharray='0 1' pathLength='134'/%3E%3C/svg%3E");
   --dots-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 1.25A18.75 18.75 0 1 1 20 38.75A18.75 18.75 0 1 1 20 1.25Z' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='0 1' pathLength='21'/%3E%3C/svg%3E");
   --dots-oval: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 100'%3E%3Cpath d='M37.5 1.5A36 48.5 0 1 1 37.5 98.5A36 48.5 0 1 1 37.5 1.5Z' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='0 1' pathLength='56'/%3E%3C/svg%3E");
 
-  /* Type scale. On a phone, held close and read in one hand, nothing is under 13px, small reading
-     text is 15px and buttons 16px, the same floor as Palet. Laptops keep the tighter 12, 13 and 15px
-     (set at 640px and up). */
+  /* Type scale. On a phone, held close and read in one hand, nothing is under 13px.
+     Small reading text is 15px and buttons 16px, the same floor as Palet.
+     Laptops keep the tighter 12, 13 and 15px (set at 640px and up). */
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-md: 1rem;
@@ -59,9 +59,9 @@
 html { background: var(--bg); color: var(--ink); font-family: var(--font); }
 
 /* Two people, two colors, like the logo: lime for you, rose for them. Each screen
-   takes one as its spark (button letters, title outline, photo edge, hovers), so the
-   two share the interface about 55 to 45. Every button into the result wears its lime:
-   Reveal the Score and Back to the Score. */
+   takes one as its spark: button letters, title outline, photo edge and hovers.
+   Overall the two share the interface about 55 to 45. Both buttons that lead to the
+   result use lime: Reveal the Score and Back to the Score. */
 :root,
 #them [data-next],
 #insight [data-go="result"] { --spark: var(--accent); }
@@ -84,15 +84,15 @@ main { width: 100%; max-width: 760px; flex: 1; display: grid; overflow-x: clip; 
 
 p { margin: 0; text-wrap: balance; }
 
-/* Sentences in short centered messages (text.js) wrap as whole pieces: two that fit share a line,
-   otherwise the next one starts a new line, so no line starts with the leftover words of the one before.
-   A sentence that needs two lines splits evenly, so it never ends on a short line. */
+/* Sentences in short centered messages (text.js) wrap as whole pieces. Two that fit share a line,
+   otherwise the next one starts a new line. This way no line starts with the leftover words of
+   the sentence before. A sentence that needs two lines splits evenly, so it never ends on a short line. */
 .sentence { display: inline-block; text-wrap: balance; }
 
-/* The highlighter: a marker stroke across the lower half of the letters, never a box, since a box
-   reads as a button. It takes the screen's color (--spark) unless the line sets --highlight: the
-   takeaway's second sentence is rose, the closest part sits on the rose card so it is lime.
-   The stroke goes on the words themselves, so it ends where they end on every line: a step's
+/* The highlighter: a marker stroke across the lower half of the letters. Never a box, since a box
+   reads as a button. It takes the screen's color (--spark) unless the line sets --highlight.
+   The takeaway's second sentence is rose. The closest part sits on the rose card, so it is lime.
+   The stroke goes on the words themselves, so it ends where they end on every line. A step's
    message carries it on each sentence (text.js), the intro question on a <mark>. */
 mark,
 .step[data-state^="ready"] .status .sentence,
@@ -127,10 +127,10 @@ mark,
    or further from it, sets --above to that distance. */
 .screen > * { margin-block: calc(var(--above, var(--gap)) - var(--gap)) 0; }
 
-/* Only the intro sits in the middle, a little above it (the bottom margin lifts it by half:
-   20px on a phone, 44px on a laptop), since a block placed exactly in the middle looks low.
+/* Only the intro sits in the middle, a little above it, since a block placed exactly in the middle
+   looks low. The bottom margin lifts it by half: 20px on a phone, 44px on a laptop.
    The other screens start at the top, so status messages of different lengths don't shift
-   the photo frames. The question's and button's gaps, set by eye per device, live here too. */
+   the photo frames. The question's and button's gaps live here too, set by eye per device. */
 #intro {
   align-self: center;
   margin-bottom: calc(var(--space) * 5);
@@ -140,8 +140,8 @@ mark,
 
 [hidden] { display: none !important; } /* hidden always wins, even over a rule that sets display */
 
-/* Round icon stickers: Back and Share. Their middle lines up with the middle of the photo pair at
-   the top of the steps (40px tall, 8px above the screen's edge), on every screen. */
+/* Round icon stickers: Back and Share. On every screen, their middle lines up with the middle of
+   the photo pair at the top of the steps. The pair is 40px tall and sits 8px above the screen's edge. */
 .back,
 .share {
   position: absolute;
@@ -157,8 +157,8 @@ mark,
   cursor: pointer;
 }
 
-/* Back: rose on every screen, top left. On a phone's What it means the title runs the full width,
-   so there it takes a row of its own, 16px above the title. */
+/* Back: rose on every screen, top left. On a phone's What it means, the title runs the full width.
+   So there Back takes a row of its own, 16px above the title. */
 .back { left: 0; background: var(--rose); }
 
 :is(.back, .share) svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -176,14 +176,17 @@ mark,
 }
 
 /* Intro */
-/* The logo spans exactly the tagline under it: the tagline is 17.7em wide in its own size, so the
-   logo takes that size and width and stays matched on phones and laptops. */
+/* The logo is exactly as wide as the tagline under it. The tagline measures 17.7em in its own size.
+   The logo takes that size and width, so the two stay matched on phones and laptops. */
 .logo { display: block; max-width: 100%; width: 17.7em; height: auto; font-size: var(--text-lg); }
 
 /* The opening draws its grains over the whole screen, then hands over to the logo. */
 .splash { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .intro-wait #intro > :not(.splash) { opacity: 0; }
+/* A reload on a later screen: hidden until that screen is rebuilt, and nothing animates into place. */
+.resuming :is(main, footer), .resuming body::before { visibility: hidden; }
+.resuming * { transition: none !important; }
 
 /* Set line breaks: the list and the question each get their own line. */
 .lead .sentence { display: block; }
@@ -217,7 +220,7 @@ mark,
   color: var(--spark);
   font: 600 var(--text-md)/1.2 var(--display);
   letter-spacing: 1.2px;
-  text-indent: 1.2px; /* letter spacing also follows the last letter; the same indent keeps the word centered */
+  text-indent: 1.2px; /* letter spacing also follows the last letter, so the same indent keeps the word centered */
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
@@ -239,7 +242,8 @@ mark,
 
 /* One keyboard focus ring for everything that can be pressed. */
 :is(.pill, .chip, .back, .share, .text-button, .how summary):focus-visible,
-.step:has(input:focus-visible:not([data-pointer])) label.pill { outline: 3px solid var(--ink-strong); outline-offset: 3px; }
+.step:has([id^="photo-"]:not(#photo-both):focus-visible:not([data-pointer])) label.pill,
+.step:has(#photo-both:focus-visible:not([data-pointer])) .together label { outline: 3px solid var(--ink-strong); outline-offset: 3px; }
 
 .pill-outline {
   background: var(--white);
@@ -275,8 +279,8 @@ mark,
 /* The heart between the two faces: rose with a green edge, like the celebration hearts. */
 .pair-heart { width: 16px; height: 16px; overflow: visible; fill: var(--rose); stroke: var(--brand); stroke-width: 1.8; stroke-linejoin: round; }
 
-/* What a step title introduces sits 24px under it, a little closer than the 32px between other parts,
-   and the title sits 24px under the two photo circles, so the two read as one heading. */
+/* A step title sits 24px under the two photo circles, so they read as one heading. What the title
+   introduces also sits 24px under it, a little closer than the 32px between other parts. */
 .step-title { color: var(--brand); font: 600 var(--text-title)/1.15 var(--display); --outline: var(--spark); --outline-width: 0.14em; }
 .step .frame,
 .step-title + .card,
@@ -325,7 +329,8 @@ mark,
 .step[data-state="reading"] .placeholder { animation: pulse 1s ease-in-out infinite alternate; }
 
 /* A step's message has more room than other parts: 40px under the frame, 44px over the buttons. */
-.status { max-width: 36ch; text-wrap: balance; color: var(--muted); font: 500 var(--text-md)/1.35 var(--display); --above: calc(var(--gap) + var(--space)); }
+/* At least one line of the larger ready message tall, so the buttons don't move when it comes in. */
+.status { min-height: calc(var(--text-lead) * 1.35); max-width: 36ch; text-wrap: balance; color: var(--muted); font: 500 var(--text-md)/1.35 var(--display); --above: calc(var(--gap) + var(--space)); }
 .status + .actions { --above: calc(var(--space) * 5.5); }
 
 #them .status { --tilt: 1.5deg; }
@@ -333,7 +338,7 @@ mark,
 .step[data-state^="ready"] .status { color: var(--ink-strong); font-size: var(--text-lead); font-weight: 700; }
 
 .status[data-tone="error"],
-.camera-hint[data-tone="error"] { color: var(--error); font-weight: 700; }
+.camera-hint[data-tone="error"] { color: var(--error); font-weight: 600; }
 
 /* The buttons sit 28px under the part above them, a little closer than the 32px gap. Under a message
    they keep the message's own distance (.status + .actions, .summary + .actions). */
@@ -341,17 +346,19 @@ mark,
 
 /* With a face in place, Next leads. Below it a short question, then the two ways to
    try another photo side by side. */
-.step[data-state^="ready"] .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.step:is([data-state^="ready"], [data-state="scanning"]) .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .actions > :is([data-next], .redo, .together) { grid-column: 1 / -1; }
 
-.step[data-state^="ready"] .pill-outline { padding-inline: calc(var(--space) * 1.5); }
+:is(.step[data-state^="ready"], .step[data-state="scanning"], .together) .pill-outline { padding-inline: calc(var(--space) * 1.5); }
 
 /* "Use a different photo?" sits 40px under the main button and 20px over the two buttons it
-   introduces (28px and 8px margins plus the 12px gap), so it reads with them. */
-.redo { margin-block: calc(var(--space) * 3.5) var(--space); color: var(--muted); font-family: var(--display); font-size: var(--text-md); font-weight: 500; }
+   introduces, so it reads with them. Each distance is a margin (28px, 8px) plus the 12px gap.
+   "Two of you, one photo?" reads the same way over its own two buttons. Both are deep green, so
+   the other ways to add a photo are easy to spot. */
+:is(.redo, .question) { margin-block: calc(var(--space) * 3.5) var(--space); color: var(--brand); font-family: var(--display); font-size: var(--text-md); font-weight: 500; }
 
-.step:not([data-state^="ready"]) .redo { display: none; }
+.step:not([data-state^="ready"], [data-state="scanning"]) .redo { display: none; }
 
 /* A link: green, with a thin underline 4px under the letters. */
 .text-button {
@@ -383,22 +390,25 @@ mark,
   paint-order: stroke fill;
 }
 
-/* A selfie of both, while it is read: its own title, the whole photo (in the camera view's shape,
-   set from the photo in app.js) with both faces scanned at once, and no buttons, since the result
-   comes next. */
+/* A photo of both, while it is read: its own title and the whole photo, with both faces scanned
+   at once. The photo keeps its own shape (--ratio, set in app.js) and is at most 400px tall,
+   so an upright album photo still fits the screen. No buttons, since the result comes next. */
 .both-title,
 .frame.wide { display: none; }
-.frame.wide { width: min(100%, 520px); aspect-ratio: 16 / 9; border-radius: 20px; border: 3px solid var(--spark); cursor: default; }
+.frame.wide { --ratio: 16 / 9; width: min(100%, 520px, 400px * var(--ratio)); aspect-ratio: var(--ratio); border-radius: 20px; border: 3px solid var(--spark); cursor: default; }
 .frame.wide::after { content: none; }
 .step[data-together] :is(.solo-title, label.frame, .actions) { display: none; }
 .step[data-together] .both-title { display: inline; }
 .step[data-together] .frame.wide { display: grid; }
 .step[data-together] .slot { animation: none; } /* neither circle waits to go first */
 
-/* The two-person selfie: a link 24px below the buttons (their 12px gap plus 12px). */
-.together { justify-self: center; margin-top: calc(var(--space) * 1.5); }
+/* One photo of both, taken or chosen: a question over two buttons side by side, like
+   "Use a different photo?" once a face is in. Without a camera, Photos takes the whole row. */
+.together { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
+.together .question { grid-column: 1 / -1; }
+.together [hidden] + .pill { grid-column: 1 / -1; }
 
-/* Only before your photo is in. Once it is, a two-person selfie would replace it. */
+/* Only before your photo is in. Once it is, a photo of both would replace it. */
 .step:not([data-state="empty"]) .together { display: none; }
 
 /* Pop-up windows: the camera and the share card preview. */
@@ -417,8 +427,8 @@ dialog::backdrop { background: color-mix(in srgb, var(--ink-strong) 55%, transpa
 .viewfinder { position: relative; overflow: hidden; border-radius: var(--radius-frame); background: var(--ink-strong); }
 
 /* Mirrored, like a phone's front camera. The photo is flipped and cut the same way.
-   The camera's full 16:9 width, alone or together, so both windows are the same size
-   and two people have room side by side. */
+   The view keeps the camera's full 16:9 width, alone or together. Both windows are
+   the same size, and two people have room side by side. */
 .viewfinder video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transform: scaleX(-1); }
 
 /* Oval guides show where the faces should go. */
@@ -453,8 +463,8 @@ dialog[data-count="2"] .oval:last-child::before { background: var(--rose); }
 }
 .face-tag[data-ready="true"] { --tag-fill: var(--brand); --tag-ink: var(--accent); }
 
-/* Together: smaller ovals near the edges (centers at about a quarter and three quarters of the
-   width) ask the two to lean back and give each other room. */
+/* Together: smaller ovals near the edges ask the two to lean back and give each other room.
+   Their centers sit at about a quarter and three quarters of the width. */
 dialog[data-count="2"] .guide { justify-content: space-between; gap: 0; padding-inline: 12%; }
 
 dialog[data-count="2"] .oval { height: 75%; align-self: center; }
@@ -463,33 +473,39 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
 
 .dialog-actions { display: flex; justify-content: center; gap: calc(var(--space) * 1.5); }
 
-/* Phones: the camera view takes the front camera's upright 4:3 picture whole (on a short phone the
-   window cuts a little off its top and bottom), so two faces fit side by side. The ovals are set by
-   width: alone 45% of it; together 40% each with 2% between them. About 30% of real upright selfies
-   of two (52 measured) show faces this far apart or more, so people lean in close but keep the phone
-   at a natural arm's length (about 35cm).
-   The selfie of both then shows a little narrower while it is read. Laptops keep the 16:9 view. */
+/* Phones: the camera view shows the front camera's upright 4:3 picture whole, so two faces fit
+   side by side. On a short phone the window cuts a little off its top and bottom.
+   The ovals are set by width: alone 45% of it, together 40% each with 2% between them.
+   About 30% of real upright selfies of two (52 measured) show faces this far apart or more.
+   So people lean in close but keep the phone at a natural arm's length (about 35cm).
+   A photo of both then shows a little narrower while it is read. Laptops keep the 16:9 view. */
 @media (max-width: 639px) {
   .viewfinder video { aspect-ratio: 3 / 4; max-height: calc(100svh - 240px); }
   .guide { inset: 0; align-items: center; }
   .oval { width: 45%; height: auto; }
   dialog[data-count="2"] .oval { width: 40%; height: auto; }
   dialog[data-count="2"] .guide { justify-content: center; gap: 2%; padding-inline: 0; }
-  .frame.wide { width: min(100%, 300px); }
-  /* Cancel and Take Photo stay on one line each, side by side; on the narrowest phones they stack. */
+  .frame.wide { width: min(100%, 300px, 400px * var(--ratio)); }
+  /* Cancel and Take Photo stay on one line each, side by side. On the narrowest phones they stack. */
   .dialog-actions { flex-wrap: wrap; }
   .dialog-actions .pill { padding-inline: calc(var(--space) * 2.5); white-space: nowrap; }
   #camera { translate: none; } /* nearly as tall as the screen, so it sits right in the middle */
   /* On What it means the title runs the full width, so Back takes a row of its own, 16px above it. */
   #insight > .back { position: static; align-self: flex-start; margin-bottom: calc(var(--space) * 2 - var(--gap)); }
-  .together { min-height: var(--touch); font-size: var(--text-lg); white-space: nowrap; } /* a link a thumb can hit, one step up and on one line; a mouse needs no more than its words */
+}
+/* Short phones (an SE): the frame gives up 10px more, so the empty step 1 with its photo-of-both
+   buttons still ends above the fold. */
+@media (max-width: 639px) and (max-height: 700px) {
+  .frame:not(.wide) { width: min(100%, var(--step-width), 46svh - 150px); }
 }
 
-/* A phone turned sideways: the camera view fills the screen's height, with the message and the buttons
-   beside it, as one group in the window's middle: the message, 32px, then Take Photo on top of Cancel,
-   both 56px tall for a thumb. Every message fits one line on most phones (two on an SE). One oval is 90% of the view's height
-   (its tag still shows whole). Two sit close together in the middle at 75%, so the phone is held as
-   far away as when it is upright (about 35cm: about 30% of 74 sideways selfies of two show faces this big or bigger). Laptops keep their layout. */
+/* A phone turned sideways: the camera view fills the screen's height. The message and the buttons
+   sit beside it as one group, centered in the window. From the top: the message, 32px of space,
+   then Take Photo over Cancel, both 56px tall for a thumb. Every message fits one line on most
+   phones (two on an SE). One oval is 90% of the view's height, and its tag still shows whole.
+   Two sit close together in the middle at 75%, so the phone is held as far away as when it is
+   upright (about 35cm). About 30% of 74 sideways selfies of two show faces this big or bigger.
+   Laptops keep their layout. */
 @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   #camera[open] {
     display: grid;
@@ -504,8 +520,8 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
     translate: none;
   }
   #camera .viewfinder { grid-area: view; align-self: center; } /* as tall as the video, never stretched past it */
-  /* As tall as the window allows: its own limit leaves 100svh - 38px, less 32px of padding and 2px
-     to spare. 280px stays free beside it for the message and the buttons. */
+  /* As tall as the pop-up allows. Its own height limit leaves 100svh - 38px. Take off its 32px of
+     padding and 2px to spare. 280px stays free beside it for the message and the buttons. */
   .viewfinder video { width: min(calc((100svh - 72px) * 16 / 9), calc(100vw - 280px)); }
   .guide { inset: 5% 0; }
   .oval,
@@ -534,8 +550,8 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
 
 .faces .pair-heart { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; translate: -50% -50%; }
 
-/* Share, in lime, right of the photos. On a phone it mirrors Back: at the screen's right edge, inside
-   the 24px page margin (the photos sit in the middle, so half the screen past their middle). */
+/* Share, in lime, right of the photos. On a phone it mirrors Back at the screen's right edge, inside
+   the 24px page margin. The photos sit in the middle, so that edge is half the screen past their middle. */
 .share { left: calc(50% + 50vw - var(--space) * 3 - var(--touch)); background: var(--spark); }
 .faces + .score { --above: calc(var(--space) * 2.5); }
 
@@ -548,10 +564,10 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
 
 .confetti { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 
-/* Your photo in lime, theirs in rose, like stickers on the share card: a thin green edge, the
-   card's corner (11px) and a 3 degree tilt toward each other. 88px on a phone; on the narrowest
-   phones smaller, so 12px stays between them and Back and Share (188px: the page margins, both
-   buttons, those gaps, the heart's 16px and the photos' edges). */
+/* Your photo in lime, theirs in rose, like stickers on the share card. Each has a thin green edge,
+   the card's corner (11px) and a 3 degree tilt toward the other. They are 88px on a phone. On the
+   narrowest phones they shrink, so 12px stays between them and Back and Share. The 188px holds
+   the page margins, both buttons, those gaps, the heart's 16px and the photos' edges. */
 .faces canvas { width: min(88px, (100vw - 188px) / 2); height: auto; aspect-ratio: 1; border: 3px solid var(--accent); border-radius: 11px; outline: 1.5px solid var(--brand); rotate: -3deg; }
 
 .faces canvas:last-of-type { border-color: var(--rose); rotate: 3deg; }
@@ -591,14 +607,14 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
 .summary + .actions { --above: calc(var(--space) * 4.5); }
 /* The two takeaway sentences stack, 8px apart, each on its own line. On a narrow phone a sentence
    fills its first line before it wraps, and the stroke stays on the words of each line. */
-.summary { display: grid; justify-items: center; gap: var(--space); max-width: 100%; color: var(--ink); font-size: var(--text-sm); font-weight: 500; line-height: 1.4; }
+.summary { display: grid; justify-items: center; gap: var(--space); max-width: 100%; color: var(--brand); font-size: var(--text-sm); font-weight: 500; line-height: 1.4; }
 
-.summary > span { text-wrap: wrap; } /* fill the first line; the part and its score wrap as one */
+.summary > span { text-wrap: wrap; } /* fill the first line. The part and its score wrap as one */
 .summary > :last-child { --highlight: var(--rose); }
 
-/* Stickers: the result note and the cards on What it means share a green edge, a hard
-   green shadow and a small green tag on top with white letters, like the share card's chip.
-   The sticker's own color (--sticker) is white, lime or rose; the result note is mint white. */
+/* Stickers: the result note and the cards on What it means. They share a green edge, a hard
+   green shadow and a small green tag on top. The tag has white letters, like the share card's chip.
+   The sticker's own color (--sticker) is white, lime or rose. The result note is mint white. */
 .note,
 .card { --sticker: var(--white); border: 2px solid var(--brand); border-radius: var(--radius-card); background: var(--sticker); box-shadow: 4px 4px 0 var(--brand); }
 
@@ -615,7 +631,7 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 1.5px;
-  text-indent: 1.5px; /* letter spacing also follows the last letter; the same indent keeps the word centered */
+  text-indent: 1.5px; /* letter spacing also follows the last letter, so the same indent keeps the word centered */
   text-transform: uppercase;
 }
 
@@ -636,9 +652,9 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
 .note-tag { margin: 0 auto var(--space); }
 
 /* What it means */
-/* The screen's headline: white letters in a green outline. Sized so the
-   words span the cards below (340px, or the screen on a narrow phone): in Fredoka they measure
-   7.3 times the font size, outline included. The indent balances the letter spacing after the
+/* The screen's headline: white letters in a green outline. It is sized so the words span
+   the cards below (340px, or the screen on a narrow phone). In Fredoka they measure 7.3 times
+   the font size, outline included. The indent balances the letter spacing after the
    last letter, so both ends line up with the cards. */
 #insight { container-type: inline-size; }
 
@@ -657,7 +673,7 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
 }
 
 /* Card text fills each line in turn, never breaking early. The wording is written so every
-   last line is at least 40% full and no line starts with the end of the sentence before. */
+   last line is at least 40% full. No line starts with the end of the sentence before. */
 .card p { text-wrap: wrap; }
 
 /* The two result cards stack 24px apart, closer than other parts, so they read as a pair. */
@@ -679,8 +695,9 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
 
 .part-name { margin-inline: 0; --highlight: var(--accent); } /* starts at its card's left edge, unlike the other highlighted lines */
 
-/* 20px between the question, the chips and the card, and 48px above the question, so it starts a new part.
-   This part of the rose screen takes lime: the question's highlighter, the chosen chip and the research card. */
+/* The question has 48px above it, so it starts a new part. The question, the chips and the card
+   sit 20px apart. This part of the rose screen takes lime: the question's highlighter, the chosen
+   chip and the research card. */
 .who { display: grid; justify-items: center; gap: calc(var(--space) * 2.5); width: 100%; max-width: var(--column); --spark: var(--accent); --above: calc(var(--space) * 6); }
 
 .who-question { padding-left: 0.21em; /* the highlighter's 0.15em, plus the letter spacing that also follows the last letter, to keep the words centered */ color: var(--brand); font: 600 var(--text-lead)/1.2 var(--display); letter-spacing: 0.06em; }
@@ -697,7 +714,7 @@ dialog[data-count="2"] .oval { height: 75%; align-self: center; }
   color: var(--ink-strong);
   font: 600 var(--text-sm)/1 var(--display);
   letter-spacing: 1px;
-  text-indent: 1px; /* letter spacing also follows the last letter; the same indent keeps the word centered */
+  text-indent: 1px; /* letter spacing also follows the last letter, so the same indent keeps the word centered */
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
@@ -747,7 +764,7 @@ footer .sentence:last-child .mini-heart { margin-right: -17px; }
 @keyframes breathe { to { transform: scale(1.1); background: color-mix(in srgb, var(--brand) 22%, transparent); } }
 
 @media (min-width: 640px) {
-  /* Back mirrors Share on every screen: the same height and the same distance left of the middle
+  /* Back mirrors Share on every screen. It sits at the same height, and as far left of the middle
      as Share sits right of it (photos 300px wide, then 55px). */
   /* The laptop sizes: tighter type, 44px buttons. */
   :root {
@@ -776,8 +793,8 @@ footer .sentence:last-child .mini-heart { margin-right: -17px; }
 }
 
 /* Hover: every button and link swaps to the other brand color. Filled green turns to the
-   screen's spark (lime or rose), white and outlined turn green, links get a spark marker. Only on devices with a real
-   pointer, so a tap on a phone never leaves a button stuck in its hover look. */
+   screen's spark (lime or rose), white and outlined turn green, and links get a spark marker.
+   Only on devices with a real pointer, so a tap on a phone never leaves a button stuck in its hover look. */
 @media (hover: hover) {
   .pill:hover:not(:disabled) { background: var(--spark); color: var(--brand); }
   .pill-outline:hover:not(:disabled),

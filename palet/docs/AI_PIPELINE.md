@@ -28,7 +28,7 @@ The model may only use these keywords, five in each of six categories.
 | Lifestyle | SlowPaced, Spontaneous, Planned, Homebody, Outgoing |
 | Future plans | LongTerm, FamilyMinded, CareerDriven, Explorer, HomeBuilder |
 
-One set of labels drives the art, the similarity percentage and the shared keywords on each card, so any two people are compared in the same terms. Each keyword has a one-line meaning in the prompt, which the opening-line job also reuses.
+One set of labels drives the art, the similarity percentage and the shared keywords on each card. So any two people are compared in the same terms. Each keyword has a one-line meaning in the prompt, which the opening-line job also reuses.
 
 - **Scores:** 1 is a faint sign, 2 is clearly shown, and 3 is the center of the writing. Only one or two keywords in total may get a 3.
 - **Voice over single acts:** most people mention one kind act, so that alone scores Warm or Caring at 1. For personality, the model reads how people write as well as what they say.
@@ -42,7 +42,7 @@ This lets the user, and me, check each label against the writing. It also stops 
 
 ## Three readings and a majority
 
-The same model can read the same journal a little differently each time. So the server runs the analysis three times in parallel, each with its own fixed seed, cleans each run and sends all three to the browser. `js/ai/settle.js` then settles them, category by category:
+The same model can read the same journal a little differently each time. So the server runs the analysis three times in parallel, each with its own fixed seed. It cleans each run and sends all three to the browser. `js/ai/settle.js` then settles them, category by category:
 
 - **Majority:** a keyword is kept if more than half of the runs found it (`rows.length * 2 > runs.length`, so two of three).
 - **Score:** the middle score of the runs that found it. When only two runs found it, the lower score wins.
@@ -61,7 +61,7 @@ Code checks every reply before it reaches a screen. If a check fails, the server
 | Points | Kinds in order (shared, different, ask). Word limits 32, 32 and 14. A pattern bans verdicts ("good match", "perfect", scores) and topics like family, health, religion, money and looks. The "ask" point may not say "you" or ask a question. No run of 5 words copied from either journal | 3 | The browser writes three simple points from a shared keyword, both lifestyle keywords and a hashtag |
 | Opening line | Starts with "You both", 15 words or fewer, no "?" or "#". Overclaiming words are banned, such as "always", "never" and "together" (they have only just matched) | 2 | "You both have something in common here." With no shared keyword, the AI is not called and a plain lead-in introduces the prepared question |
 
-- **Network errors:** on a Groq 429 or 5xx error, or a reply that is not valid JSON, the server waits and tries again, up to three attempts in all, with a 60 second timeout.
+- **Network errors:** on a Groq 429 or 5xx error, or a reply that is not valid JSON, the server waits and tries again. It makes up to three attempts in all, with a 60 second timeout.
 - **Dashes:** in the points card and the opening line, long dashes become commas. People rarely type them on a phone, so they read as machine writing.
 - **Analysis failure:** the user sees "We couldn't read your journal just now" and "Your writing is safe on this phone. Nothing was lost." with buttons to go back or try again.
 - **Quiet fallbacks:** the points card and the opening line fall back without an error, because a simpler text still does the job.

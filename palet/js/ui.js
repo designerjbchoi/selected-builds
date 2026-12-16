@@ -40,8 +40,8 @@ export const downloadIcon = () => svgIcon('<path d="M12 4.5v10M7.5 10.5L12 15l4.
 // a simple close icon: an ×
 export const closeIcon = () => svgIcon('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>');
 
-// the arrow that points right on a row you can open: the back arrow turned around,
-// drawn the same way (one line with round ends and a round corner), instead of a text "›"
+// the arrow that points right on a row you can open. It is the back arrow turned around, not a text "›".
+// It is drawn the same way: one line with round ends and a round corner
 export const nextIcon = () => svgIcon('<path d="M9 5.5L15.5 12L9 18.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>', 'next-icon');
 
 export function button(label, onclick, kind = 'primary', extra = {}) {
@@ -103,8 +103,8 @@ export function toast(text) {
 }
 
 // A sheet that slides up from the bottom. Returns a function that closes it.
-// Its title names it for screen readers, Tab stays inside it while it is open,
-// and when it closes, the keyboard goes back to the button that opened it
+// Its title names it for screen readers, and Tab stays inside it while it is open.
+// When it closes, the keyboard goes back to the button that opened it
 export function sheet(content, { onClose = null } = {}) {
   const opener = document.activeElement;
   const backdrop = el('div', { class: 'sheet-backdrop' });

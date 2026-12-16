@@ -72,8 +72,8 @@ export function bigArtSheet({ title, sub = null, analysis, seed, buttons }) {
     big,
     buttons(() => close()),
   ].filter(Boolean), { onClose: () => giveBack?.() });
-  // the sheet shows first with the still picture (no empty, dark box on a phone), and the moving art takes over right after
-  // the stop button is in its place from the start. Adding it a moment later made it fly in from the top right on an iPhone
+  // the sheet shows first with the still picture (no empty, dark box on a phone), and the moving art takes over right after.
+  // The stop button is in its place from the start. Adding it a moment later made it fly in from the top right on an iPhone
   showStill(big, analysis, seed);
   big.append(motionToggle());
   giveBack = lendKeptArt(big, analysis, seed);
@@ -215,7 +215,7 @@ export function preferenceFields(get, set) {
   // a dealbreaker box only works after something is chosen above it. With nothing chosen there is nothing to filter
   // people by, so the box is grayed out and can't be checked. Choosing something turns it on. Clearing the
   // choice turns it off again and unchecks it. refresh(hasChoice) is called whenever the choice above changes.
-  // When the boxes are first drawn, only the box on the screen changes, not what is kept: so opening Preferences
+  // When the boxes are first drawn, only the box on the screen changes, not what is kept. So opening Preferences
   // and leaving without changing anything never asks to save. Once something is chosen, what is kept follows the box
   const dealbreaker = (checked, onChange, hasChoice) => {
     const box = el('input', { type: 'checkbox', checked, onchange: (e) => onChange(e.target.checked) });

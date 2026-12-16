@@ -3,7 +3,7 @@
 // only for measuring. The screen shows a looser portrait from the photo itself.
 // Everything runs in the browser. Photos never leave the device.
 
-import { chinTilt, EYE_LEVEL_TILT, FAIR_TILT_GAP, isMouthOpen, PARTS } from "./score.js?v=e2061b85";
+import { chinTilt, EYE_LEVEL_TILT, FAIR_TILT_GAP, isMouthOpen, PARTS } from "./score.js?v=fb9b21e3";
 
 const MAX_SIDE = 1600;     // big phone photos are scaled down first
 const CROP_SIZE = 512;     // every face is measured on a crop this size
@@ -22,7 +22,7 @@ let queue = Promise.resolve();
 
 export function loadModel() {
   model ??= (async () => {
-    const mesh = ml5.faceMesh({ maxFaces: 3 }); // one more than we use, to catch extra faces
+    const mesh = ml5.faceMesh({ maxFaces: 3 }); // one more than the app uses, to catch extra faces
     await mesh.ready;
     return mesh;
   })();
@@ -49,8 +49,8 @@ function makeCanvas(width, height) {
   return canvas;
 }
 
-async function loadPhoto(file) {
-  const url = URL.createObjectURL(file);
+async function drawPhoto(blob) {
+  const url = URL.createObjectURL(blob);
   try {
     const img = new Image();
     img.src = url;
@@ -59,10 +59,43 @@ async function loadPhoto(file) {
     const canvas = makeCanvas(Math.round(img.naturalWidth * scale), Math.round(img.naturalHeight * scale));
     canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
     return canvas;
-  } catch {
-    throw new FaceError("badFile");
   } finally {
     URL.revokeObjectURL(url);
+  }
+}
+
+// iPhones save photos as HEIC. Only Safari opens it, and an iPhone turns it into a JPG when the
+// photo is picked. A HEIC file picked in another browser, say one sent to a laptop, goes through
+// heic-to instead. It turns the file into a JPG on the device, and loads (about 3MB) only the
+// first time one is picked.
+const HEIC_TO = {
+  src: "https://unpkg.com/heic-to@1.6.7/dist/iife/heic-to.js",
+  integrity: "sha384-f0j56i/85T2+bZ9Y5sSaw7lvxHImEr3LuncAm2tNkfvJdhfcNBPj7ES//QWvXCYC",
+  crossOrigin: "anonymous",
+};
+let heicTo;
+function loadHeicTo() {
+  heicTo ??= new Promise((resolve, reject) => {
+    const script = Object.assign(document.createElement("script"), HEIC_TO);
+    script.onload = () => resolve(window.HeicTo);
+    script.onerror = () => { heicTo = null; reject(new Error("heic-to failed to load")); }; // try again next time
+    document.head.append(script);
+  });
+  return heicTo;
+}
+const isHeic = (file) => /^image\/hei[cf]/.test(file.type) || /\.hei[cf]$/i.test(file.name ?? "");
+
+export async function loadPhoto(file) {
+  try {
+    return await drawPhoto(file);
+  } catch {
+    if (!isHeic(file)) throw new FaceError("badFile");
+  }
+  try {
+    const convert = await loadHeicTo();
+    return await drawPhoto(await convert({ blob: file, type: "image/jpeg", quality: 0.92 }));
+  } catch {
+    throw new FaceError("badFile");
   }
 }
 
@@ -129,7 +162,7 @@ const nearestToCenter = (faces) => faces.reduce((best, face) => {
 });
 
 // `left` and `right` keep the on-screen portrait to this person's side of a
-// two-person selfie.
+// photo of two.
 async function measure(photo, eyes, left, right) {
   const crop = straighten(photo, eyes);
   const faces = await detect(crop);
@@ -183,7 +216,7 @@ export async function inspect(photo, count) {
 
 // The square on the photo that the on-screen portrait shows: hair to shoulders,
 // the eyes just above the middle. It fits the photo's height and this person's
-// width: their half of an upright two-person selfie is narrow, so it zooms in
+// width. Their half of an upright photo of two is narrow, so it zooms in
 // there rather than leave a thin strip of photo. Sideways it stays centered on
 // the face and may run past the photo's edge, unless it fills that width.
 function portraitBox({ photo, eyes, left, right }) {
@@ -221,5 +254,5 @@ function scanMarks({ eyes, points }, size, { x, y, side }) {
 // On the portrait, cropped like portraitBox().
 export const thumbPoints = (face, size) => scanMarks(face, size, portraitBox(face));
 
-// On the whole photo, for a selfie of both scanned at once.
+// On the whole photo, for a photo of both scanned at once.
 export const photoPoints = (face, size) => scanMarks(face, size, { x: 0, y: 0, side: face.photo.width });

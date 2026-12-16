@@ -1,5 +1,5 @@
 // Plain words for what each keyword paints. "What shapes my art?" (artMeaning.js) and the captions of the shared
-// art at a match (together.js) both take their words from here, so they always say the same thing.
+// art at a match (together.js) both take their words from here. So they always say the same thing.
 // When two keywords in a group have the same score, the art picks one of them in its own way. So the main keyword
 // is read from the art plan itself (mainKeyword), and the words always match what the art really shows.
 

@@ -184,8 +184,8 @@ export const myProfile = {
           } else if (ahead) dropMovingArt(previewArtName());
         }
         if (!art.sketch) {
-          // the user may have switched away in this moment: then the art is made the next time it shows
-          // (made while hidden, its box has no size, so the art would stay empty)
+          // the user may have switched away in this moment. Then the art is made the next time it shows.
+          // Made while hidden, its box has no size, so the art would stay empty
           afterPaint(() => {
             if (!isCurrent() || art.sketch || stage1.hidden || previewPart.hidden) return;
             art.sketch = drawArt(art, state.analysis, state.seed);

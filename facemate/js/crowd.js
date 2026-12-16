@@ -1,7 +1,8 @@
 // The crowd each face is measured against: 22 average face shapes, never one real person.
 // Built from 420 FairFace portraits, 60 from each of its seven groups (Kärkkäinen & Joo, WACV 2021,
-// CC BY 4.0): lined up, sorted into look-alike clusters of 8 or more faces, and each cluster kept only
-// as its average. Points are the landmarks the score uses, front-on, centered, size 1, times 10,000.
+// CC BY 4.0). The faces were lined up and sorted into look-alike clusters of 8 or more faces.
+// Each cluster is kept only as its average. Points are the landmarks the score uses: front-on,
+// centered, size 1, times 10,000.
 
 const POINTS = [0,1,2,4,5,6,7,10,13,14,17,19,21,33,37,39,40,46,52,53,54,55,58,61,63,65,66,67,69,70,78,84,91,93,94,103,105,107,108,109,127,132,133,136,144,145,146,148,149,150,151,152,153,154,155,157,158,159,160,161,162,163,168,172,173,176,181,185,195,197,234,246,249,251,263,267,269,270,276,282,283,284,285,288,291,293,295,296,297,299,300,308,314,321,323,332,334,336,337,338,356,361,362,365,373,374,375,377,378,379,380,381,382,384,385,386,387,388,389,390,397,398,400,405,409,454,466];
 const SHAPES = [
