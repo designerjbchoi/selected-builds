@@ -4,7 +4,7 @@ import { CameraError, hasCamera, takePhoto } from "./camera.js?v=126e1c8b";
 import { calm, celebrate, flyInto, hug, HUG_APART_MS, playIntro, pop, scan, SCAN_SIZE, slap, wait } from "./motion.js?v=28ab13ac";
 import { writeSentences } from "./text.js?v=20a1865f";
 import { load, packFace, save, unpackFace } from "./session.js?v=9d3723b0";
-import { canShareFile, makeCard, shareCard } from "./share.js?v=08a52744";
+import { canShareFile, makeCard, shareCard } from "./share.js?v=46745b74";
 import { ABOUT_THE_SCORE, BAND_STARTS, LINES, MESSAGES, partText, RARITY_LINES, SHARE_LINES, TAGS } from "./copy.js?v=0b7c35ab";
 
 // Five tiers, set from the stranger pairs in score.js. Two photos of the same

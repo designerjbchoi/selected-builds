@@ -17,7 +17,7 @@ const POPS = [
   [70, 70, 250, "accent"], [1010, 190, 130, "rose"], [850, 44, 40, "accent"],
   [1050, 700, 66, "accent"], [16, 1110, 84, "rose"], [1046, 1560, 46, "accent"],
   [40, 1930, 170, "rose"], [1060, 1940, 190, "accent"], [620, 1900, 46, "rose"],
-  [380, 50, 17, "brand"], [1040, 470, 18, "brand"], [50, 800, 18, "brand"], [1050, 1220, 15, "brand"], [300, 1830, 18, "brand"],
+  [776, 32, 10, "brand"], [1040, 470, 18, "brand"], [50, 800, 18, "brand"], [1050, 1220, 15, "brand"], [300, 1830, 18, "brand"],
 ];
 // Each lime or rose circle's shade: its brand color as is, or part of the way toward white (lighter) or the
 // mint background (softer). Never darker or stronger than the brand color itself.
@@ -79,12 +79,13 @@ export async function makeCard({ faces, logo, score, verdict, line, closest }) {
   const lift = (lines.length - 2) * PUNCH_LEADING / 2;
 
   // The background: the pops, then the grains they pop from, thicker toward the edges and never over the
-  // words or the pops. About one grain in five is a deep green dot.
+  // words, the logo or the pops. About one grain in five is a deep green dot.
   ctx.fillStyle = c("bg"); ctx.fillRect(0, 0, W, H);
   POPS.forEach(([x, y, r, color], i) => circle(x, y, r, color === "brand" ? c(color) : shade(color, TONES[i % TONES.length])));
   for (let i = 0; i < 450; i++) {
     const x = rnd() * W, y = rnd() * H;
-    const overWords = x > 120 && x < 960 && y > 90 - lift && y < 1760 + lift;
+    const overWords = x > 120 && x < 960 && y > 90 - lift && y < 1760 + lift
+      || x > 311 && x < 769 && y < 221 - lift; // the logo, 40px clear on every side
     if (overWords || POPS.some(([px, py, r]) => Math.hypot(x - px, y - py) < r + 10)) continue;
     if (rnd() < Math.min(x, W - x, y, H - y) / 300) continue;
     if (rnd() < 0.2) circle(x, y, 4 + rnd() * 8, c("brand"));
