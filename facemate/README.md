@@ -8,7 +8,7 @@ A web app that compares two faces part by part and gives a playful similarity sc
 - **Result:** a fairness fix made the score treat face groups alike. In a test with 1,206 faces from seven groups, the gap between groups fell from 7.7 points to 2.7. No photo is uploaded.
 - **Live app:** [facemate-jb.vercel.app](https://facemate-jb.vercel.app), best on a phone
 
-![Seven FaceMate screens on a phone: the opening, your face, their face, the score, the share card, what the score means and the camera for two](docs/images/screens.jpg)
+![Seven FaceMate screens on a phone: the opening, your face, their face, the score, what the score means, the share card and the camera for two](docs/images/screens.jpg)
 
 <img src="docs/images/qr.png" alt="QR code that opens the live FaceMate app" width="140">
 
@@ -34,7 +34,7 @@ A similarity score is only fair if it means the same for every face. Four steps 
 
 1. **Straighten:** each face is viewed from its own front and scaled to one size, so a turned head, photo size and position stop mattering.
 2. **Compare by part:** for each part, the shape difference between the two faces, plus half of how far the part has moved.
-3. **A fair yardstick:** a fixed distance made faces from some groups look alike too easily. Now each face is measured against its nearest average faces in a balanced crowd of 22, built from 420 FairFace portraits. A typical pair of strangers scores about 50. The score never looks at anyone's group.
+3. **A fair yardstick:** a fixed distance made faces from some groups look alike too easily. Now each face is measured against its nearest average faces in a balanced crowd of 22, built from 420 FairFace portraits. Half of stranger pairs score under 47. The score never looks at anyone's group.
 4. **Honest ranges:** the result lines come from 27,966 pairs of strangers. A score of 75 or more happens for about 1 pair in 35, so the app can say "rare" and mean it.
 
 ## Where to look
@@ -51,7 +51,7 @@ A similarity score is only fair if it means the same for every face. Four steps 
 ## What testing changed
 
 - **Fairness:** before the fix, the typical stranger score inside each of FairFace's seven groups ran from 31.0 to 38.7. After it, from 40.8 to 43.5. Telling the same person from strangers stayed about as accurate (AUC 0.93).
-- **Camera height:** two photos of the same person score 95 on average when their chin tilts are within 3 degrees. When the tilts are 5 to 10 degrees apart, the average drops to 74. The math cannot undo this. So the camera guide asks for eye level, and the app says when two photos were taken from very different heights.
+- **Camera height:** the middle score of two photos of the same person is 91 when their chin tilts are within 5 degrees. When the tilts are 5 to 10 degrees apart, it drops to 74. The math cannot undo this. So the camera guide asks for eye level, and the app says when two photos were taken from very different heights.
 - **Everyday use:** friends and acquaintances used it on their own phones while I built it. That caught bugs and showed where the flow needed work.
 
 To check the score with your own portraits, open [tools/calibrate.html](tools/calibrate.html) through the local server below. It reports how often the same person scores higher than two strangers.

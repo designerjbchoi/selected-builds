@@ -107,7 +107,7 @@ mark,
 .step[data-state^="ready"] .status .sentence,
 .summary .sentence { display: inline; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* A later sentence reaches back over the space before it, so two sentences on one line share one stroke. */
-.step[data-state^="ready"] .status .sentence + .sentence { margin-inline-start: -0.6em; padding-inline-start: 0.45em; }
+.step[data-state^="ready"] .status .sentence + .sentence { margin-inline-start: -0.35em; padding-inline-start: 0.2em; }
 
 /* Highlighted lines sit centered at their own width and lean a little, like a quick stroke. */
 .step[data-state^="ready"] .status,
